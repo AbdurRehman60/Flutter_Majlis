@@ -1,0 +1,170 @@
+import 'package:majlisapp/UI/Widgets/custom_button.dart';
+import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
+import 'package:majlisapp/constants/constants_export.dart';
+
+class SignUpForm extends StatefulWidget {
+  const SignUpForm({super.key});
+
+  @override
+  State<SignUpForm> createState() => _SignUpFormState();
+}
+
+class _SignUpFormState extends State<SignUpForm> {
+  final _formKey = GlobalKey<FormState>();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController confirmPasswordController = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+        key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 22.0, right: 22, ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.arrow_back_ios_new_outlined,
+                    color: MajlisColorTheme().darkred,
+                  ),
+                  SizedBoxes.horizontal10Px,
+                  Text(
+                    "Return",
+                    style: MajlisTextTheme().body.copyWith(
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        color: MajlisColorTheme().darkred),
+                  )
+                ],
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                "Let's Get Started*",
+                style: MajlisTextTheme().heading3.copyWith(
+                    color: MajlisColorTheme().darkred,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Satoshi'),
+              ),
+              SizedBoxes.vertical26Px,
+              CustomTextField(
+                controller: emailController,
+                prefixIcon: Icon(Icons.email_outlined),
+                labelText: "Email Address",
+                validator: (value) => validateEmail(value),
+                labelStyle: MajlisTextTheme().body.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Satoshi'),
+              ),
+              SizedBoxes.verticalBig,
+              CustomTextField(
+                controller: passwordController,
+                prefixIcon: Image.asset(
+                  MajlisAssets.pwdicon,
+                  height: 8,
+                  width: 8,
+                ),
+                labelText: "Password",
+                obscureText: true,
+                validator: validatePassword,
+                labelStyle: MajlisTextTheme().body.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Satoshi'),
+              ),
+              SizedBoxes.verticalBig,
+              CustomTextField(
+                controller: confirmPasswordController,
+                prefixIcon: Image.asset(
+                  MajlisAssets.pwdicon,
+                  height: 8,
+                  width: 8,
+                ),
+                labelText: "Confirm Password",
+                obscureText: true,
+                validator: validatePassword,
+                labelStyle: MajlisTextTheme().body.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Satoshi'),
+              ),
+              SizedBoxes.verticalBig,
+              Center(
+                  child: CustomButton(
+                      text: "Continue",
+                      color: MajlisColorTheme().darkred,
+                      onPressed: () {})),
+              SizedBoxes.verticalBig,
+              Center(
+                  child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        style: MajlisTextTheme().subtext.copyWith(
+                            fontSize: 14,
+                            fontFamily: 'Satoshi',
+                            fontWeight: FontWeight.w400,
+                            color: MajlisColorTheme().darkred),
+                        children: const [
+                          TextSpan(
+                            text: "By Clicking “Continue”, you agree to our "
+                          ),TextSpan(
+                            text: "Terms of Use",
+                            style: TextStyle(
+                              decoration: TextDecoration.underline,
+                              fontWeight: FontWeight.w500
+                            )
+                          ),
+                          TextSpan(
+                            text: " and "
+                          ),
+                          TextSpan(
+                            text: "Privacy Policy",
+                              style: TextStyle(
+                                  decoration: TextDecoration.underline,
+                                  fontWeight: FontWeight.w500
+                              )
+                          )
+                        ]
+                      )))
+            ],
+          ),
+        ));
+  }
+  String? validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Email is required';
+    } else if (!value.contains('@') || !value.contains('com')) {
+      return 'Invalid email format';
+    }
+    return null;
+  }
+
+  String? validateConfirmEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Confirm Email is required';
+    } else if (!value.contains('@') || !value.contains('com')) {
+      return 'Invalid email format';
+    } else if (emailController.text != value) {
+      return "Emails don't match";
+    }
+    return null;
+  }
+
+  String? validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Password is required';
+    } else if (value.length < 8) {
+      return 'Password must be at least 8 characters long';
+    } else if (value != passwordController.text) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
+
+
+}
+

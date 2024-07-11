@@ -39,6 +39,7 @@ class MajlisColorTheme {
   Color get lightcream => const Color(0xFFFAA8A8);
   Color get freshred => const Color(0xFFCC2424);
   Color get eeriesturquoise => const Color(0xFF02262B);
+  Color get darkred => const Color(0xFF860010);
 
 
 
