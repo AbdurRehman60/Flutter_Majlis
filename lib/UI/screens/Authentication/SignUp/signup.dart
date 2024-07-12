@@ -1,8 +1,6 @@
-import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/widgets/signup_form.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
-import '../../../Widgets/or_divider.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -75,7 +73,7 @@ class _SignUpState extends State<SignUp> {
               ),
             ),
             SizedBoxes.vertical15Px,
-            SignUpForm()
+            const SignUpForm()
           ],
         ),
       ),

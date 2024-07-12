@@ -8,13 +8,17 @@ class Endpoints {
   static const String baseUrl = "http://192.168.0.106"; // saneha
 
   // Specific URLs
-  static const String serverURL = "$baseUrl:$serverPort";
+  static const String serverURL = "https://buildd-majlis-nearby-backend.vercel.app";
+  // static const String serverURL = "$baseUrl:$serverPort";
 
   // receiveTimeout
   static const Duration receiveTimeout = Duration(milliseconds: 15000);
 
   // connectTimeout
   static const Duration connectionTimeout = Duration(milliseconds: 15000);
+
+  static const String signup = '/api/register';
+  static const String login = '/api/login';
 
 // auth endpoints
 

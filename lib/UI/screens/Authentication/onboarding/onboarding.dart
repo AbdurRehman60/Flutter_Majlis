@@ -1,4 +1,5 @@
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
+import 'package:majlisapp/UI/screens/Authentication/Login/login.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/signup.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
@@ -14,7 +15,6 @@ class Onboarding extends StatefulWidget {
 class _OnboardingState extends State<Onboarding> {
   @override
   Widget build(BuildContext context) {
-    double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
@@ -111,7 +111,14 @@ class _OnboardingState extends State<Onboarding> {
             CustomButton(
               text: "Sign In to Exisiting Account",
               color: MajlisColorTheme().tracesofember,
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const Login(),
+                  ),
+                );
+              },
               textColor: MajlisColorTheme().darkred,
               elevation: 20,
             ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
+import 'package:majlisapp/providers/user_provider.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,10 +13,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-        title: 'Majlis App',
-        theme: ThemeData(),
-        debugShowCheckedModeBanner: false,
-        home: const Onboarding());
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+      ],
+      child: MaterialApp(
+          routes: {
+            '/home': (context) => const HomeScreen(),
+          },
+          title: 'Majlis Nearby',
+          theme: ThemeData(),
+          debugShowCheckedModeBanner: false,
+          home: const Onboarding()),
+    );
   }
 }
