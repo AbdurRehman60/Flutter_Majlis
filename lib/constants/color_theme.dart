@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class MajlisColorTheme {
-
   //normal color list
   Color get white => const Color(0xFFFFFFFF);
 
@@ -40,9 +39,6 @@ class MajlisColorTheme {
   Color get freshred => const Color(0xFFCC2424);
   Color get eeriesturquoise => const Color(0xFF02262B);
   Color get darkred => const Color(0xFF860010);
-
-
-
 
   //Gradient colors
 }

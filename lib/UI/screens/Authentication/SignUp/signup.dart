@@ -1,8 +1,5 @@
-import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/widgets/signup_form.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-
-import '../../../Widgets/or_divider.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -14,7 +11,6 @@ class SignUp extends StatefulWidget {
 class _SignUpState extends State<SignUp> {
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       body: SingleChildScrollView(
@@ -86,7 +82,6 @@ class _SignUpState extends State<SignUp> {
           fit: BoxFit.cover,
         ),
       ),
-
     );
   }
 }

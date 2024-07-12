@@ -1,7 +1,6 @@
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/signup.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-
 import '../../../Widgets/or_divider.dart';
 
 class Onboarding extends StatefulWidget {
@@ -14,12 +13,10 @@ class Onboarding extends StatefulWidget {
 class _OnboardingState extends State<Onboarding> {
   @override
   Widget build(BuildContext context) {
-    double screenHeight = MediaQuery.of(context).size.height;
-
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
-      body: Stack(
-        children:[ Column(
+      body: Stack(children: [
+        Column(
           children: [
             Container(
               height: 299,
@@ -135,17 +132,16 @@ class _OnboardingState extends State<Onboarding> {
             )
           ],
         ),
-          Positioned(
-            bottom: 20,
-            left: 0,
-            right: 0,
-            child: Image.asset(
-              MajlisAssets.bottomlogo,
-              fit: BoxFit.cover,
-            ),
+        Positioned(
+          bottom: 20,
+          left: 0,
+          right: 0,
+          child: Image.asset(
+            MajlisAssets.bottomlogo,
+            fit: BoxFit.cover,
           ),
-    ]
-      ),
+        ),
+      ]),
     );
   }
 }
