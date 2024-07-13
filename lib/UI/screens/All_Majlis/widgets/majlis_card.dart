@@ -32,12 +32,12 @@ class _EventCardState extends State<EventCard> {
             children: [
               Text(
                 widget.title,
-                style: MajlisTextTheme().heading6.copyWith(
+                style: MajlisTextTheme().heading7.copyWith(
                       fontWeight: FontWeight.w800,
                       color: MajlisColorTheme().black,
                     ),
               ),
-              SizedBoxes.horizontalGargangua,
+              SizedBoxes.horizontalLarge,
               Padding(
                 padding: const EdgeInsets.only(top: 5),
                 child: IconButton(

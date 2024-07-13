@@ -28,7 +28,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
       child: Scaffold(
         backgroundColor: MajlisColorTheme().tracesofember,
         body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 23),
+          padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 20),
           child: Column(
             children: [
               Row(
@@ -72,13 +72,15 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const CustomSearchBar(),
+                  SizedBoxes.horizontalTiny,
                   InkWell(
                     onTap: () => _showBottomSheet(context),
                     child: Stack(
                       children: [
                         Container(
-                          width: 100, // adjust the size as needed
-                          height: 40,
+                          width: MediaQuery.of(context).size.width *
+                              0.22, // adjust the size as needed
+                          height: 45,
                           decoration: BoxDecoration(
                             color: MajlisColorTheme().richerred,
                             shape: BoxShape.rectangle,
@@ -87,22 +89,24 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(8)),
                           ),
-                          child: const Center(
+                          child: const Padding(
+                            padding: EdgeInsets.only(left: 20, top: 8),
                             child: Text(
                               'Filters',
                               style: TextStyle(
-                                fontSize: 17,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
                                 color: Colors.white,
                               ),
                             ),
                           ),
                         ),
                         const Positioned(
-                          top: 7,
-                          left: 3,
+                          top: 12,
+                          left: 2,
                           child: Icon(
                             Icons.filter_list_alt,
-                            size: 24,
+                            size: 20,
                             color: Colors.white,
                           ),
                         ),
@@ -115,7 +119,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
               Container(
                 decoration: BoxDecoration(
                   color: MajlisColorTheme().white,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: TabBar(
                   indicator: BoxDecoration(

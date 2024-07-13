@@ -20,14 +20,15 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 250,
+      width: 230,
+      height: 53,
       child: TextField(
         onChanged: (value) {
           Text('Type Majlis Name or Maulana $value');
         },
         decoration: InputDecoration(
           hintText: 'Type Majlis Name or Maulana',
-          hintStyle: TextStyle(fontSize: 14, color: MajlisColorTheme().darkred),
+          hintStyle: TextStyle(fontSize: 12, color: MajlisColorTheme().darkred),
           prefixIcon: Icon(
             Icons.search,
             color: MajlisColorTheme().darkred,
