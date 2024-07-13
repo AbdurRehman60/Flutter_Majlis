@@ -115,6 +115,8 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
             SizedBoxes.vertical26Px,
             Center(
               child: CustomButton(
+                width: 254,
+
                 text: "Sign Up",
                 color: MajlisColorTheme().darkred,
                 onPressed: () {

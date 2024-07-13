@@ -53,11 +53,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
             child: SizedBox(
               width: 37,
               height: 37,
-              child: SvgPicture.asset(
-                'assets/icons/left-arrow.svg',
-                width: 9.33,
-                height: 18.67,
-              ),
+              child: Icon(Icons.arrow_back_ios_rounded, color: MajlisColorTheme().darkred,),
             ),
           ),
         ),

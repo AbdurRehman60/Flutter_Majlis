@@ -1,9 +1,7 @@
-// import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jhijri/_src/_jHijri.dart';
 import 'package:majlisapp/UI/screens/home/widgets/saved_card.dart';
 import 'package:majlisapp/UI/screens/home/widgets/upcoming_card.dart';
-
 import 'package:majlisapp/constants/constants_export.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -40,11 +38,11 @@ class _HomeScreenState extends State<HomeScreen> {
     int islamicYear = hijriDate.year;
     String islamicDate = '$islamicMonth $islamicDay, $islamicYear AH';
 
-    return SingleChildScrollView(
-      child: Scaffold(
-        backgroundColor: MajlisColorTheme().tracesofember,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 23),
+    return Scaffold(
+      backgroundColor: MajlisColorTheme().tracesofember,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 23),
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

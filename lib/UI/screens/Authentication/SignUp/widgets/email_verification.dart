@@ -172,6 +172,7 @@ class _EmailVerificationState extends State<EmailVerification> {
                   SizedBoxes.vertical26Px,
                   Center(
                       child: CustomButton(
+                          width: 254,
                           text: "Verify",
                           color: MajlisColorTheme().darkred,
                           onPressed: () {

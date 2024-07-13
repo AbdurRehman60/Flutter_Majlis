@@ -5,7 +5,7 @@ import 'package:majlisapp/UI/screens/change_password/changepassword.dart';
 
 import 'package:majlisapp/constants/assets.dart';
 import 'package:majlisapp/constants/color_theme.dart';
-import 'package:majlisapp/provider/settings_provider.dart';
+import 'package:majlisapp/providers/settings_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../constants/sized_box.dart';

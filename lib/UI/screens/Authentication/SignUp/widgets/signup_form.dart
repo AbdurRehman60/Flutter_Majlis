@@ -111,6 +111,8 @@ class _SignUpFormState extends State<SignUpForm> {
               child: Consumer<UserProvider>(
                 builder: (context, userProvider, child) {
                   return CustomButton(
+                    width: 254,
+
                     text: "Continue",
                     color: MajlisColorTheme().darkred,
                     onPressed: () => onSignUpPressed(userProvider),

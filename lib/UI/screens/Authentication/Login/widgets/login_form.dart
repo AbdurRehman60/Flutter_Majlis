@@ -113,6 +113,7 @@ class _LoginFormState extends State<LoginForm> {
             SizedBoxes.verticalBig,
             Center(
               child: CustomButton(
+                width: 254,
                 text: "Sign In",
                 color: MajlisColorTheme().darkred,
                 onPressed: () => _login(context),

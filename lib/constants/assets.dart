@@ -1,4 +1,5 @@
 class MajlisAssets{
+  //images
   static String majlisapplogo= 'assets/images/Logo.png';
   static String bottomlogo= 'assets/images/bottom logo.png';
 
@@ -7,6 +8,15 @@ class MajlisAssets{
   static String account= 'assets/icons/Account_icon.png';
   static String gender= 'assets/icons/gender.png';
   static String language= 'assets/icons/lang.png';
+  static String accicon ='assets/icons/Account_icon.png';
+  static String profileicon = 'assets/icons/profile.svg';
+  static String chngepass = 'assets/icons/change_password.png';
+  static String contactus = 'assets/icons/contactus.png';
+  static String signout = 'assets/icons/sign_out.png';
+  static String privpolicy = 'assets/icons/privacy_policy.png';
+  static String termofuse = 'assets/icons/term_of_use.png';
+  static String chevronright = 'assets/icons/chevron_right.png';
+  static String chevronleft = 'assets/icons/chevron_left.png';
 
 
 }

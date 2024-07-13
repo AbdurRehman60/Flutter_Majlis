@@ -21,6 +21,7 @@ class Endpoints {
   static const String signup = '/api/register';
   static const String login = '/api/login';
   static const String isloggedin= '/api/isLoggedIn';
+  static const String logout= '/api/signout';
 
 
 

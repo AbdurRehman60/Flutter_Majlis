@@ -94,6 +94,7 @@ class _OnboardingState extends State<Onboarding> {
               ),
               SizedBoxes.vertical15Px,
               CustomButton(
+                width: 254,
                 text: "Get Started",
                 color: MajlisColorTheme().darkred,
                 onPressed: () {
@@ -113,6 +114,7 @@ class _OnboardingState extends State<Onboarding> {
               ),
               SizedBoxes.vertical15Px,
               CustomButton(
+                width: 254,
                 text: "Sign In to Exisiting Account",
                 color: MajlisColorTheme().tracesofember,
                 onPressed: () {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding_last.dart';
+import 'package:majlisapp/UI/screens/Splash/splash_screen.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/providers/user_provider.dart';
 import 'package:provider/provider.dart';
@@ -25,7 +27,7 @@ class MyApp extends StatelessWidget {
           title: 'Majlis Nearby',
           theme: ThemeData(),
           debugShowCheckedModeBanner: false,
-          home: const OnboardingLast()),
+          home: const AllMajlisScreen()),
     );
   }
 }
