@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart'; // Add this import
 import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
 
-import 'package:majlisapp/UI/screens/home/homescreen.dart';
-
 void main() async {
   // Make main async
   await initializeDateFormatting(); // Initialize the intl package
@@ -19,6 +17,6 @@ class MyApp extends StatelessWidget {
         title: 'Majlis App',
         theme: ThemeData(),
         debugShowCheckedModeBanner: false,
-        home: AllMajlisScreen());
+        home: const AllMajlisScreen());
   }
 }

@@ -19,7 +19,10 @@ class _SignUpFormState extends State<SignUpForm> {
     return Form(
         key: _formKey,
         child: Padding(
-          padding: const EdgeInsets.only(left: 22.0, right: 22, ),
+          padding: const EdgeInsets.only(
+            left: 22.0,
+            right: 22,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -52,7 +55,7 @@ class _SignUpFormState extends State<SignUpForm> {
               SizedBoxes.vertical26Px,
               CustomTextField(
                 controller: emailController,
-                prefixIcon: Icon(Icons.email_outlined),
+                prefixIcon: const Icon(Icons.email_outlined),
                 labelText: "Email Address",
                 validator: (value) => validateEmail(value),
                 labelStyle: MajlisTextTheme().body.copyWith(
@@ -95,45 +98,42 @@ class _SignUpFormState extends State<SignUpForm> {
               SizedBoxes.verticalBig,
               Center(
                   child: CustomButton(
-                      text: "Continue",
-                      color: MajlisColorTheme().darkred,
-                      onPressed: () {})),
+                text: "Continue",
+                color: MajlisColorTheme().darkred,
+                onPressed: () {},
+                width: 254,
+              )),
               SizedBoxes.verticalBig,
               Center(
                   child: RichText(
                       textAlign: TextAlign.center,
                       text: TextSpan(
-                        style: MajlisTextTheme().subtext.copyWith(
-                            fontSize: 14,
-                            fontFamily: 'Satoshi',
-                            fontWeight: FontWeight.w400,
-                            color: MajlisColorTheme().darkred),
-                        children: const [
-                          TextSpan(
-                            text: "By Clicking “Continue”, you agree to our "
-                          ),TextSpan(
-                            text: "Terms of Use",
-                            style: TextStyle(
-                              decoration: TextDecoration.underline,
-                              fontWeight: FontWeight.w500
-                            )
-                          ),
-                          TextSpan(
-                            text: " and "
-                          ),
-                          TextSpan(
-                            text: "Privacy Policy",
-                              style: TextStyle(
-                                  decoration: TextDecoration.underline,
-                                  fontWeight: FontWeight.w500
-                              )
-                          )
-                        ]
-                      )))
+                          style: MajlisTextTheme().subtext.copyWith(
+                              fontSize: 14,
+                              fontFamily: 'Satoshi',
+                              fontWeight: FontWeight.w400,
+                              color: MajlisColorTheme().darkred),
+                          children: const [
+                            TextSpan(
+                                text:
+                                    "By Clicking “Continue”, you agree to our "),
+                            TextSpan(
+                                text: "Terms of Use",
+                                style: TextStyle(
+                                    decoration: TextDecoration.underline,
+                                    fontWeight: FontWeight.w500)),
+                            TextSpan(text: " and "),
+                            TextSpan(
+                                text: "Privacy Policy",
+                                style: TextStyle(
+                                    decoration: TextDecoration.underline,
+                                    fontWeight: FontWeight.w500))
+                          ])))
             ],
           ),
         ));
   }
+
   String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
@@ -164,7 +164,4 @@ class _SignUpFormState extends State<SignUpForm> {
     }
     return null;
   }
-
-
 }
-

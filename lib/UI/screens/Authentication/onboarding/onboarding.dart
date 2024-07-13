@@ -98,6 +98,7 @@ class _OnboardingState extends State<Onboarding> {
                 );
               },
               elevation: 20,
+              width: 254,
             ),
             SizedBoxes.vertical15Px,
             const Padding(
@@ -111,6 +112,7 @@ class _OnboardingState extends State<Onboarding> {
               onPressed: () {},
               textColor: MajlisColorTheme().darkred,
               elevation: 20,
+              width: 254,
             ),
             SizedBoxes.verticalGargangua,
             Text(

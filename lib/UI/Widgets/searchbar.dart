@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:majlisapp/constants/color_theme.dart';
+
+class CustomSearchBar extends StatefulWidget {
+  const CustomSearchBar({super.key});
+
+  @override
+  State<CustomSearchBar> createState() => _CustomSearchBarState();
+}
+
+class _CustomSearchBarState extends State<CustomSearchBar> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 250,
+      child: TextField(
+        onChanged: (value) {
+          Text('Type Majlis Name or Maulana $value');
+        },
+        decoration: InputDecoration(
+          hintText: 'Type Majlis Name or Maulana',
+          hintStyle: TextStyle(fontSize: 14, color: MajlisColorTheme().darkred),
+          prefixIcon: Icon(
+            Icons.search,
+            color: MajlisColorTheme().darkred,
+          ),
+          border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+              borderSide: BorderSide.none),
+          fillColor: Colors.white,
+          filled: true,
+        ),
+      ),
+    );
+  }
+}

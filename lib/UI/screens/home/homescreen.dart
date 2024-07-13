@@ -40,72 +40,74 @@ class _HomeScreenState extends State<HomeScreen> {
     int islamicYear = hijriDate.year;
     String islamicDate = '$islamicMonth $islamicDay, $islamicYear AH';
 
-    return Scaffold(
-      backgroundColor: MajlisColorTheme().tracesofember,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 23),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Hi, Shahzad!',
-                  style: MajlisTextTheme().heading1.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
-                ),
-                InkWell(
-                  onTap: () {},
-                  child: SvgPicture.asset(
-                    MajlisAssets.profileicon,
-                  ),
-                ),
-              ],
-            ),
-            SizedBoxes.verticalMicro,
-            Text(
-              islamicDate,
-              style: MajlisTextTheme().heading5.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: MajlisColorTheme().darkred,
-                  ),
-            ),
-            SizedBoxes.verticalGargangua,
-            UpcomingEventCard(
-              title: "Majlis @ Central Park",
-              host: "@Sajjad",
-              time: "3:45 pm",
-              startsIn: "35",
-              ontap: () {},
-            ),
-            SizedBoxes.verticalGargangua,
-            Card(
-              color: MajlisColorTheme().white,
-              child: Column(
+    return SingleChildScrollView(
+      child: Scaffold(
+        backgroundColor: MajlisColorTheme().tracesofember,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 23),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SavedEventCard(
-                    title: "Majlis @ Central Park",
-                    host: "@Sajjad",
-                    time: "3:45 pm",
-                    startsIn: "35",
-                    tags: const ['NEW YORK', 'URDU', 'MAULANA XYZ'],
-                    ontap: () {},
+                  Text(
+                    'Hi, Shahzad!',
+                    style: MajlisTextTheme().heading1.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: MajlisColorTheme().darkred,
+                        ),
                   ),
-                  SavedEventCard(
-                    title: "Majlis @ Downtown Brooklyn",
-                    host: "@Sajjad",
-                    time: "3:45 pm",
-                    startsIn: "2 hours, 31 ",
-                    tags: const ['NEW YORK', 'URDU', 'MAULANA XYZ'],
-                    ontap: () {},
-                  )
+                  InkWell(
+                    onTap: () {},
+                    child: SvgPicture.asset(
+                      MajlisAssets.profileicon,
+                    ),
+                  ),
                 ],
               ),
-            )
-          ],
+              SizedBoxes.verticalMicro,
+              Text(
+                islamicDate,
+                style: MajlisTextTheme().heading5.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.verticalGargangua,
+              UpcomingEventCard(
+                title: "Majlis @ Central Park",
+                host: "@Sajjad",
+                time: "3:45 pm",
+                startsIn: "35",
+                ontap: () {},
+              ),
+              SizedBoxes.verticalGargangua,
+              Card(
+                color: MajlisColorTheme().white,
+                child: Column(
+                  children: [
+                    SavedEventCard(
+                      title: "Majlis @ Central Park",
+                      host: "@Sajjad",
+                      time: "3:45 pm",
+                      startsIn: "35",
+                      tags: const ['NEW YORK', 'URDU', 'MAULANA XYZ'],
+                      ontap: () {},
+                    ),
+                    SavedEventCard(
+                      title: "Majlis @ Downtown Brooklyn",
+                      host: "@Sajjad",
+                      time: "3:45 pm",
+                      startsIn: "2 hours, 31 ",
+                      tags: const ['NEW YORK', 'URDU', 'MAULANA XYZ'],
+                      ontap: () {},
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

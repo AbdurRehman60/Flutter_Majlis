@@ -71,7 +71,7 @@ class _SignUpState extends State<SignUp> {
               ),
             ),
             SizedBoxes.vertical15Px,
-            SignUpForm()
+            const SignUpForm()
           ],
         ),
       ),
