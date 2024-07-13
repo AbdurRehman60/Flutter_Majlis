@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
@@ -187,7 +186,7 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
                         fontFamily: 'Satoshi'),
-                    prefixIcon: Icon(Icons.local_phone_outlined),
+                    prefixIcon: const Icon(Icons.local_phone_outlined),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

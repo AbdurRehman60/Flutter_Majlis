@@ -61,7 +61,7 @@ class _LoginFormState extends State<LoginForm> {
             SizedBoxes.vertical26Px,
             CustomTextField(
               controller: emailController,
-              prefixIcon: Icon(Icons.email_outlined),
+              prefixIcon: const Icon(Icons.email_outlined),
               labelText: "Email Address",
               validator: validateEmail,
               labelStyle: MajlisTextTheme().body.copyWith(

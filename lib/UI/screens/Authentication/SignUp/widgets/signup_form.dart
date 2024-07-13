@@ -1,4 +1,3 @@
-import 'package:majlisapp/UI/screens/Authentication/SignUp/widgets/email_verification.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';

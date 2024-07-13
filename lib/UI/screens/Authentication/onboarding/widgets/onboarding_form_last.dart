@@ -1,8 +1,6 @@
 import 'package:country_state_city_pro/country_state_city_pro.dart';
-import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-import 'package:country_state_city/country_state_city.dart' as csc;
 import '../../../../Widgets/custom_button.dart';
 import '../../../../Widgets/custom_textfields.dart';
 
@@ -75,21 +73,21 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                 ),
 
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                       color: Colors.transparent,
                       width: 40
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                       color: Colors.transparent,
                       width: 40
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 contentPadding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10.0),
-                prefixIcon: Icon(Icons.location_off_outlined),
+                prefixIcon: const Icon(Icons.location_off_outlined),
 
                 filled: true,
                 fillColor: const Color.fromARGB(153, 255, 255, 255),
@@ -102,7 +100,7 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
             CustomTextField(
               controller: _streetAddressController,
               labelText: "Street Address",
-              prefixIcon: Icon(Icons.location_on),
+              prefixIcon: const Icon(Icons.location_on),
               filled: true,
               fillColor: const Color.fromARGB(153, 255, 255, 255),
             ),
@@ -110,7 +108,7 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
             CustomTextField(
               controller: _postalCodeController,
               labelText: "Postal Code",
-              prefixIcon: Icon(Icons.local_post_office),
+              prefixIcon: const Icon(Icons.local_post_office),
               filled: true,
               fillColor: const Color.fromARGB(153, 255, 255, 255),
             ),

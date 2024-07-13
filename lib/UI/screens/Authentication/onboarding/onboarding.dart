@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Authentication/Login/login.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/signup.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-import 'package:provider/provider.dart';
-import '../../../../providers/user_provider.dart';
 import '../../../Widgets/or_divider.dart';
 
 class Onboarding extends StatefulWidget {
