@@ -17,5 +17,5 @@ class Endpoints {
   static const Duration connectionTimeout = Duration(milliseconds: 15000);
 
 // auth endpoints
-
+  static const String logout = '/api/logout';
 }

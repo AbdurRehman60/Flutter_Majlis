@@ -18,14 +18,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
     TimeOfDay? selectedTime;
     final timeController = TextEditingController();
 
-    @override
-    void initState() {
-      super.initState();
-      selectedDate = DateTime.now();
-      dateController.text =
-          '${selectedDate!.day}-${selectedDate!.month}-${selectedDate!.year}';
-    }
-
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       appBar: AppBar(
