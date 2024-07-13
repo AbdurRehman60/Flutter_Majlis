@@ -138,38 +138,40 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 10),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                'Saturday, July 7 2024',
-                                style: MajlisTextTheme().heading6.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                      color: MajlisColorTheme().darkred,
-                                    ),
-                              ),
-                            ],
-                          ),
-                          const EventCard(
-                            title: 'Majlis @ Islamic Institute of NY',
-                            time: '3:45 pm',
-                            speaker: 'Maulana ABC',
-                            language: 'Urdu',
-                          ),
-                          const EventCard(
-                            title: 'Majlis @ Islamic Institute of NY',
-                            time: '3:45 pm',
-                            speaker: 'Maulana ABC',
-                            language: 'Urdu',
-                          ),
-                          const EventCard(
-                            title: 'Majlis @ Islamic Institute of NY',
-                            time: '3:45 pm',
-                            speaker: 'Maulana ABC',
-                            language: 'Urdu',
-                          ),
-                        ],
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  'Saturday, July 7 2024',
+                                  style: MajlisTextTheme().heading6.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                        color: MajlisColorTheme().darkred,
+                                      ),
+                                ),
+                              ],
+                            ),
+                            const EventCard(
+                              title: 'Majlis @ Islamic Institute of NY',
+                              time: '3:45 pm',
+                              speaker: 'Maulana ABC',
+                              language: 'Urdu',
+                            ),
+                            const EventCard(
+                              title: 'Majlis @ Islamic Institute of NY',
+                              time: '3:45 pm',
+                              speaker: 'Maulana ABC',
+                              language: 'Urdu',
+                            ),
+                            const EventCard(
+                              title: 'Majlis @ Islamic Institute of NY',
+                              time: '3:45 pm',
+                              speaker: 'Maulana ABC',
+                              language: 'Urdu',
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const Center(child: Text('My Majalis Content')),
