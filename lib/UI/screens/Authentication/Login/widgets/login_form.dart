@@ -69,6 +69,8 @@ class _LoginFormState extends State<LoginForm> {
                 fontWeight: FontWeight.w400,
                 fontFamily: 'Satoshi',
               ),
+              filled: true,
+              fillColor: const Color.fromARGB(153, 255, 255, 255),
             ),
             SizedBoxes.verticalMedium,
             CustomTextField(
@@ -78,6 +80,8 @@ class _LoginFormState extends State<LoginForm> {
                 height: 8,
                 width: 8,
               ),
+              filled: true,
+              fillColor: const Color.fromARGB(153, 255, 255, 255),
               labelText: "Password",
               obscureText: true,
               validator: validatePassword,

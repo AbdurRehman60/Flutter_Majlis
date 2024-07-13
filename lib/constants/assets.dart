@@ -4,6 +4,9 @@ class MajlisAssets{
 
   //icons
   static String pwdicon= 'assets/icons/pwdicon.png';
+  static String account= 'assets/icons/Account_icon.png';
+  static String gender= 'assets/icons/gender.png';
+  static String language= 'assets/icons/lang.png';
 
 
 }

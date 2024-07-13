@@ -40,6 +40,9 @@ dependencies:
   dio_cookie_manager: ^3.1.1
   shared_preferences: ^2.2.3
   provider: ^6.1.2
+  country_state_city_pro: ^0.0.6
+  csc_picker: ^0.2.7
+  country_state_city: ^0.1.6
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +72,7 @@ flutter:
     - assets/images/bottom logo.png
     - assets/images/
   #icons
+    - assets/icons/gender.png
     - assets/icons/
 
   fonts:

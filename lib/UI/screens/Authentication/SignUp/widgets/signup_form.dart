@@ -1,3 +1,4 @@
+import 'package:majlisapp/UI/screens/Authentication/SignUp/widgets/email_verification.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
@@ -60,7 +61,9 @@ class _SignUpFormState extends State<SignUpForm> {
             SizedBoxes.vertical26Px,
             CustomTextField(
               controller: emailController,
-              prefixIcon: Icon(Icons.email_outlined),
+              filled: true,
+              fillColor: const Color.fromARGB(153, 255, 255, 255),
+              prefixIcon: const Icon(Icons.email_outlined),
               labelText: "Email Address",
               validator: (value) => validateEmail(value),
               labelStyle: MajlisTextTheme().body.copyWith(
@@ -70,6 +73,8 @@ class _SignUpFormState extends State<SignUpForm> {
             ),
             SizedBoxes.verticalBig,
             CustomTextField(
+              filled: true,
+              fillColor: const Color.fromARGB(153, 255, 255, 255),
               controller: passwordController,
               prefixIcon: Image.asset(
                 MajlisAssets.pwdicon,
@@ -86,6 +91,8 @@ class _SignUpFormState extends State<SignUpForm> {
             ),
             SizedBoxes.verticalBig,
             CustomTextField(
+              filled: true,
+              fillColor: const Color.fromARGB(153, 255, 255, 255),
               controller: confirmPasswordController,
               prefixIcon: Image.asset(
                 MajlisAssets.pwdicon,
@@ -108,6 +115,13 @@ class _SignUpFormState extends State<SignUpForm> {
                     text: "Continue",
                     color: MajlisColorTheme().darkred,
                     onPressed: () => onSignUpPressed(userProvider),
+
+                    // onPressed: () => Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //     builder: (context) =>EmailVerification(email: emailController.text),
+                    //   ),
+                    // )
                   );
                 },
               ),

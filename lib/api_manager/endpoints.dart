@@ -17,9 +17,11 @@ class Endpoints {
   // connectTimeout
   static const Duration connectionTimeout = Duration(milliseconds: 15000);
 
+  // auth endpoints
   static const String signup = '/api/register';
   static const String login = '/api/login';
+  static const String isloggedin= '/api/isLoggedIn';
 
-// auth endpoints
+
 
 }

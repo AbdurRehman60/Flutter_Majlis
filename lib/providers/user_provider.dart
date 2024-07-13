@@ -64,7 +64,6 @@ class UserProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 200) {
-        print(message);
         _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
         _status = 'success';
         _message = 'User logged in successfully';
@@ -82,4 +81,58 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
+  // Future<void> updateUser(Map<String, dynamic> updatedUserData) async {
+  //   if (_user == null) {
+  //     _status = 'error';
+  //     _message = 'User not logged in';
+  //     _notify();
+  //     return;
+  //   }
+  //
+  //   try {
+  //     final Response response = await _client.put(
+  //       '${Endpoints.updateUser}/${_user!.id}',
+  //       data: updatedUserData,
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       _user = User.fromJson(response.data as Map<String, dynamic>);
+  //       _status = 'success';
+  //       _message = 'User updated successfully';
+  //     } else {
+  //       _status = 'error';
+  //       _message = response.data['message'] ?? 'Failed to update user';
+  //     }
+  //   } on DioException catch (e) {
+  //     _status = 'error';
+  //     _message = 'Network error: ${e.message}';
+  //   } catch (e) {
+  //     _status = 'error';
+  //     _message = 'An error occurred: ${e.toString()}';
+  //   }
+  //   _notify();
+  // }
+
+  Future<void> checkLoginStatus() async {
+    try {
+      final Response response = await _client.get(Endpoints.isloggedin);
+
+      if (response.statusCode == 200 && response.data['user'] != null) {
+        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
+        _status = 'logged_in';
+        _message = response.data['message'];
+      } else {
+        _user = null;
+        _status = 'logged_out';
+        _message = response.data['message'];
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
 }
