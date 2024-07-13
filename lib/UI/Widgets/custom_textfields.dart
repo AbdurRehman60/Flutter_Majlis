@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
     super.key,
@@ -38,7 +39,7 @@ class CustomTextField extends StatefulWidget {
     this.validator,
     this.cursorColor,
     this.inputFormatters,
-  })  : _controller = controller;
+  }) : _controller = controller;
 
   final TextEditingController? _controller;
   final String? initialValue;
@@ -77,6 +78,7 @@ class CustomTextField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
 
   @override
+  // ignore: library_private_types_in_public_api
   _CustomTextFieldState createState() => _CustomTextFieldState();
 }
 
@@ -94,7 +96,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       alignment: Alignment.centerRight,
       children: [
         Material(
-          elevation:4,
+          elevation: 4,
           borderRadius: BorderRadius.circular(8),
           child: TextFormField(
             enabled: widget.enabled,
@@ -134,7 +136,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: Colors.red),
                   ),
-
               errorText: widget.errorText,
               errorStyle: widget.errorStyle,
               hintText: widget.hintText,
@@ -152,8 +153,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
               labelStyle: widget.enabled
                   ? widget.labelStyle ?? MajlisTextTheme().subtext
                   : MajlisTextTheme()
-                  .subtext
-                  .copyWith(color: MajlisColorTheme().neutral400),
+                      .subtext
+                      .copyWith(color: MajlisColorTheme().neutral400),
               alignLabelWithHint: widget.alignLabelWithText,
             ),
             onTap: widget.onTap,
@@ -175,10 +176,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
               widget.errorText!,
               style: widget.errorStyle,
             ),
-          ),        if (widget.obscureText)
+          ),
+        if (widget.obscureText)
           IconButton(
             icon: Icon(
-              _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+              _obscureText
+                  ? Icons.visibility_outlined
+                  : Icons.visibility_off_outlined,
               color: MajlisColorTheme().neutral900,
             ),
             onPressed: () {

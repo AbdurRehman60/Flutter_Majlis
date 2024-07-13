@@ -7,7 +7,8 @@ class CustomButton extends StatelessWidget {
   final Color textColor;
   final VoidCallback onPressed;
   final double elevation;
-
+  final double width;
+  final double? height;
   const CustomButton({
     super.key,
     required this.text,
@@ -15,12 +16,15 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     this.textColor = Colors.white,
     this.elevation = 8.0,
+    required this.width,
+    this.height,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 254,
+      width: width,
+      height: height,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
