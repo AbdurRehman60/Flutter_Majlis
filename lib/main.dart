@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
+import 'package:majlisapp/UI/screens/Creat_Majlis/Widgets/submit_screen_creat.dart';
 import 'package:majlisapp/UI/screens/Creat_Majlis/creat_majlis_screen.dart';
+import 'package:majlisapp/UI/screens/Edit_Majlis_Screen/edit_majlis_screen.dart';
+import 'package:majlisapp/UI/screens/Majlis_View_Screen/majlis_view_screen.dart';
 import 'package:majlisapp/UI/screens/Splash/splash_screen.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/providers/user_provider.dart';
@@ -26,7 +29,7 @@ class MyApp extends StatelessWidget {
           title: 'Majlis Nearby',
           theme: ThemeData(),
           debugShowCheckedModeBanner: false,
-          home: const CreatMajlisScreen()),
+          home: const EditMajlisScreen()),
     );
   }
 }

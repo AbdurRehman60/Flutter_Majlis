@@ -40,4 +40,5 @@ class SizedBoxes {
   static SizedBox horizontalGargangua = const SizedBox(width: 30);
   static SizedBox horizontalExtraGargangua = const SizedBox(width: 40);
   static SizedBox horizontalExtrasGargangua = const SizedBox(width: 77);
+  static SizedBox horizontalExtrasbigGargangua = const SizedBox(width: 160);
 }
