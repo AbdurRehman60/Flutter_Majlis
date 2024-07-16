@@ -46,7 +46,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (context) {
-                            return const CreatMajlisScreen();
+                            return  CreatMajlisScreen();
                           },
                         ),
                       );

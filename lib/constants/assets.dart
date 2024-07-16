@@ -21,4 +21,5 @@ class MajlisAssets {
   static String langauge = 'assets/icons/Vector.png';
   static String saved = "assets/icons/saved.png";
   static String editmarker = "assets/icons/marker.svg";
+  static String location = "assets/icons/location.png";
 }

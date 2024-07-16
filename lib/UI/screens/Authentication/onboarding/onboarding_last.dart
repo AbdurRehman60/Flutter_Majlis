@@ -78,6 +78,3 @@ class _OnboardingLastState extends State<OnboardingLast> {
     );
   }
 }
-
-final TextEditingController streetaddress = TextEditingController();
-final TextEditingController postalcode = TextEditingController();

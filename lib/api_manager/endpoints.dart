@@ -20,8 +20,15 @@ class Endpoints {
   // auth endpoints
   static const String signup = '/api/register';
   static const String login = '/api/login';
-  static const String isloggedin= '/api/isLoggedIn';
+  static const String isLoggedIn= '/api/isLoggedIn';
   static const String logout= '/api/signout';
+  static const String verifyOtp= '/api/verify-otp';
+
+
+  //events
+  static const String CreateMajlis= '/api/events';
+  static const String getAllEvents= '/api/events';
+  static String getEventByID(String id)=>'/api/events';
 
 
 

@@ -1,6 +1,7 @@
+import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-
+import '../../../../../providers/user_provider.dart';
 import '../../onboarding/onboarding_one.dart';
 
 class EmailVerification extends StatefulWidget {
@@ -14,7 +15,7 @@ class EmailVerification extends StatefulWidget {
 
 class _EmailVerificationState extends State<EmailVerification> {
   final List<TextEditingController> _controllers =
-      List.generate(4, (index) => TextEditingController());
+  List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
 
   @override
@@ -34,6 +35,27 @@ class _EmailVerificationState extends State<EmailVerification> {
     }
     if (value.isEmpty && index > 0) {
       _focusNodes[index - 1].requestFocus();
+    }
+  }
+
+  Future<void> onVerifyPressed(UserProvider userProvider) async {
+    String otp = _controllers.map((e) => e.text).join();
+    await userProvider.verifyOTP(userProvider.id!.id, otp);
+    final message = userProvider.message;
+    if (userProvider.status == 'verified') {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const OnboardingOne(),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
     }
   }
 
@@ -107,11 +129,11 @@ class _EmailVerificationState extends State<EmailVerification> {
                   Text(
                     "Email Verification",
                     style: MajlisTextTheme().heading3.copyWith(
-                          color: MajlisColorTheme().darkred,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          fontFamily: 'Satoshi',
-                        ),
+                      color: MajlisColorTheme().darkred,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Satoshi',
+                    ),
                   ),
                   SizedBoxes.vertical26Px,
                   Text(
@@ -139,11 +161,11 @@ class _EmailVerificationState extends State<EmailVerification> {
                                 keyboardType: TextInputType.number,
                                 textAlign: TextAlign.center,
                                 style: MajlisTextTheme().heading3.copyWith(
-                                      color: MajlisColorTheme().darkred,
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w700,
-                                      fontFamily: 'Satoshi',
-                                    ),
+                                  color: MajlisColorTheme().darkred,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: 'Satoshi',
+                                ),
                                 decoration: InputDecoration(
                                   counterText: '',
                                   enabledBorder: OutlineInputBorder(
@@ -171,18 +193,17 @@ class _EmailVerificationState extends State<EmailVerification> {
                   ),
                   SizedBoxes.vertical26Px,
                   Center(
-                      child: CustomButton(
+                    child: Consumer<UserProvider>(
+                      builder: (context, userProvider, child) {
+                        return CustomButton(
                           width: 254,
                           text: "Verify",
                           color: MajlisColorTheme().darkred,
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const OnboardingOne(),
-                              ),
-                            );
-                          }))
+                          onPressed: () => onVerifyPressed(userProvider),
+                        );
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),

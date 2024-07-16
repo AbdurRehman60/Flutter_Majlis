@@ -28,17 +28,17 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             Text(
               'Filters',
               style: MajlisTextTheme().heading2.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: MajlisColorTheme().darkred,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
             ),
             SizedBoxes.verticalTiny,
             Text(
               'Select one or two tags to filter Majalis.',
               style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: MajlisColorTheme().darkred,
-                  ),
+                fontWeight: FontWeight.w500,
+                color: MajlisColorTheme().darkred,
+              ),
             ),
             SizedBoxes.vertical15Px,
             InkWell(
@@ -59,9 +59,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       child: Text(
                         'Remove Filters',
                         style: MajlisTextTheme().heading7.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: MajlisColorTheme().white,
-                            ),
+                          fontWeight: FontWeight.w500,
+                          color: MajlisColorTheme().white,
+                        ),
                       ),
                     ),
                   ),
@@ -95,9 +95,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Time',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -139,9 +139,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Languages',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -183,9 +183,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Gender',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -227,9 +227,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Date',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Wrap(
           spacing: 8.0,
@@ -324,7 +324,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       if (picked != null) {
                         setState(() {
                           _dateController.text =
-                              '${picked.day}-${picked.month}-${picked.year}';
+                          '${picked.day}-${picked.month}-${picked.year}';
                         });
                       }
                     },

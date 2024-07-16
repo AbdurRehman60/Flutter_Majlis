@@ -1,5 +1,7 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:jhijri/_src/_jHijri.dart';
+import 'package:majlisapp/UI/Widgets/custom_button.dart';
+import 'package:majlisapp/UI/screens/Creat_Majlis/creat_majlis_screen.dart';
 import 'package:majlisapp/UI/screens/home/widgets/saved_card.dart';
 import 'package:majlisapp/UI/screens/home/widgets/upcoming_card.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -100,7 +102,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       startsIn: "2 hours, 31 ",
                       tags: const ['NEW YORK', 'URDU', 'MAULANA XYZ'],
                       ontap: () {},
-                    )
+                    ),
+
+                    CustomButton(text: "Create", color: MajlisColorTheme().darkred, onPressed: (){
+                     Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>const CreatMajlisScreen(),
+                        ),
+                      );}, width: 120)
                   ],
                 ),
               )

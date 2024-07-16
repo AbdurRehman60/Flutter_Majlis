@@ -15,6 +15,9 @@ class UserProvider extends ChangeNotifier {
   User? _user;
   User? get user => _user;
 
+  User? _id;
+  User? get id => _id;
+
   String _status = '';
   String get status => _status;
 
@@ -36,12 +39,45 @@ class UserProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 201) {
-        _user = User.fromJson(response.data as Map<String, dynamic>);
-        _status = 'success';
-        _message = 'User registered successfully';
+        _status = 'otp_sent';
+        _message = 'OTP sent to your email. Please verify.';
+        _id = User(
+          id: response.data['userId'] as String,
+          email: email,
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        );
       } else {
         _status = 'error';
         _message = response.data['message'] ?? 'Failed to register user';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  Future<void> verifyOTP(String userId, String otp) async {
+    try {
+      final Response response = await _client.post(
+        Endpoints.verifyOtp,
+        data: {
+          'userId': userId,
+          'otp': otp,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
+        _status = 'verified';
+        _message = 'User verified successfully';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to verify OTP';
       }
     } on DioException catch (e) {
       _status = 'error';
@@ -81,7 +117,33 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  // Future<void> updateUser(Map<String, dynamic> updatedUserData) async {
+  Future<void> checkLoginStatus() async {
+    try {
+      final Response response = await _client.get(Endpoints.isLoggedIn);
+
+      if (response.statusCode == 200 && response.data['user'] != null) {
+        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
+        _status = 'logged_in';
+        _message = response.data['message'];
+      } else {
+        _user = null;
+        _status = 'logged_out';
+        _message = response.data['message'];
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+}
+
+
+
+// Future<void> updateUser(Map<String, dynamic> updatedUserData) async {
   //   if (_user == null) {
   //     _status = 'error';
   //     _message = 'User not logged in';
@@ -113,26 +175,3 @@ class UserProvider extends ChangeNotifier {
   //   _notify();
   // }
 
-  Future<void> checkLoginStatus() async {
-    try {
-      final Response response = await _client.get(Endpoints.isloggedin);
-
-      if (response.statusCode == 200 && response.data['user'] != null) {
-        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
-        _status = 'logged_in';
-        _message = response.data['message'];
-      } else {
-        _user = null;
-        _status = 'logged_out';
-        _message = response.data['message'];
-      }
-    } on DioException catch (e) {
-      _status = 'error';
-      _message = 'Network error: ${e.message}';
-    } catch (e) {
-      _status = 'error';
-      _message = 'An error occurred: ${e.toString()}';
-    }
-    _notify();
-  }
-}

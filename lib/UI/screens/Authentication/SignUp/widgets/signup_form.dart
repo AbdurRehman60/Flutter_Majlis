@@ -1,8 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../../../../providers/user_provider.dart';
+import 'email_verification.dart';
 
 class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
@@ -27,7 +29,7 @@ class _SignUpFormState extends State<SignUpForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             GestureDetector(
-              onTap: (){
+              onTap: () {
                 Navigator.of(context).pop();
               },
               child: Row(
@@ -112,17 +114,9 @@ class _SignUpFormState extends State<SignUpForm> {
                 builder: (context, userProvider, child) {
                   return CustomButton(
                     width: 254,
-
                     text: "Continue",
                     color: MajlisColorTheme().darkred,
                     onPressed: () => onSignUpPressed(userProvider),
-
-                    // onPressed: () => Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (context) =>EmailVerification(email: emailController.text),
-                    //   ),
-                    // )
                   );
                 },
               ),
@@ -193,13 +187,17 @@ class _SignUpFormState extends State<SignUpForm> {
         passwordController.text,
       );
       final message = userProvider.message;
-      if (userProvider.status == 'success') {
-        print(message);
+      if (userProvider.status == 'otp_sent') {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(message)),
         );
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => EmailVerification(email: emailController.text),
+          ),
+        );
       } else {
-        print(message);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(message)),
         );
