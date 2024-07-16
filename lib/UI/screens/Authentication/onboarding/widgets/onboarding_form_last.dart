@@ -1,10 +1,23 @@
 import 'package:country_state_city_pro/country_state_city_pro.dart';
-import 'package:majlisapp/UI/screens/home/homescreen.dart';
+import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import '../../../../../providers/user_provider.dart';
 import '../../../../Widgets/custom_button.dart';
+import '../../../home/homescreen.dart';
 
 class OnboardingFormLast extends StatefulWidget {
-  const OnboardingFormLast({super.key});
+  const OnboardingFormLast({
+    super.key,
+    required this.name,
+    required this.gender,
+    required this.preferredLanguage,
+    this.phoneNumber,
+  });
+
+  final String name;
+  final String gender;
+  final String preferredLanguage;
+  final String? phoneNumber;
 
   @override
   State<OnboardingFormLast> createState() => _OnboardingFormLastState();
@@ -12,8 +25,7 @@ class OnboardingFormLast extends StatefulWidget {
 
 class _OnboardingFormLastState extends State<OnboardingFormLast> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _streetAddressController =
-      TextEditingController();
+  final TextEditingController _streetAddressController = TextEditingController();
   final TextEditingController _postalCodeController = TextEditingController();
   final TextEditingController _countryController = TextEditingController();
   final TextEditingController _stateController = TextEditingController();
@@ -26,6 +38,9 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context);
+    final currentUser = userProvider.user;
+
     return Form(
       key: _formKey,
       child: Padding(
@@ -36,21 +51,21 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
             Text(
               "Almost there...",
               style: MajlisTextTheme().heading3.copyWith(
-                    color: MajlisColorTheme().darkred,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Satoshi',
-                  ),
+                color: MajlisColorTheme().darkred,
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Satoshi',
+              ),
             ),
             SizedBoxes.vertical15Px,
             Text(
               "Your Address",
               style: MajlisTextTheme().heading3.copyWith(
-                    color: MajlisColorTheme().darkred,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Satoshi',
-                  ),
+                color: MajlisColorTheme().darkred,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Satoshi',
+              ),
             ),
             SizedBoxes.vertical15Px,
             FormField(
@@ -90,8 +105,7 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                         prefixIcon: Image.asset(MajlisAssets.location),
                         filled: true,
                         fillColor: const Color.fromARGB(153, 255, 255, 255),
-                        suffixIcon:
-                            const Icon(Icons.keyboard_arrow_down_outlined),
+                        suffixIcon: const Icon(Icons.keyboard_arrow_down_outlined),
                       ),
                     ),
                     if (state.hasError)
@@ -190,14 +204,34 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                 width: 254,
                 text: "Sign Up",
                 color: MajlisColorTheme().darkred,
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState?.validate() ?? false) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const HomeScreen(),
-                      ),
-                    );
+                    final updatedUserData = {
+                      'name': widget.name,
+                      'gender': widget.gender,
+                      'preferredLanguage': widget.preferredLanguage,
+                      'phoneNumber': widget.phoneNumber,
+                      'country': _countryController.text,
+                      'state': _stateController.text,
+                      'city': _cityController.text,
+                      'address': _streetAddressController.text,
+                      'postalCode': _postalCodeController.text,
+                    };
+
+                    await userProvider.updateUser(currentUser!.id, updatedUserData);
+
+                    if (userProvider.status == 'success') {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(userProvider.message)),
+                      );
+                    }
                   }
                 },
               ),

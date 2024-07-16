@@ -2,7 +2,18 @@ import 'package:majlisapp/UI/screens/Authentication/onboarding/widgets/onboardin
 import 'package:majlisapp/constants/constants_export.dart';
 
 class OnboardingLast extends StatefulWidget {
-  const OnboardingLast({super.key});
+  const OnboardingLast({
+    super.key,
+    required this.name,
+    required this.gender,
+    required this.preferredLanguage,
+    this.phoneNumber,
+  });
+
+  final String name;
+  final String gender;
+  final String preferredLanguage;
+  final String? phoneNumber;
 
   @override
   State<OnboardingLast> createState() => _OnboardingLastState();
@@ -71,7 +82,12 @@ class _OnboardingLastState extends State<OnboardingLast> {
               ),
             ),
             SizedBoxes.vertical15Px,
-            const OnboardingFormLast()
+            OnboardingFormLast(
+              name: widget.name,
+              gender: widget.gender,
+              preferredLanguage: widget.preferredLanguage,
+              phoneNumber: widget.phoneNumber,
+            ),
           ],
         ),
       ),

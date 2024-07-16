@@ -1,4 +1,3 @@
-
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding_last.dart';
@@ -14,9 +13,9 @@ class OnboardingOneForm extends StatefulWidget {
 class _OnboardingOneFormState extends State<OnboardingOneForm> {
   final _formKey = GlobalKey<FormState>();
   TextEditingController fullNameController = TextEditingController();
-  TextEditingController conatctController = TextEditingController();
+  TextEditingController contactController = TextEditingController();
   String? _selectedGender;
-  String? _selectedlang;
+  String? _selectedLang;
 
   @override
   Widget build(BuildContext context) {
@@ -90,9 +89,9 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
                   icon: const Icon(Icons.keyboard_arrow_down_outlined),
                   items: ['Male', 'Female', 'Other']
                       .map((gender) => DropdownMenuItem<String>(
-                            value: gender,
-                            child: Text(gender),
-                          ))
+                    value: gender,
+                    child: Text(gender),
+                  ))
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -100,13 +99,13 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
                     });
                   },
                   validator: (value) =>
-                      value == null ? 'Gender is required' : null,
+                  value == null ? 'Gender is required' : null,
                 ),
               ),
             ),
             SizedBoxes.vertical15Px,
             Text(
-              "This allows us to show you Majalis according to your gender,",
+              "This allows us to show you Majalis according to your gender.",
               style: MajlisTextTheme().body.copyWith(
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
@@ -119,7 +118,7 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
               child: SizedBox(
                 height: 48,
                 child: DropdownButtonFormField<String>(
-                  value: _selectedlang,
+                  value: _selectedLang,
                   decoration: InputDecoration(
                     labelText: '--Select Preferred Language--*',
                     labelStyle: MajlisTextTheme().body.copyWith(
@@ -149,18 +148,18 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
                   ),
                   icon: const Icon(Icons.keyboard_arrow_down_outlined),
                   items: ['English', 'Urdu', "Hindi"]
-                      .map((gender) => DropdownMenuItem<String>(
-                            value: gender,
-                            child: Text(gender),
-                          ))
+                      .map((language) => DropdownMenuItem<String>(
+                    value: language,
+                    child: Text(language),
+                  ))
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
-                      _selectedlang = newValue;
+                      _selectedLang = newValue;
                     });
                   },
                   validator: (value) =>
-                      value == null ? 'Language is required' : null,
+                  value == null ? 'Language is required' : null,
                 ),
               ),
             ),
@@ -179,7 +178,7 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
               child: SizedBox(
                 height: 48,
                 child: TextFormField(
-                  controller: conatctController,
+                  controller: contactController,
                   decoration: InputDecoration(
                     labelText: 'Phone Number (Optional)',
                     labelStyle: MajlisTextTheme().body.copyWith(
@@ -211,21 +210,29 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
             ),
             SizedBoxes.vertical26Px,
             Center(
-                child: CustomButton(
-                    width: 254,
-
-                    text: "Sign Up",
-                    color: MajlisColorTheme().darkred,
-                    onPressed: () {
-                      if (_formKey.currentState?.validate() ?? false) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const OnboardingLast(),
-                          ),
-                        );
-                      }
-                    }))
+              child: CustomButton(
+                width: 254,
+                text: "Sign Up",
+                color: MajlisColorTheme().darkred,
+                onPressed: () {
+                  if (_formKey.currentState?.validate() ?? false) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OnboardingLast(
+                          name: fullNameController.text,
+                          gender: _selectedGender!,
+                          preferredLanguage: _selectedLang!,
+                          phoneNumber: contactController.text.isEmpty
+                              ? null
+                              : contactController.text,
+                        ),
+                      ),
+                    );
+                  }
+                },
+              ),
+            ),
           ],
         ),
       ),
@@ -234,7 +241,7 @@ class _OnboardingOneFormState extends State<OnboardingOneForm> {
 
   String? validateFullName(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return 'Full name is required';
     }
     return null;
   }

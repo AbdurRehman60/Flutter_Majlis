@@ -139,39 +139,43 @@ class UserProvider extends ChangeNotifier {
     }
     _notify();
   }
+
+
+
+  Future<void> updateUser(String id, Map<String, dynamic> updatedUserData) async {
+    if (_user == null) {
+      _status = 'error';
+      _message = 'User not logged in';
+      _notify();
+      return;
+    }
+
+    try {
+      final Response response = await _client.patch(
+        Endpoints.updateUser(id),
+        data: updatedUserData,
+      );
+
+      if (response.statusCode == 200) {
+        _user = User.fromJson(response.data as Map<String, dynamic>);
+        _status = 'success';
+        _message = 'User updated successfully';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to update user';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
 }
 
 
 
-// Future<void> updateUser(Map<String, dynamic> updatedUserData) async {
-  //   if (_user == null) {
-  //     _status = 'error';
-  //     _message = 'User not logged in';
-  //     _notify();
-  //     return;
-  //   }
-  //
-  //   try {
-  //     final Response response = await _client.put(
-  //       '${Endpoints.updateUser}/${_user!.id}',
-  //       data: updatedUserData,
-  //     );
-  //
-  //     if (response.statusCode == 200) {
-  //       _user = User.fromJson(response.data as Map<String, dynamic>);
-  //       _status = 'success';
-  //       _message = 'User updated successfully';
-  //     } else {
-  //       _status = 'error';
-  //       _message = response.data['message'] ?? 'Failed to update user';
-  //     }
-  //   } on DioException catch (e) {
-  //     _status = 'error';
-  //     _message = 'Network error: ${e.message}';
-  //   } catch (e) {
-  //     _status = 'error';
-  //     _message = 'An error occurred: ${e.toString()}';
-  //   }
-  //   _notify();
-  // }
 
