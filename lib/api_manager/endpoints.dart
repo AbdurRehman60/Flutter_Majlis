@@ -24,6 +24,8 @@ class Endpoints {
   static const String logout= '/api/signout';
   static const String verifyOtp= '/api/verify-otp';
   static String updateUser(String id)=>'/api/users/$id';
+  static const String resetPasswordRequest = '/api/request-password-reset';
+  static const String resetPassword = '/api/reset-password';
 
 
 

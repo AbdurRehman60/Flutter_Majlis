@@ -24,6 +24,9 @@ class UserProvider extends ChangeNotifier {
   String _message = '';
   String get message => _message;
 
+  final bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
   void _notify() {
     notifyListeners();
   }
@@ -174,7 +177,64 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> requestPasswordReset(String email) async {
+
+    try {
+      final Response response = await _client.post(
+        Endpoints.resetPasswordRequest,
+        data: {
+          'email': email,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        _status = 'otp_sent';
+        _message = 'OTP sent to your email. Please verify.';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to send OTP';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  Future<void> resetPassword(String email, String otp, String newPassword) async {
+    _notify();
+    try {
+      final Response response = await _client.post(
+        Endpoints.resetPassword,
+        data: {
+          'email': email,
+          'otp': otp,
+          'newPassword': newPassword,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        _status = 'success';
+        _message = 'Password reset successfully';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to reset password';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
 }
+
+
 
 
 

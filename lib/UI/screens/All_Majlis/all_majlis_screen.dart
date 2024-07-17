@@ -4,6 +4,9 @@ import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_card.dart';
 import 'package:majlisapp/UI/screens/Creat_Majlis/creat_majlis_screen.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
+import '../bottom_nav/bottom_bar.dart';
+import '../home/homescreen.dart';
+
 class AllMajlisScreen extends StatefulWidget {
   const AllMajlisScreen({super.key});
 
@@ -12,6 +15,8 @@ class AllMajlisScreen extends StatefulWidget {
 }
 
 class _AllMajlisScreenState extends State<AllMajlisScreen> {
+  int _currentIndex = 1;
+  final bool _isLoggedIn = true;
   void _showBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -20,6 +25,30 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
       },
     );
   }
+
+  void _navigateToDashboard() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return const HomeScreen();
+        },
+      ),
+    );
+  }
+
+  void _navigateToAllMajalis() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return const AllMajlisScreen();
+        },
+      ),
+    );
+  }
+
+  void _navigateToSettings() {
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +75,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (context) {
-                            return  CreatMajlisScreen();
+                            return  const CreatMajlisScreen();
                           },
                         ),
                       );
@@ -185,6 +214,19 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
             ],
           ),
         ),
+        bottomNavigationBar: _isLoggedIn
+            ? BottomNavigationBarWidget(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          navigateToDashboard: _navigateToDashboard,
+          navigateToAllMajalis: _navigateToAllMajalis,
+          navigateToSettings: _navigateToSettings,
+        )
+            : null,
       ),
     );
   }

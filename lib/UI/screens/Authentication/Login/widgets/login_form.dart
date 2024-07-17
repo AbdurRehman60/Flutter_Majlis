@@ -1,3 +1,4 @@
+import 'package:majlisapp/UI/screens/Authentication/Login/widgets/forgot_password.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
 import '../../../../../providers/user_provider.dart';
@@ -105,7 +106,12 @@ class _LoginFormState extends State<LoginForm> {
                     ),
                   ),
                   onPressed: () {
-                    // Implement forgot password functionality here
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ForgotPassword(),
+                      ),
+                    );
                   },
                 ),
               ],

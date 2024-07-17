@@ -22,4 +22,5 @@ class MajlisAssets {
   static String saved = "assets/icons/saved.png";
   static String editmarker = "assets/icons/marker.svg";
   static String location = "assets/icons/location.png";
+  static String home = "assets/icons/home.png";
 }
