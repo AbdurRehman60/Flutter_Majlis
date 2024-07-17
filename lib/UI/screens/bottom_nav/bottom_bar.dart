@@ -48,26 +48,29 @@ class BottomNavigationBarWidget extends StatelessWidget {
             }
           },
           selectedItemColor: currentIndex == 0 ? MajlisColorTheme().richerred : MajlisColorTheme().darkred,
-          unselectedItemColor: Colors.grey,
-          items: [
+          unselectedItemColor: const Color.fromARGB(191, 123, 143, 166),
+            items: [
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.home_filled,
-                color: currentIndex == 0 ? MajlisColorTheme().richerred: Colors.grey, // Active icon color for Dashboard
+                color: currentIndex == 0 ? MajlisColorTheme().richerred: const Color.fromARGB(191, 123, 143, 166)
+
               ),
               label: 'Dashboard',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.manage_search_outlined,
-                color: currentIndex == 1 ? MajlisColorTheme().richerred : Colors.grey,
+                color: currentIndex == 1 ? MajlisColorTheme().richerred : const Color.fromARGB(191, 123, 143, 166)
+
               ),
               label: 'All Majalis',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.settings,
-                color: currentIndex == 2 ? MajlisColorTheme().richerred : Colors.grey,
+                color: currentIndex == 2 ? MajlisColorTheme().richerred : const Color.fromARGB(191, 123, 143, 166)
+
               ),
               label: 'Settings',
             ),
