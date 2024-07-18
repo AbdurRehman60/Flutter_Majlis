@@ -1,9 +1,10 @@
-import 'package:majlisapp/UI/Widgets/searchbar.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/bottom_model_sheet.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_card.dart';
-import 'package:majlisapp/UI/screens/Creat_Majlis/creat_majlis_screen.dart';
+import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-
+import '../../../providers/creat_majlis_provider.dart';
+import '../../Widgets/searchbar.dart';
+import '../Creat_Majlis/creat_majlis_screen.dart';
 import '../bottom_nav/bottom_bar.dart';
 import '../home/homescreen.dart';
 
@@ -17,6 +18,14 @@ class AllMajlisScreen extends StatefulWidget {
 class _AllMajlisScreenState extends State<AllMajlisScreen> {
   int _currentIndex = 1;
   final bool _isLoggedIn = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() =>
+        Provider.of<EventProvider>(context, listen: false).fetchAllEvents());
+  }
+
   void _showBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -46,9 +55,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     );
   }
 
-  void _navigateToSettings() {
-  }
-
+  void _navigateToSettings() {}
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +64,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
       child: Scaffold(
         backgroundColor: MajlisColorTheme().tracesofember,
         body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 82, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 20),
           child: Column(
             children: [
               Row(
@@ -66,16 +73,16 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   Text(
                     'All Majalis',
                     style: MajlisTextTheme().heading3.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: MajlisColorTheme().darkred,
-                        ),
+                      fontWeight: FontWeight.w600,
+                      color: MajlisColorTheme().darkred,
+                    ),
                   ),
                   InkWell(
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (context) {
-                            return  const CreatMajlisScreen();
+                            return const CreatMajlisScreen();
                           },
                         ),
                       );
@@ -92,9 +99,9 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
               Text(
                 'These are Majalis from across the United States.',
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w500,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical15Px,
               Row(
@@ -107,8 +114,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                     child: Stack(
                       children: [
                         Container(
-                          width: MediaQuery.of(context).size.width *
-                              0.22, // adjust the size as needed
+                          width: MediaQuery.of(context).size.width * 0.22,
                           height: 45,
                           decoration: BoxDecoration(
                             color: MajlisColorTheme().richerred,
@@ -116,7 +122,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                             border: Border.all(
                                 color: MajlisColorTheme().richerred, width: 2),
                             borderRadius:
-                                const BorderRadius.all(Radius.circular(8)),
+                            const BorderRadius.all(Radius.circular(8)),
                           ),
                           child: const Padding(
                             padding: EdgeInsets.only(left: 20, top: 8),
@@ -171,40 +177,25 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 10),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'Saturday, July 7 2024',
-                                  style: MajlisTextTheme().heading6.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: MajlisColorTheme().darkred,
-                                      ),
-                                ),
-                              ],
+                      child: Consumer<EventProvider>(
+                        builder: (context, eventProvider, child) {
+                          if (eventProvider.events == null) {
+                            return const Center(
+                                child: CircularProgressIndicator());
+                          }
+                          return SingleChildScrollView(
+                            child: Column(
+                              children: eventProvider.events!.map((event) {
+                                return EventCard(
+                                  title: event.address,
+                                  time: event.time,
+                                  speaker: event.maulanaName,
+                                  language: event.language,
+                                );
+                              }).toList(),
                             ),
-                            const EventCard(
-                              title: 'Majlis @ Islamic Institute of NY',
-                              time: '3:45 pm',
-                              speaker: 'Maulana ABC',
-                              language: 'Urdu',
-                            ),
-                            const EventCard(
-                              title: 'Majlis @ Islamic Institute of NY',
-                              time: '3:45 pm',
-                              speaker: 'Maulana ABC',
-                              language: 'Urdu',
-                            ),
-                            const EventCard(
-                              title: 'Majlis @ Islamic Institute of NY',
-                              time: '3:45 pm',
-                              speaker: 'Maulana ABC',
-                              language: 'Urdu',
-                            ),
-                          ],
-                        ),
+                          );
+                        },
                       ),
                     ),
                     const Center(child: Text('My Majalis Content')),

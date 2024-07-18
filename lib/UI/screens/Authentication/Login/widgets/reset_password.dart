@@ -1,7 +1,6 @@
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-
 import '../../../../../providers/user_provider.dart';
 import '../../../../Widgets/custom_button.dart';
 

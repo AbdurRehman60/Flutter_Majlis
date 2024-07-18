@@ -2,7 +2,9 @@ import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class MajlisViewScreen extends StatefulWidget {
-  const MajlisViewScreen({super.key});
+  const MajlisViewScreen({super.key, required this.date});
+  final String date;
+
 
   @override
   State<MajlisViewScreen> createState() => _MajlisViewScreenState();
@@ -186,11 +188,13 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                     ),
               ),
               SizedBoxes.verticalGargangua,
-              CustomButton(
-                  text: "Get Directions",
-                  color: MajlisColorTheme().darkred,
-                  onPressed: () {},
-                  width: 300),
+              Center(
+                child: CustomButton(
+                    text: "Get Directions",
+                    color: MajlisColorTheme().darkred,
+                    onPressed: () {},
+                    width: 300),
+              ),
               SizedBoxes.vertical15Px,
               Text(
                 "Flyer",
@@ -200,11 +204,13 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                     ),
               ),
               SizedBoxes.vertical15Px,
-              CustomButton(
-                text: "Link to Flyer",
-                color: MajlisColorTheme().darkred,
-                onPressed: () {},
-                width: 300,
+              Center(
+                child: CustomButton(
+                  text: "Link to Flyer",
+                  color: MajlisColorTheme().darkred,
+                  onPressed: () {},
+                  width: 300,
+                ),
               ),
               SizedBoxes.verticalBig,
               Text(

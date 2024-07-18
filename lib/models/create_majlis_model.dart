@@ -8,7 +8,7 @@ class Event {
   final String gender;
   final String address;
   final String mapCoordinates;
-  final String? flyerLink;
+  final String flyerLink;
 
   Event({
     required this.userId,
@@ -20,7 +20,7 @@ class Event {
     required this.gender,
     required this.address,
     required this.mapCoordinates,
-    this.flyerLink,
+    required this.flyerLink,
   });
 
   Map<String, dynamic> toJson() {
@@ -34,22 +34,22 @@ class Event {
       'gender': gender,
       'address': address,
       'mapCoordinates': mapCoordinates,
-      if (flyerLink != null) 'flyerLink': flyerLink,
+      'flyerLink': flyerLink,
     };
   }
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
-      userId: json['userId'],
-      date: json['date'],
-      time: json['time'],
-      maulanaName: json['maulanaName'],
-      status: json['status'],
-      language: json['language'],
-      gender: json['gender'],
-      address: json['address'],
-      mapCoordinates: json['mapCoordinates'],
-      flyerLink: json['flyerLink'],
+      userId: json['userId']??'',
+      date: json['date']??'',
+      time: json['time']??'',
+      maulanaName: json['maulanaName']??'',
+      status: json['status']??'',
+      language: json['language']??'',
+      gender: json['gender']??'',
+      address: json['address']??'',
+      mapCoordinates: json['mapCoordinates']??'',
+      flyerLink: json['flyerLink']??'',
     );
   }
 }

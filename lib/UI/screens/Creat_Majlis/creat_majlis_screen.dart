@@ -500,6 +500,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         userId: userProvider.user?.id ?? '',
         status: 'In Review',
         mapCoordinates: '0,0',
+        flyerLink: '',
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';

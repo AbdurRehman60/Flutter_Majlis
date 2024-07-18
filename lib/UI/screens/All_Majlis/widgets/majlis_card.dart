@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:majlisapp/constants/color_theme.dart';
-import 'package:majlisapp/constants/sized_box.dart';
-import 'package:majlisapp/constants/text_theme.dart';
+import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
+import 'package:majlisapp/constants/constants_export.dart';
 
 class EventCard extends StatefulWidget {
   final String title;
@@ -16,6 +14,7 @@ class EventCard extends StatefulWidget {
     required this.speaker,
     required this.language,
   });
+
   @override
   State<EventCard> createState() => _EventCardState();
 }
@@ -33,16 +32,24 @@ class _EventCardState extends State<EventCard> {
               Text(
                 widget.title,
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: MajlisColorTheme().black,
-                    ),
+                  fontWeight: FontWeight.w800,
+                  color: MajlisColorTheme().black,
+                ),
               ),
-              SizedBoxes.horizontalLarge,
+              const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(top: 5),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_forward_ios_sharp),
-                  onPressed: () {}, // Add your toggle logic here
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return MajlisViewScreen(date: widget.time);
+                        },
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
