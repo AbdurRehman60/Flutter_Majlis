@@ -8,7 +8,9 @@ class Endpoints {
   static const String baseUrl = "http://192.168.0.106"; // saneha
 
   // Specific URLs
-  static const String serverURL = "https://buildd-majlis-nearby-backend.vercel.app";
+  static const String serverURL =
+      "https://buildd-majlis-nearby-backend.vercel.app";
+
   // static const String serverURL = "$baseUrl:$serverPort";
 
   // receiveTimeout
@@ -20,20 +22,21 @@ class Endpoints {
   // auth endpoints
   static const String signup = '/api/register';
   static const String login = '/api/login';
-  static const String isLoggedIn= '/api/isLoggedIn';
-  static const String logout= '/api/signout';
-  static const String verifyOtp= '/api/verify-otp';
-  static String updateUser(String id)=>'/api/users/$id';
+  static const String isLoggedIn = '/api/isLoggedIn';
+  static const String logout = '/api/signout';
+  static const String verifyOtp = '/api/verify-otp';
+
+  static String updateUser(String id) => '/api/users/$id';
   static const String resetPasswordRequest = '/api/request-password-reset';
   static const String resetPassword = '/api/reset-password';
 
-
-
   //events
-  static const String CreateMajlis= '/api/events';
-  static const String getAllEvents= '/api/events';
-  static String getEventByID(String id)=>'/api/events/$id';
+  static const String CreateMajlis = '/api/events';
+  static const String getAllEvents = '/api/events';
 
+  static String getEventByID(String id) => '/api/events/$id';
 
+  static String myMajlis(String userId) => '/api/events/user/$userId';
 
+  static String updateEvent(String Id) => '/api/events/$Id';
 }

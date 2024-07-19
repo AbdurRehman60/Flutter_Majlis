@@ -4,7 +4,9 @@ import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
 import 'package:majlisapp/UI/screens/home/widgets/saved_card.dart';
 import 'package:majlisapp/UI/screens/home/widgets/upcoming_card.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import 'package:provider/provider.dart';
 
+import '../../../providers/user_provider.dart';
 import '../bottom_nav/bottom_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -43,6 +45,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final username = userProvider.user?.name ?? '';
     HijriDate hijriDate = HijriDate.now();
     String getIslamicMonthName(String urduMonthName) {
       const monthMapping = {
@@ -79,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Hi, Shahzad!',
+                    'Hi, $username',
                     style: MajlisTextTheme().heading1.copyWith(
                       fontWeight: FontWeight.w800,
                       color: MajlisColorTheme().darkred,

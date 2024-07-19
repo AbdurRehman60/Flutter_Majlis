@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:majlisapp/constants/color_theme.dart';
 
 class CustomSearchBar extends StatefulWidget {
-  const CustomSearchBar({super.key});
+  const CustomSearchBar({super.key, required this.onChanged});
+  final ValueChanged<String> onChanged;
 
   @override
   State<CustomSearchBar> createState() => _CustomSearchBarState();
@@ -23,9 +24,8 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
       width: 230,
       height: 53,
       child: TextField(
-        onChanged: (value) {
-          Text('Type Majlis Name or Maulana $value');
-        },
+        controller: _searchController,
+        onChanged: widget.onChanged,
         decoration: InputDecoration(
           hintText: 'Type Majlis Name or Maulana',
           hintStyle: TextStyle(fontSize: 12, color: MajlisColorTheme().darkred),

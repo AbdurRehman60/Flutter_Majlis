@@ -1,18 +1,39 @@
+import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class MajlisViewScreen extends StatefulWidget {
-  const MajlisViewScreen({super.key, required this.date});
-  final String date;
+  const MajlisViewScreen(
+      {super.key,
+        required this.date,
+        required this.time,
+        required this.maulanaName,
+        required this.address,
+        required this.language,
+        required this.gender});
 
+  final String date;
+  final String gender;
+  final String language;
+  final String address;
+  final String time;
+  final String maulanaName;
 
   @override
   State<MajlisViewScreen> createState() => _MajlisViewScreenState();
 }
 
 class _MajlisViewScreenState extends State<MajlisViewScreen> {
+  String _formatDate(String date) {
+    final DateTime parsedDate = DateTime.parse(date);
+    final DateFormat formatter = DateFormat('dd MMM yyyy');
+    return formatter.format(parsedDate);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final formattedDate = _formatDate(widget.date);
+
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       appBar: AppBar(
@@ -70,28 +91,28 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "OTP (Open to Public)",
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: MajlisColorTheme().richerred,
-                    ),
+                  fontWeight: FontWeight.w500,
+                  color: MajlisColorTheme().richerred,
+                ),
               ),
               SizedBoxes.vertical10Px,
               Text(
-                "Majlis @ Islamic Center NY",
+                "Majlis @ ${widget.address}",
                 style: MajlisTextTheme().heading2.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w700,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical10Px,
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Men and Women",
+                    widget.gender,
                     style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: MajlisColorTheme().black,
-                        ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().black,
+                    ),
                   ),
                   Row(
                     children: [
@@ -101,11 +122,11 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                       ),
                       SizedBoxes.horizontal2Px,
                       Text(
-                        "URDU",
+                        widget.language,
                         style: MajlisTextTheme().heading7.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: MajlisColorTheme().ricepaddy,
-                            ),
+                          fontWeight: FontWeight.w700,
+                          color: MajlisColorTheme().ricepaddy,
+                        ),
                       ),
                     ],
                   )
@@ -118,40 +139,48 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               SizedBoxes.vertical10Px,
               Row(
                 children: [
-                  Text(
-                    "Date",
-                    style: MajlisTextTheme().heading6.copyWith(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        textAlign: TextAlign.left,
+                        "Date",
+                        style: MajlisTextTheme().heading6.copyWith(
                           fontWeight: FontWeight.w700,
                           color: MajlisColorTheme().darkred,
                         ),
+                      ),
+                      SizedBoxes.vertical10Px,
+
+                      Text(
+                        formattedDate,
+                        style: MajlisTextTheme().heading6.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: MajlisColorTheme().black,
+                        ),
+                      ),
+                    ],
                   ),
                   SizedBoxes.horizontalExtrasbigGargangua,
-                  Text(
-                    "Time",
-                    style: MajlisTextTheme().heading6.copyWith(
+                  Column(
+                    children: [
+                      Text(
+                        "Time",
+                        style: MajlisTextTheme().heading6.copyWith(
                           fontWeight: FontWeight.w700,
                           color: MajlisColorTheme().darkred,
                         ),
-                  ),
-                ],
-              ),
-              SizedBoxes.vertical10Px,
-              Row(
-                children: [
-                  Text(
-                    "Saturday, July 7 2024",
-                    style: MajlisTextTheme().heading6.copyWith(
+                      ),
+                      SizedBoxes.vertical10Px,
+
+                      Text(
+                        widget.time,
+                        style: MajlisTextTheme().heading6.copyWith(
                           fontWeight: FontWeight.w500,
                           color: MajlisColorTheme().black,
                         ),
-                  ),
-                  SizedBoxes.horizontal24Px,
-                  Text(
-                    "3:45 pm",
-                    style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().black,
-                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -159,33 +188,33 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "Maulana",
                 style: MajlisTextTheme().heading6.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w700,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical10Px,
               Text(
-                "Seyyed Hossein Nasr",
+                widget.maulanaName,
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: MajlisColorTheme().black,
-                    ),
+                  fontWeight: FontWeight.w500,
+                  color: MajlisColorTheme().black,
+                ),
               ),
               SizedBoxes.verticalBig,
               Text(
                 "Address",
                 style: MajlisTextTheme().heading6.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w700,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical10Px,
               Text(
-                "Islamic Cultural Center New York (ICCNY)\n\n1711 3rd Ave,\nNew York, NY 10029",
+                widget.address,
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: MajlisColorTheme().black,
-                    ),
+                  fontWeight: FontWeight.w500,
+                  color: MajlisColorTheme().black,
+                ),
               ),
               SizedBoxes.verticalGargangua,
               Center(
@@ -199,9 +228,9 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "Flyer",
                 style: MajlisTextTheme().heading6.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w700,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical15Px,
               Center(
@@ -216,17 +245,17 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "Notes from Host",
                 style: MajlisTextTheme().heading6.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w700,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical10Px,
               Text(
                 "Kindly make sure to arrive on time to avoid any inconvenience. Take care of your belongings, the management will not be responsible for anything.",
                 style: MajlisTextTheme().body.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: MajlisColorTheme().black,
-                    ),
+                  fontWeight: FontWeight.w600,
+                  color: MajlisColorTheme().black,
+                ),
               ),
             ],
           ),

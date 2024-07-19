@@ -497,10 +497,11 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         gender: selectedGender!,
         language: selectedLanguage!,
         address: addressController.text,
-        userId: userProvider.user?.id ?? '',
         status: 'In Review',
         mapCoordinates: '0,0',
         flyerLink: '',
+        //user's id not event id
+        id:userProvider.user?.id ?? '',
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';

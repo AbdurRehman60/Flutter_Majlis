@@ -1,18 +1,25 @@
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
+import 'package:majlisapp/UI/screens/Edit_majlis/edit_majlis.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class EventCard extends StatefulWidget {
+  final String date;
   final String title;
   final String time;
   final String speaker;
   final String language;
+  final String gender;
+  final VoidCallback onPressed;
 
   const EventCard({
     super.key,
+    required this.gender,
+    required this.date,
     required this.title,
     required this.time,
     required this.speaker,
     required this.language,
+    required this.onPressed
   });
 
   @override
@@ -29,27 +36,42 @@ class _EventCardState extends State<EventCard> {
         children: [
           Row(
             children: [
-              Text(
-                widget.title,
-                style: MajlisTextTheme().heading7.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: MajlisColorTheme().black,
+              Expanded(
+                child: Container(
+                  constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.7),
+                  child: Text(
+                    widget.title,
+                    style: MajlisTextTheme().heading7.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().black,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                  ),
                 ),
               ),
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(top: 5),
                 child: IconButton(
-                  icon: const Icon(Icons.arrow_forward_ios_sharp),
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return MajlisViewScreen(date: widget.time);
-                        },
-                      ),
-                    );
-                  },
+                  icon: const Icon(Icons.arrow_forward_ios_rounded),
+                  // onPressed: () {
+                  //   Navigator.of(context).push(
+                  //     MaterialPageRoute(
+                  //       builder: (context) {
+                  //         return EditMajlis(
+                  //           date: widget.date,
+                  //           time: widget.time,
+                  //           maulanaName: widget.speaker,
+                  //           address: widget.title,
+                  //           language: widget.language,
+                  //           gender: widget.gender,
+                  //         );
+                  //       },
+                  //     ),
+                  //   );
+                  // },
+                  onPressed: widget.onPressed,
                 ),
               ),
             ],

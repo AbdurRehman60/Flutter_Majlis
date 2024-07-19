@@ -8,23 +8,29 @@ class UserProvider extends ChangeNotifier {
   factory UserProvider() => _instance;
 
   UserProvider._internal();
+
   static final UserProvider _instance = UserProvider._internal();
 
   final DioClient _client = DioClient();
 
   User? _user;
+
   User? get user => _user;
 
   User? _id;
+
   User? get id => _id;
 
   String _status = '';
+
   String get status => _status;
 
   String _message = '';
+
   String get message => _message;
 
   final bool _isLoading = false;
+
   bool get isLoading => _isLoading;
 
   void _notify() {
@@ -143,9 +149,8 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-
-
-  Future<void> updateUser(String id, Map<String, dynamic> updatedUserData) async {
+  Future<void> updateUser(
+      String id, Map<String, dynamic> updatedUserData) async {
     if (_user == null) {
       _status = 'error';
       _message = 'User not logged in';
@@ -178,7 +183,6 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> requestPasswordReset(String email) async {
-
     try {
       final Response response = await _client.post(
         Endpoints.resetPasswordRequest,
@@ -204,7 +208,8 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> resetPassword(String email, String otp, String newPassword) async {
+  Future<void> resetPassword(
+      String email, String otp, String newPassword) async {
     _notify();
     try {
       final Response response = await _client.post(
@@ -232,13 +237,4 @@ class UserProvider extends ChangeNotifier {
     }
     _notify();
   }
-
-
-
 }
-
-
-
-
-
-
