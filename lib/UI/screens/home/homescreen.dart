@@ -40,8 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _navigateToSettings() {
-  }
+  void _navigateToSettings() {}
 
   @override
   Widget build(BuildContext context) {
@@ -84,10 +83,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     'Hi, $username',
-                    style: MajlisTextTheme().heading1.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                    style: MajlisTextTheme().heading3.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: MajlisColorTheme().darkred,
+                        ),
                   ),
                   InkWell(
                     onTap: () {},
@@ -101,9 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 islamicDate,
                 style: MajlisTextTheme().heading5.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w400,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.verticalGargangua,
               UpcomingEventCard(
@@ -143,16 +142,16 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: _isLoggedIn
           ? BottomNavigationBarWidget(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        navigateToDashboard: _navigateToDashboard,
-        navigateToAllMajalis: _navigateToAllMajalis,
-        navigateToSettings: _navigateToSettings,
-      )
+              currentIndex: _currentIndex,
+              onTap: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              navigateToDashboard: _navigateToDashboard,
+              navigateToAllMajalis: _navigateToAllMajalis,
+              navigateToSettings: _navigateToSettings,
+            )
           : null,
     );
   }

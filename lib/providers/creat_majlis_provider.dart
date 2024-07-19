@@ -7,11 +7,9 @@ import '../models/create_majlis_model.dart';
 class EventProvider with ChangeNotifier {
   final DioClient _dioClient = DioClient();
 
-
   Event? _id;
 
   Event? get id => _id;
-
 
   List<Event>? _events;
   List<Event>? _filteredEvents;
@@ -67,13 +65,16 @@ class EventProvider with ChangeNotifier {
 
   Future<List<Event>> fetchAllEvents() async {
     try {
-      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
+      final response = await Dio()
+          .get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> &&
+          jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events =
+              data.map((event) => Event.fromJson(event)).toList();
           for (var event in events) {
             print(event.id);
           }
@@ -84,10 +85,12 @@ class EventProvider with ChangeNotifier {
 
           return events;
         } else {
-          throw Exception('Unexpected response format: missing data key or data is not a list');
+          throw Exception(
+              'Unexpected response format: missing data key or data is not a list');
         }
       } else {
-        throw Exception('Failed to load events: unexpected response format or status code not 200');
+        throw Exception(
+            'Failed to load events: unexpected response format or status code not 200');
       }
     } catch (error) {
       if (error is DioException) {
@@ -116,10 +119,12 @@ class EventProvider with ChangeNotifier {
 
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> &&
+          jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events =
+              data.map((event) => Event.fromJson(event)).toList();
           _myEvents = events;
           _filteredMyEvents = events;
           notifyListeners();
@@ -168,7 +173,6 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
   Future<void> updateEvent(Event event, String flyerPath, String userId) async {
     final Map<String, dynamic> updates = event.toJson();
     FormData formData = FormData.fromMap(updates);
@@ -183,7 +187,7 @@ class EventProvider with ChangeNotifier {
     }
 
     try {
-      final response = await _dioClient.put(
+      final response = await _dioClient.patch(
         Endpoints.updateEvent(event.id),
         data: formData,
         options: Options(contentType: 'multipart/form-data'),
@@ -245,5 +249,3 @@ class EventProvider with ChangeNotifier {
     }
   }
 }
-
-

@@ -1,4 +1,5 @@
 class Event {
+  // final String name;
   final String id;
   final String date;
   final String time;
@@ -12,6 +13,7 @@ class Event {
   final String? userid;
 
   Event({
+    // required this.name,
     required this.id,
     this.userid,
     required this.date,
@@ -27,6 +29,7 @@ class Event {
 
   Map<String, dynamic> toJson() {
     return {
+      // 'name': name,
       'id': id,
       'date': date,
       'time': time,
@@ -42,17 +45,18 @@ class Event {
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
-      id: json['_id']??'',
-      userid: json['userid']??'',
-      date: json['date']??'',
-      time: json['time']??'',
-      maulanaName: json['maulanaName']??'',
-      status: json['status']??'',
-      language: json['language']??'',
-      gender: json['gender']??'',
-      address: json['address']??'',
-      mapCoordinates: json['mapCoordinates']??'',
-      flyerLink: json['flyerLink']??'',
+      // name: json['name'] ?? "",
+      id: json['_id'] ?? '',
+      userid: json['userid'] ?? '',
+      date: json['date'] ?? '',
+      time: json['time'] ?? '',
+      maulanaName: json['maulanaName'] ?? '',
+      status: json['status'] ?? '',
+      language: json['language'] ?? '',
+      gender: json['gender'] ?? '',
+      address: json['address'] ?? '',
+      mapCoordinates: json['mapCoordinates'] ?? '',
+      flyerLink: json['flyerLink'] ?? '',
     );
   }
 }

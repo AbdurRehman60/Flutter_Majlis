@@ -1,3 +1,6 @@
+import 'package:geocoding/geocoding.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:majlisapp/UI/screens/Location/Get_Location_Screen.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
@@ -15,6 +18,7 @@ class CreatMajlisScreen extends StatefulWidget {
 }
 
 class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
+  final TextEditingController nameController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
   final TextEditingController maulanaNameController = TextEditingController();
@@ -26,10 +30,10 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   String? selectedGender;
   String? selectedLanguage;
   List<File?>? images = [];
+  LatLng? selectedLocation;
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       appBar: AppBar(
@@ -75,75 +79,136 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         ),
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(25),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Create Majlis',
-                  style: MajlisTextTheme().heading1.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: MajlisColorTheme().darkred,
-                  ),
-                ),
-                SizedBoxes.vertical15Px,
-                Text(
-                  ' Your Majlis will be OTP',
-                  style: MajlisTextTheme().headline.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: MajlisColorTheme().black,
-                  ),
-                ),
-                SizedBoxes.verticalMicro,
-                Text(
-                  ' Open to Public',
-                  style: MajlisTextTheme().small.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: MajlisColorTheme().richerred,
-                  ),
-                ),
-                SizedBoxes.vertical26Px,
-                Text(
-                  'Date & Time*',
-                  style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: MajlisColorTheme().darkred,
-                  ),
-                ),
-                SizedBoxes.vertical10Px,
-                Row(
-                  children: [
-                    Card(
-                      elevation: 5,
-                      child: Container(
-                        height: 42,
-                        width: 150,
-                        decoration: BoxDecoration(
-                          color: MajlisColorTheme().white,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              InkWell(
-                                onTap: _pickDate,
-                                child: Icon(
-                                  Icons.calendar_month_outlined,
-                                  color: MajlisColorTheme().darkred,
+          child: Padding(
+        padding: const EdgeInsets.all(25),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Create Majlis',
+                style: MajlisTextTheme().heading1.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical15Px,
+              Text(
+                ' Your Majlis will be OTP',
+                style: MajlisTextTheme().headline.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: MajlisColorTheme().black,
+                    ),
+              ),
+              SizedBoxes.verticalMicro,
+              Text(
+                ' Open to Public',
+                style: MajlisTextTheme().small.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().richerred,
+                    ),
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                'Majlis Name*',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical10Px,
+              CustomTextField(
+                controller: nameController,
+                prefixIcon: const Icon(Icons.person_pin_sharp,
+                    color: Color(0xFF860010)),
+                hintText: "Mjalis Name",
+                hintStyle: const TextStyle(color: Color(0xFF860010)),
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Maulana name is required'
+                    : null,
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                'Date & Time*',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical10Px,
+              Row(
+                children: [
+                  Card(
+                    elevation: 5,
+                    child: Container(
+                      height: 42,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        color: MajlisColorTheme().white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            InkWell(
+                              onTap: _pickDate,
+                              child: Icon(
+                                Icons.calendar_month_outlined,
+                                color: MajlisColorTheme().darkred,
+                              ),
+                            ),
+                            SizedBoxes.horizontalMedium,
+                            Expanded(
+                              child: IgnorePointer(
+                                child: TextFormField(
+                                  controller: dateController,
+                                  decoration: InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: 'Select Date',
+                                    hintStyle: TextStyle(
+                                      fontSize: 16,
+                                      color: MajlisColorTheme().darkred,
+                                    ),
+                                  ),
                                 ),
                               ),
-                              SizedBoxes.horizontalMedium,
-                              Expanded(
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    elevation: 5,
+                    child: Container(
+                      height: 42,
+                      width: 142,
+                      decoration: BoxDecoration(
+                        color: MajlisColorTheme().white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            InkWell(
+                              onTap: _pickTime,
+                              child: Icon(
+                                Icons.access_time_outlined,
+                                color: MajlisColorTheme().darkred,
+                              ),
+                            ),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 8, top: 5),
                                 child: IgnorePointer(
                                   child: TextFormField(
-                                    controller: dateController,
+                                    controller: timeController,
                                     decoration: InputDecoration(
                                       border: InputBorder.none,
-                                      hintText: 'Select Date',
+                                      hintText: 'Select Time',
                                       hintStyle: TextStyle(
                                         fontSize: 16,
                                         color: MajlisColorTheme().darkred,
@@ -152,336 +217,384 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    Card(
-                      elevation: 5,
-                      child: Container(
-                        height: 42,
-                        width: 142,
-                        decoration: BoxDecoration(
-                          color: MajlisColorTheme().white,
-                          borderRadius: BorderRadius.circular(8),
+                  )
+                ],
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                'Maulana*',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical10Px,
+              CustomTextField(
+                controller: maulanaNameController,
+                prefixIcon: const Icon(Icons.person_pin_sharp,
+                    color: Color(0xFF860010)),
+                hintText: "Name of Maulana",
+                hintStyle: const TextStyle(color: Color(0xFF860010)),
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Maulana name is required'
+                    : null,
+              ),
+              SizedBoxes.vertical26Px,
+              Row(
+                children: [
+                  Text(
+                    'Gender*',
+                    style: MajlisTextTheme().heading6.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: MajlisColorTheme().darkred,
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              InkWell(
-                                onTap: _pickTime,
-                                child: Icon(
-                                  Icons.access_time_outlined,
-                                  color: MajlisColorTheme().darkred,
-                                ),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 8, top: 5),
-                                  child: IgnorePointer(
-                                    child: TextFormField(
-                                      controller: timeController,
-                                      decoration: InputDecoration(
-                                        border: InputBorder.none,
-                                        hintText: 'Select Time',
-                                        hintStyle: TextStyle(
-                                          fontSize: 16,
-                                          color: MajlisColorTheme().darkred,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                  ),
+                  SizedBoxes.horizontalExtrasGargangua,
+                  Text(
+                    'Language*',
+                    style: MajlisTextTheme().heading6.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: MajlisColorTheme().darkred,
+                        ),
+                  ),
+                ],
+              ),
+              SizedBoxes.vertical10Px,
+              Row(
+                children: [
+                  Material(
+                    borderRadius: BorderRadius.circular(10),
+                    elevation: 4,
+                    child: SizedBox(
+                      height: 50,
+                      width: 150,
+                      child: DropdownButtonFormField<String>(
+                        value: selectedGender,
+                        decoration: InputDecoration(
+                          labelText: '--Select--',
+                          labelStyle: MajlisTextTheme().body.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Satoshi'),
+                          prefixIcon: Image.asset(
+                            MajlisAssets.gender,
                           ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: MajlisColorTheme().white,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: MajlisColorTheme().black,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          filled: true,
+                          fillColor: const Color.fromARGB(153, 255, 255, 255),
                         ),
+                        icon: const Icon(Icons.keyboard_arrow_down_outlined),
+                        items: ['Male', 'Female', 'Other']
+                            .map((gender) => DropdownMenuItem<String>(
+                                  value: gender,
+                                  child: Text(gender),
+                                ))
+                            .toList(),
+                        onChanged: (String? newValue) {
+                          setState(() {
+                            selectedGender = newValue;
+                          });
+                        },
+                        validator: (value) =>
+                            value == null ? 'Gender is required' : null,
                       ),
-                    )
-                  ],
-                ),
-                SizedBoxes.vertical26Px,
-                Text(
-                  'Maulana*',
-                  style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBoxes.horizontal10Px,
+                  Material(
+                    borderRadius: BorderRadius.circular(10),
+                    elevation: 4,
+                    child: SizedBox(
+                      height: 50,
+                      width: 150,
+                      child: DropdownButtonFormField<String>(
+                        value: selectedLanguage,
+                        decoration: InputDecoration(
+                          labelText: '--Select--',
+                          labelStyle: MajlisTextTheme().body.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Satoshi'),
+                          prefixIcon: Image.asset(
+                            MajlisAssets.language,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: MajlisColorTheme().white,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: MajlisColorTheme().black,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          filled: true,
+                          fillColor: const Color.fromARGB(153, 255, 255, 255),
+                        ),
+                        icon: const Icon(Icons.keyboard_arrow_down_outlined),
+                        items: ['English', 'Urdu', "Hindi"]
+                            .map((lang) => DropdownMenuItem<String>(
+                                  value: lang,
+                                  child: Text(lang),
+                                ))
+                            .toList(),
+                        onChanged: (String? newValue) {
+                          setState(() {
+                            selectedLanguage = newValue;
+                          });
+                        },
+                        validator: (value) =>
+                            value == null ? 'Language is required' : null,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                'Address',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical10Px,
+              Text(
+                'Write the full address of the location, or pinpoint the location from the map.',
+                style: MajlisTextTheme().heading7.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.verticalBig,
+              CustomTextField(
+                controller: addressController,
+                prefixIcon:
+                    const Icon(Icons.location_pin, color: Color(0xFF860010)),
+                hintText: "Complete Address",
+                hintStyle: const TextStyle(color: Color(0xFF860010)),
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Address is required'
+                    : null,
+              ),
+              SizedBoxes.vertical15Px,
+              Text(
+                'or',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: MajlisColorTheme().darkred,
+                    ),
+              ),
+              SizedBoxes.vertical15Px,
+              GestureDetector(
+                onTap: () async {
+                  Map<String, dynamic>? result = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const GetLocationScreen(),
+                    ),
+                  );
+
+                  if (result != null && result['position'] != null) {
+                    LatLng position = result['position'] as LatLng;
+                    String address = result['address'] as String;
+
+                    setState(() {
+                      selectedLocation = position;
+                      addressController.text = address;
+                    });
+                  }
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
                     color: MajlisColorTheme().darkred,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.location_on_outlined,
+                          color: MajlisColorTheme().white),
+                      SizedBoxes.horizontal15Px,
+                      Text(
+                        'Point on Map',
+                        style: MajlisTextTheme().heading7.copyWith(
+                              color: MajlisColorTheme().white,
+                            ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBoxes.vertical10Px,
-                CustomTextField(
-                  controller: maulanaNameController,
-                  prefixIcon: const Icon(Icons.person_pin_sharp, color: Color(0xFF860010)),
-                  hintText: "Name of Maulana",
-                  hintStyle: const TextStyle(color: Color(0xFF860010)),
-                  validator: (value) => value == null || value.isEmpty ? 'Maulana name is required' : null,
-                ),
-                SizedBoxes.vertical26Px,
-                Row(
-                  children: [
-                    Text(
-                      'Gender*',
-                      style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
+              ),
+              SizedBoxes.vertical26Px,
+              Text(
+                'Upload Flyer',
+                style: MajlisTextTheme().heading6.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MajlisColorTheme().darkred,
                     ),
-                    SizedBoxes.horizontalExtrasGargangua,
-                    Text(
-                      'Language*',
-                      style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBoxes.vertical10Px,
-                Row(
-                  children: [
-                    Material(
-                      borderRadius: BorderRadius.circular(10),
-                      elevation: 4,
-                      child: SizedBox(
-                        height: 50,
-                        width: 150,
-                        child: DropdownButtonFormField<String>(
-                          value: selectedGender,
-                          decoration: InputDecoration(
-                            labelText: '--Select--',
-                            labelStyle: MajlisTextTheme().body.copyWith(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: 'Satoshi'),
-                            prefixIcon: Image.asset(
-                              MajlisAssets.gender,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: MajlisColorTheme().white,
-                              ),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: MajlisColorTheme().black,
-                              ),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            filled: true,
-                            fillColor: const Color.fromARGB(153, 255, 255, 255),
-                          ),
-                          icon: const Icon(Icons.keyboard_arrow_down_outlined),
-                          items: ['Male', 'Female', 'Other']
-                              .map((gender) => DropdownMenuItem<String>(
-                            value: gender,
-                            child: Text(gender),
-                          ))
-                              .toList(),
-                          onChanged: (String? newValue) {
-                            setState(() {
-                              selectedGender = newValue;
-                            });
-                          },
-                          validator: (value) => value == null ? 'Gender is required' : null,
-                        ),
-                      ),
-                    ),
-                    SizedBoxes.horizontal10Px,
-                    Material(
-                      borderRadius: BorderRadius.circular(10),
-                      elevation: 4,
-                      child: SizedBox(
-                        height: 50,
-                        width: 150,
-                        child: DropdownButtonFormField<String>(
-                          value: selectedLanguage,
-                          decoration: InputDecoration(
-                            labelText: '--Select--',
-                            labelStyle: MajlisTextTheme().body.copyWith(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: 'Satoshi'),
-                            prefixIcon: Image.asset(
-                              MajlisAssets.language,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: MajlisColorTheme().white,
-                              ),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: MajlisColorTheme().black,
-                              ),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            filled: true,
-                            fillColor: const Color.fromARGB(153, 255, 255, 255),
-                          ),
-                          icon: const Icon(Icons.keyboard_arrow_down_outlined),
-                          items: ['English', 'Urdu', "Hindi"]
-                              .map((lang) => DropdownMenuItem<String>(
-                            value: lang,
-                            child: Text(lang),
-                          ))
-                              .toList(),
-                          onChanged: (String? newValue) {
-                            setState(() {
-                              selectedLanguage = newValue;
-                            });
-                          },
-                          validator: (value) => value == null ? 'Language is required' : null,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBoxes.vertical26Px,
-                Text(
-                  'Address',
-                  style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: MajlisColorTheme().darkred,
-                  ),
-                ),
-                SizedBoxes.vertical10Px,
-                Text(
-                  'Write the full address of the location, or pinpoint the location from the map.',
-                  style: MajlisTextTheme().heading7.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: MajlisColorTheme().darkred,
-                  ),
-                ),
-                SizedBoxes.verticalBig,
-                CustomTextField(
-                  prefixIcon: const Icon(Icons.location_on_outlined, color: Color(0xFF860010)),
-                  hintText: "Full Address",
-                  hintStyle: const TextStyle(color: Color(0xFF860010)),
-                  controller: addressController,
-                  validator: (value) => value == null || value.isEmpty ? 'Address is required' : null,
-                ),
-                SizedBoxes.vertical15Px,
-                Text(
-                  'or',
-                  style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: MajlisColorTheme().darkred,
-                  ),
-                ),
-                SizedBoxes.vertical15Px,
-                CustomButton(
-                  text: "Point on Map",
-                  color: MajlisColorTheme().darkred,
-                  onPressed: () {},
-                  width: 310,
-                ),
-                SizedBoxes.vertical26Px,
-                Row(
-                  children: [
-                    Text(
-                      'Upload Flyer (Optional)',
-                      style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
-                    ),
-                    SizedBoxes.horizontalBig,
-                    InkWell(
-                      onTap: _pickImages,
-                      child: Stack(
+              ),
+              SizedBoxes.vertical15Px,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: List.generate(images!.length + 1, (index) {
+                    if (index < images!.length) {
+                      return Stack(
                         children: [
                           Container(
-                            width: MediaQuery.of(context).size.width * 0.22, // adjust the size as needed
-                            height: 40,
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 4), // margin between items
+                            width: 100,
+                            height: 100,
                             decoration: BoxDecoration(
-                              color: MajlisColorTheme().darkred,
-                              shape: BoxShape.rectangle,
-                              border: Border.all(color: MajlisColorTheme().richerred, width: 2),
-                              borderRadius: const BorderRadius.all(Radius.circular(8)),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.only(left: 20, top: 8),
-                              child: Text(
-                                'upload',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                ),
+                              borderRadius: BorderRadius.circular(8),
+                              image: DecorationImage(
+                                image: FileImage(images![index]!),
+                                fit: BoxFit.cover,
                               ),
                             ),
                           ),
-                          const Positioned(
-                            top: 12,
-                            left: 2,
-                            child: Icon(
-                              Icons.upload_file_outlined,
-                              size: 20,
-                              color: Colors.white,
+                          Positioned(
+                            top: 5,
+                            right: 5,
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  images?.removeAt(index);
+                                });
+                              },
+                              child: Icon(
+                                Icons.close,
+                                color: MajlisColorTheme().white,
+                                size: 20,
+                              ),
                             ),
                           ),
                         ],
-                      ),
-                    )
-                  ],
+                      );
+                    } else {
+                      return GestureDetector(
+                        onTap: _pickImages,
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 4),
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                            color: MajlisColorTheme().darkred,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.add_a_photo,
+                              color: MajlisColorTheme().white,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  }),
                 ),
-              ],
-            ),
+              )
+            ],
           ),
         ),
-      ),
+      )),
     );
   }
 
-  void _pickDate() async {
-    final DateTime? picked = await showDatePicker(
+  Future<void> _pickDate() async {
+    DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2022),
-      lastDate: DateTime(2030),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
     );
-    if (picked != null) {
+    if (pickedDate != null && pickedDate != selectedDate) {
       setState(() {
-        selectedDate = picked;
-        dateController.text = '${picked.year}-${picked.month}-${picked.day}';
+        selectedDate = pickedDate;
+        dateController.text = "${selectedDate!.toLocal()}".split(' ')[0];
       });
     }
   }
 
-  void _pickTime() async {
-    final TimeOfDay? picked = await showTimePicker(
+  Future<void> _pickTime() async {
+    TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
     );
-    if (picked != null) {
+    if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
-        selectedTime = picked;
-        timeController.text = '${picked.hour}:${picked.minute}';
+        selectedTime = pickedTime;
+        timeController.text = pickedTime.format(context);
       });
     }
   }
 
-  void _pickImages() async {
-    final List<Media>? res = await ImagesPicker.pick(
-      count: 20,
+  Future<void> _pickImages() async {
+    List<Media>? pickedImages = await ImagesPicker.pick(
+      count: 5,
       pickType: PickType.image,
     );
+    if (pickedImages != null) {
+      setState(() {
+        images = pickedImages.map((media) => File(media.path)).toList();
+      });
+    }
+  }
 
-    if (res != null) {
-      for (var media in res) {
-        images?.add(File(media.path));
+  Future<String> _getAddressFromLatLng(LatLng latLng) async {
+    try {
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+        latLng.latitude,
+        latLng.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+
+        String address = [
+          place.street,
+          place.locality,
+          place.postalCode,
+          place.country,
+        ].where((part) => part != null && part.isNotEmpty).join(', ');
+
+        return address;
+      } else {
+        return 'Unknown location';
       }
-      setState(() {});
+    } catch (e) {
+      print(e);
+      return 'Unknown location';
     }
   }
 
@@ -497,26 +610,23 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         gender: selectedGender!,
         language: selectedLanguage!,
         address: addressController.text,
+        id: userProvider.user?.id ?? '',
         status: 'In Review',
         mapCoordinates: '0,0',
         flyerLink: '',
-        //user's id not event id
-        id:userProvider.user?.id ?? '',
+        // name: nameController.text,
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
       eventProvider.createEvent(event, flyerLink).then((_) {
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Event created successfully'))
-        );
+            const SnackBar(content: Text('Event created successfully')));
         Navigator.of(context).pop();
       }).catchError((error) {
         ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Failed to create event'))
-        );
+            const SnackBar(content: Text('Failed to create event')));
       });
     }
   }
-
 }
