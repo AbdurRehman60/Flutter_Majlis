@@ -1,10 +1,15 @@
 import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../providers/save_majlis_provider.dart';
+import '../../../../providers/user_provider.dart';
 
 class MajlisViewScreen extends StatefulWidget {
   const MajlisViewScreen(
       {super.key,
+        required this.eventid,
         required this.date,
         required this.time,
         required this.maulanaName,
@@ -12,6 +17,7 @@ class MajlisViewScreen extends StatefulWidget {
         required this.language,
         required this.gender});
 
+  final String eventid;
   final String date;
   final String gender;
   final String language;
@@ -24,10 +30,52 @@ class MajlisViewScreen extends StatefulWidget {
 }
 
 class _MajlisViewScreenState extends State<MajlisViewScreen> {
+  bool isBookmarked = false;
+  String? errorMessage;
+
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
     final DateFormat formatter = DateFormat('dd MMM yyyy');
     return formatter.format(parsedDate);
+  }
+
+  void _addBookmark() async {
+    final savedProvider = Provider.of<SavedProvider>(context, listen: false);
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    String userId = userProvider.user?.id ?? '';
+
+    try {
+      await savedProvider.addBookmark(userId, widget.eventid);
+      setState(() {
+        isBookmarked = true;
+        errorMessage = null;
+      });
+    } catch (e) {
+      setState(() {
+        errorMessage = e.toString();
+      });
+      _showErrorDialog(errorMessage!);
+    }
+  }
+
+  void _showErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Error'),
+          content: Text(message),
+          actions: [
+            TextButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -40,18 +88,19 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
         backgroundColor: Colors.transparent,
         actions: [
           IconButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
+            onPressed: _addBookmark,
             icon: Material(
               elevation: 4,
               color: MajlisColorTheme().white,
               borderRadius: BorderRadius.circular(8),
               clipBehavior: Clip.hardEdge,
               child: SizedBox(
-                  width: 37,
-                  height: 37,
-                  child: Image.asset(MajlisAssets.saved)),
+                width: 37,
+                height: 37,
+                child: isBookmarked
+                    ? Icon(Icons.bookmark, color: MajlisColorTheme().darkred)
+                    : Image.asset(MajlisAssets.saved),
+              ),
             ),
           ),
         ],
@@ -151,7 +200,6 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                         ),
                       ),
                       SizedBoxes.vertical10Px,
-
                       Text(
                         formattedDate,
                         style: MajlisTextTheme().heading6.copyWith(
@@ -172,7 +220,6 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                         ),
                       ),
                       SizedBoxes.vertical10Px,
-
                       Text(
                         widget.time,
                         style: MajlisTextTheme().heading6.copyWith(

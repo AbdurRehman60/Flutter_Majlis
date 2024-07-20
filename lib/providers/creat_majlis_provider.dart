@@ -17,11 +17,14 @@ class EventProvider with ChangeNotifier {
   Event? _singleEvent;
 
   List<Event>? get events => _filteredEvents;
+
   Event? get singleEvent => _singleEvent;
 
   List<Event>? _myEvents;
   List<Event>? _filteredMyEvents;
+
   List<Event>? get myEvents => _myEvents;
+
   List<Event>? get filteredMyEvents => _filteredMyEvents;
 
   Future<void> createEvent(Event event, String flyerPath) async {
@@ -75,11 +78,7 @@ class EventProvider with ChangeNotifier {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
           List<Event> events =
-          data.map((event) => Event.fromJson(event)).toList();
-          for (var event in events) {
-            print(event.id);
-          }
-
+              data.map((event) => Event.fromJson(event)).toList();
           _events = events;
           _filteredEvents = events;
           notifyListeners();
@@ -125,7 +124,7 @@ class EventProvider with ChangeNotifier {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
           List<Event> events =
-          data.map((event) => Event.fromJson(event)).toList();
+              data.map((event) => Event.fromJson(event)).toList();
           _myEvents = events;
           _filteredMyEvents = events;
           notifyListeners();
@@ -174,7 +173,8 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateEvent(UpdateEvent event, String flyerPath, String userId) async {
+  Future<void> updateEvent(
+      UpdateEvent event, String flyerPath, String userId) async {
     final Map<String, dynamic> updates = event.toJson();
     FormData formData = FormData.fromMap(updates);
 

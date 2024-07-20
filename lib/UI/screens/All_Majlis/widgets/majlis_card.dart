@@ -1,5 +1,3 @@
-import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
-import 'package:majlisapp/UI/screens/Edit_majlis/edit_majlis.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class EventCard extends StatefulWidget {

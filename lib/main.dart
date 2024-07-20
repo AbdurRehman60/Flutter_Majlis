@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/screens/Splash/splash_screen.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/providers/creat_majlis_provider.dart';
+import 'package:majlisapp/providers/save_majlis_provider.dart';
 import 'package:majlisapp/providers/user_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -18,6 +19,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => EventProvider()),
+        ChangeNotifierProvider(create: (_) => SavedProvider()),
       ],
       child: MaterialApp(
           routes: {

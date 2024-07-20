@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_card.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
 import 'package:majlisapp/UI/screens/Edit_majlis/edit_majlis.dart';
@@ -34,12 +33,10 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
       Provider.of<EventProvider>(context, listen: false)
           .fetchAllEvents()
           .then((_) {
-        print('All events fetched');
       });
       Provider.of<EventProvider>(context, listen: false)
           .fetchMyMajlis(userId)
           .then((_) {
-        print('My majlis fetched');
       });
     });
   }
@@ -128,7 +125,6 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                 children: [
                   CustomSearchBar(
                     onChanged: (value) {
-                      print('Search query: $value');
                       if (_selectedTabIndex == 0) {
                         Provider.of<EventProvider>(context, listen: false)
                             .filterEvents(value);
@@ -234,6 +230,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                                       MaterialPageRoute(
                                         builder: (context) {
                                           return MajlisViewScreen(
+                                            eventid: event.id ?? '',
                                             date: event.date,
                                             time: event.time,
                                             language: event.language,

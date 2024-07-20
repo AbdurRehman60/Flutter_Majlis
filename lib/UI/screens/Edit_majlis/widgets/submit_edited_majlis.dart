@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/constants/constants_export.dart';
-import 'dart:io';
-import '../../../../models/create_majlis_model.dart';
 import '../../../../models/update_event_model.dart';
 import '../../../../providers/creat_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';

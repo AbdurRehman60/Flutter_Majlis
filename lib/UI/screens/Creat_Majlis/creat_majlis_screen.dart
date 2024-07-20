@@ -504,7 +504,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                       return GestureDetector(
                         onTap: _pickImages,
                         child: Container(
-                          margin: EdgeInsets.symmetric(horizontal: 4),
+                          margin: const EdgeInsets.symmetric(horizontal: 4),
                           width: 100,
                           height: 100,
                           decoration: BoxDecoration(
@@ -593,7 +593,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         return 'Unknown location';
       }
     } catch (e) {
-      print(e);
       return 'Unknown location';
     }
   }
@@ -617,15 +616,12 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
             ? '${selectedLocation!.latitude},${selectedLocation!.longitude}'
             : '0,0',
         flyerLink: '',
-        country: 'CountryName', // Replace with actual value
-        city: 'CityName',       // Replace with actual value
-        state: 'StateName',     // Replace with actual value
+        country: 'CountryName',
+        city: 'CityName',
+        state: 'StateName',
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
-
-      print('Event Data: ${event.toJson()}');
-      print('Flyer Path: $flyerLink');
 
       eventProvider.createEvent(event, flyerLink).then((_) {
         ScaffoldMessenger.of(context).showSnackBar(
