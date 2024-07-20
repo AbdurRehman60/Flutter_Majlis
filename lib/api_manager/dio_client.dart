@@ -20,7 +20,6 @@ class DioClient {
   final Dio _dio = Dio(options);
   final cookieJar = CookieJar();
 
-
   Future<void> _saveCookies(List<Cookie> cookies) async {
     // print('saving cookie - $cookies');
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -46,12 +45,12 @@ class DioClient {
   }
 
   Future<dynamic> get(
-      String uri, {
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     try {
       final List<Cookie> cookies1 = await _loadCookies();
       options ??= Options();
@@ -76,19 +75,19 @@ class DioClient {
   }
 
   Future<dynamic> post(
-      String uri, {
-        data,
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onSendProgress,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     final List<Cookie> cookies1 = await _loadCookies();
     options ??= Options();
     options.headers = {
       'cookie':
-      cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
+          cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
     };
 
     final Response response = await _dio.post(
@@ -101,7 +100,7 @@ class DioClient {
       onReceiveProgress: onReceiveProgress,
     );
     final List<Cookie> cookies =
-    await cookieJar.loadForRequest(response.requestOptions.uri);
+        await cookieJar.loadForRequest(response.requestOptions.uri);
     if (cookies.isNotEmpty) {
       await _saveCookies(cookies);
     }
@@ -109,12 +108,12 @@ class DioClient {
   }
 
   Future<dynamic> logout(
-      String uri, {
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     try {
       final List<Cookie> cookies1 = await _loadCookies();
       options ??= Options();
@@ -139,19 +138,19 @@ class DioClient {
   }
 
   Future<dynamic> put(
-      String uri, {
-        data,
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onSendProgress,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     final List<Cookie> cookies1 = await _loadCookies();
     options ??= Options();
     options.headers = {
       'cookie':
-      cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
+          cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
     };
 
     final Response response = await _dio.put(
@@ -164,26 +163,27 @@ class DioClient {
       onReceiveProgress: onReceiveProgress,
     );
     final List<Cookie> cookies =
-    await cookieJar.loadForRequest(response.requestOptions.uri);
+        await cookieJar.loadForRequest(response.requestOptions.uri);
     if (cookies.isNotEmpty) {
       await _saveCookies(cookies);
     }
     return response;
   }
+
   Future<dynamic> patch(
-      String uri, {
-        data,
-        Map<String, dynamic>? queryParameters,
-        Options? options,
-        CancelToken? cancelToken,
-        ProgressCallback? onSendProgress,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     final List<Cookie> cookies1 = await _loadCookies();
     options ??= Options();
     options.headers = {
       'cookie':
-      cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
+          cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
     };
 
     final Response response = await _dio.patch(
@@ -196,10 +196,41 @@ class DioClient {
       onReceiveProgress: onReceiveProgress,
     );
     final List<Cookie> cookies =
-    await cookieJar.loadForRequest(response.requestOptions.uri);
+        await cookieJar.loadForRequest(response.requestOptions.uri);
     if (cookies.isNotEmpty) {
       await _saveCookies(cookies);
     }
+    return response;
+  }
+
+  Future<dynamic> delete(
+    String uri, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final List<Cookie> cookies1 = await _loadCookies();
+    options ??= Options();
+    options.headers = {
+      'cookie':
+          cookies1.map((cookie) => '${cookie.name}=${cookie.value}').join('; ')
+    };
+
+    final Response response = await _dio.delete(
+      uri,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+    );
+
+    final List<Cookie> cookies =
+        await cookieJar.loadForRequest(response.requestOptions.uri);
+    if (cookies.isNotEmpty) {
+      await _saveCookies(cookies);
+    }
+
     return response;
   }
 }

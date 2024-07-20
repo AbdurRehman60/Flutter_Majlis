@@ -65,19 +65,17 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks[0];
 
-        // Create a list of address components, excluding empty ones
         List<String> addressComponents = [
-          place.street,
           place.subLocality,
+          place.subThoroughfare,
           place.locality,
-          place.postalCode,
+          place.administrativeArea,
           place.country
         ]
             .where((component) => component != null && component.isNotEmpty)
             .map((component) => component!)
             .toList();
 
-        // Join the address components with commas
         String address = addressComponents.join(', ');
 
         setState(() {

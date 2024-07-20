@@ -40,6 +40,11 @@ class MajlisColorTheme {
   Color get eeriesturquoise => const Color(0xFF02262B);
   Color get darkred => const Color(0xFF860010);
   Color get success => const Color(0xff00CF78);
+  Color get greenwhatsap => const Color(0xff25D366);
+  Color get darkgreen => const Color(0xff00CF78);
+  Color get lightred => const Color(0xffED3737);
+  Color get grey => const Color(0x8022262B);
+  Color get green1 => const Color.fromARGB(1, 43, 177, 64);
 
   //Gradient colors
 }

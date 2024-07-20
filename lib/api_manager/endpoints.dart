@@ -31,7 +31,8 @@ class Endpoints {
   static const String resetPassword = '/api/reset-password';
 
   //events
-  static const String createMajlis = 'https://buildd-majlis-nearby-backend.vercel.app/api/events';
+  static const String createMajlis =
+      'https://buildd-majlis-nearby-backend.vercel.app/api/events';
   static const String getAllEvents = '/api/events';
 
   static String getEventByID(String id) => '/api/events/$id';
@@ -41,4 +42,8 @@ class Endpoints {
   static String updateEvent(String Id) => '/api/events/$Id';
 
   static String saveMajlis = '/api/bookmarks';
+
+  static String deleteuseracc(String id) => '/api/users/$id';
+  static String userupdatedata(String id) => '/api/users/$id';
+  static String getuserdata(String id) => '/api/users/$id';
 }

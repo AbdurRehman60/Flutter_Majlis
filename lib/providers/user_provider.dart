@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/user_model.dart';
 import 'package:majlisapp/api_manager/dio_client.dart';
 import 'package:majlisapp/api_manager/endpoints.dart';
@@ -227,6 +228,108 @@ class UserProvider extends ChangeNotifier {
       } else {
         _status = 'error';
         _message = response.data['message'] ?? 'Failed to reset password';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  Future<void> launchWhatsap() async {
+    const whatsappUrl = "https://web.whatsapp.com";
+    final Uri uri = Uri.parse(whatsappUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(
+        Uri.parse(whatsappUrl),
+        mode: LaunchMode.inAppBrowserView,
+      );
+    } else {
+      throw 'Could not launch $whatsappUrl';
+    }
+  }
+
+  Future<void> DeleteUser(String id) async {
+    try {
+      final Response response =
+          await _client.delete(Endpoints.deleteuseracc(id));
+
+      if (response.statusCode == 200) {
+        _status = 'Deleted';
+        _message = 'Account Deleted successfully';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to delete Account';
+        if (kDebugMode) {
+          print('Error: ${response.data}');
+        }
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  // ignore: non_constant_identifier_names
+  Future<void> Signout(String id) async {
+    try {
+      final Response response =
+          await _client.post(Endpoints.logout, data: {'userId': id});
+
+      if (kDebugMode) {
+        print('Response data: ${response.data}');
+      }
+      if (response.statusCode == 200) {
+        _status = 'verified';
+        _message = 'Logout successfully';
+        if (kDebugMode) {
+          print('Logout successful');
+        }
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to logout user';
+        if (kDebugMode) {
+          print('Logout failed: $_message');
+        }
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  Future<void> getUserData(String id) async {
+    if (_user == null) {
+      _status = 'error';
+      _message = 'User not logged in';
+      _notify();
+      return;
+    }
+
+    try {
+      final Response response = await _client.get(
+        Endpoints.getuserdata(id),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data as Map<String, dynamic>;
+        _user = User.fromJson(data['user']);
+        _status = 'success';
+        _message = 'User data retrieved successfully';
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to retrive user';
       }
     } on DioException catch (e) {
       _status = 'error';

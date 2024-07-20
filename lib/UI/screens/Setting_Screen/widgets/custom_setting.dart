@@ -11,13 +11,14 @@ class CustomSetting extends StatelessWidget {
   final Color? textcolor;
   final bool showChevron;
 
-  const CustomSetting(
-      {super.key,
-      required this.image,
-      this.onPressed,
-      required this.name,
-      this.textcolor,
-      this.showChevron = true});
+  const CustomSetting({
+    super.key,
+    required this.image,
+    this.onPressed,
+    required this.name,
+    this.textcolor,
+    this.showChevron = true,
+  }); //ttt
 
   @override
   Widget build(BuildContext context) {

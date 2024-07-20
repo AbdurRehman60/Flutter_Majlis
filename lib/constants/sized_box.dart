@@ -23,6 +23,10 @@ class SizedBoxes {
   );
   static SizedBox verticalGargangua = const SizedBox(height: 30);
   static SizedBox verticalExtraGargangua = const SizedBox(height: 40);
+  static SizedBox vertical56Px = const SizedBox(height: 56);
+  static SizedBox vertical50Px = const SizedBox(height: 50);
+  static SizedBox vertical100Px = const SizedBox(height: 100);
+  static SizedBox vertical115Px = const SizedBox(height: 115);
 
   //Horizontal sized boxes
   static SizedBox horizontal2Px = const SizedBox(width: 2);

@@ -1,6 +1,7 @@
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_card.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
 import 'package:majlisapp/UI/screens/Edit_majlis/edit_majlis.dart';
+import 'package:majlisapp/UI/screens/Setting_Screen/setting_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../../providers/creat_majlis_provider.dart';
@@ -32,12 +33,10 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     Future.microtask(() {
       Provider.of<EventProvider>(context, listen: false)
           .fetchAllEvents()
-          .then((_) {
-      });
+          .then((_) {});
       Provider.of<EventProvider>(context, listen: false)
           .fetchMyMajlis(userId)
-          .then((_) {
-      });
+          .then((_) {});
     });
   }
 
@@ -70,7 +69,15 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     );
   }
 
-  void _navigateToSettings() {}
+  void _navigateToSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return const SettingScreen();
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

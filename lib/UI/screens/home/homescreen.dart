@@ -1,6 +1,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jhijri/_src/_jHijri.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
+import 'package:majlisapp/UI/screens/Setting_Screen/setting_screen.dart';
 import 'package:majlisapp/UI/screens/home/widgets/saved_card.dart';
 import 'package:majlisapp/UI/screens/home/widgets/upcoming_card.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -40,7 +41,15 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _navigateToSettings() {}
+  void _navigateToSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return const SettingScreen();
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
