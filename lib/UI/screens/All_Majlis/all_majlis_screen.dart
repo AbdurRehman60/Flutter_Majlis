@@ -276,7 +276,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => EditMajlis(
-                                          eventid: event.id,
+                                          majlisName: event.majlisName,
+                                          eventid: event.id ?? '',
                                           date: event.date,
                                           time: event.time,
                                           language: event.language,

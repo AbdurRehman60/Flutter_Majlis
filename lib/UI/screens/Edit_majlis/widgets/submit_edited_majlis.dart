@@ -7,12 +7,14 @@ import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'dart:io';
 import '../../../../models/create_majlis_model.dart';
+import '../../../../models/update_event_model.dart';
 import '../../../../providers/creat_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
 
 class SubmitEditedMajlis extends StatefulWidget {
   const SubmitEditedMajlis({
     super.key,
+    required this.majlisName,
     required this.address,
     required this.time,
     required this.date,
@@ -21,7 +23,7 @@ class SubmitEditedMajlis extends StatefulWidget {
     required this.speaker,
     required this.eventid,
   });
-
+ final String majlisName;
   final String eventid;
   final String date;
   final String address;
@@ -535,7 +537,8 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
       final userProvider = Provider.of<UserProvider>(context, listen: false);
       final eventProvider = Provider.of<EventProvider>(context, listen: false);
 
-      final event = Event(
+      final event = UpdateEvent(
+        majlisName: widget.majlisName,
         id: widget.eventid,
         date: dateController.text,
         time: timeController.text,
@@ -546,14 +549,13 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
         userid: userProvider.user?.id ?? '',
         status: 'In Review',
         mapCoordinates: '0,0',
-        flyerLink: '',
+        flyerLink: '', country: '', city: '', state: '',
         // name: nameController.text,
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
-      eventProvider
-          .updateEvent(event, flyerLink, userProvider.user?.id ?? '')
+      eventProvider.updateEvent(event, flyerLink, userProvider.user?.id ?? '')
           .then((_) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Event updated successfully')));

@@ -31,7 +31,7 @@ class Endpoints {
   static const String resetPassword = '/api/reset-password';
 
   //events
-  static const String CreateMajlis = '/api/events';
+  static const String createMajlis = 'https://buildd-majlis-nearby-backend.vercel.app/api/events';
   static const String getAllEvents = '/api/events';
 
   static String getEventByID(String id) => '/api/events/$id';

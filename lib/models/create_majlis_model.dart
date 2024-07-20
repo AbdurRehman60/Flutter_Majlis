@@ -1,6 +1,6 @@
 class Event {
-  // final String name;
-  final String id;
+  final String majlisName;
+  final String? id;
   final String date;
   final String time;
   final String maulanaName;
@@ -9,13 +9,16 @@ class Event {
   final String gender;
   final String address;
   final String mapCoordinates;
-  final String flyerLink;
-  final String? userid;
+  final String? flyerLink;
+  final String? userId;
+  final String country;
+  final String city;
+  final String state;
 
   Event({
-    // required this.name,
-    required this.id,
-    this.userid,
+    required this.majlisName,
+    this.id,
+    this.userId,
     required this.date,
     required this.time,
     required this.maulanaName,
@@ -24,13 +27,15 @@ class Event {
     required this.gender,
     required this.address,
     required this.mapCoordinates,
-    required this.flyerLink,
+    this.flyerLink,
+    required this.country,
+    required this.city,
+    required this.state,
   });
 
   Map<String, dynamic> toJson() {
     return {
-      // 'name': name,
-      'id': id,
+      'majlisName': majlisName,
       'date': date,
       'time': time,
       'maulanaName': maulanaName,
@@ -40,14 +45,18 @@ class Event {
       'address': address,
       'mapCoordinates': mapCoordinates,
       'flyerLink': flyerLink,
+      'userId': userId,
+      'country': country,
+      'city': city,
+      'state': state,
     };
   }
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
-      // name: json['name'] ?? "",
+      majlisName: json['majlisName'] ?? "",
       id: json['_id'] ?? '',
-      userid: json['userid'] ?? '',
+      userId: json['userId'] ?? '',
       date: json['date'] ?? '',
       time: json['time'] ?? '',
       maulanaName: json['maulanaName'] ?? '',
@@ -56,7 +65,10 @@ class Event {
       gender: json['gender'] ?? '',
       address: json['address'] ?? '',
       mapCoordinates: json['mapCoordinates'] ?? '',
-      flyerLink: json['flyerLink'] ?? '',
+      flyerLink: json['flyerLink'],
+      country: json['country'] ?? '',
+      city: json['city'] ?? '',
+      state: json['state'] ?? '',
     );
   }
 }

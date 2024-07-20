@@ -6,6 +6,7 @@ import '../../Widgets/custom_button.dart';
 class EditMajlis extends StatefulWidget {
   const EditMajlis(
       {super.key,
+        required this.majlisName,
       required this.date,
       required this.time,
       required this.maulanaName,
@@ -13,7 +14,7 @@ class EditMajlis extends StatefulWidget {
       required this.language,
       required this.gender,
       required this.eventid});
-
+ final String majlisName;
   final String date;
   final String gender;
   final String language;
@@ -48,6 +49,7 @@ class _EditMajlisState extends State<EditMajlis> {
                 context,
                 MaterialPageRoute(
                   builder: (context) => SubmitEditedMajlis(
+                    majlisName: widget.majlisName,
                     address: widget.address,
                     language: widget.language,
                     time: widget.time,

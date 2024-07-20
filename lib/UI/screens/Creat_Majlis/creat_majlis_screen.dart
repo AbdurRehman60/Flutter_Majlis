@@ -18,7 +18,7 @@ class CreatMajlisScreen extends StatefulWidget {
 }
 
 class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
-  final TextEditingController nameController = TextEditingController();
+  final TextEditingController majlisNameController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
   final TextEditingController maulanaNameController = TextEditingController();
@@ -119,13 +119,13 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
               ),
               SizedBoxes.vertical10Px,
               CustomTextField(
-                controller: nameController,
+                controller: majlisNameController,
                 prefixIcon: const Icon(Icons.person_pin_sharp,
                     color: Color(0xFF860010)),
-                hintText: "Mjalis Name",
+                hintText: "Majlis Name",
                 hintStyle: const TextStyle(color: Color(0xFF860010)),
                 validator: (value) => value == null || value.isEmpty
-                    ? 'Maulana name is required'
+                    ? 'Majlis name is required'
                     : null,
               ),
               SizedBoxes.vertical26Px,
@@ -604,20 +604,28 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
       final eventProvider = Provider.of<EventProvider>(context, listen: false);
 
       final event = Event(
+        majlisName: majlisNameController.text,
         date: dateController.text,
         time: timeController.text,
         maulanaName: maulanaNameController.text,
         gender: selectedGender!,
         language: selectedLanguage!,
         address: addressController.text,
-        id: userProvider.user?.id ?? '',
+        userId: userProvider.user?.id ?? '',
         status: 'In Review',
-        mapCoordinates: '0,0',
+        mapCoordinates: selectedLocation != null
+            ? '${selectedLocation!.latitude},${selectedLocation!.longitude}'
+            : '0,0',
         flyerLink: '',
-        // name: nameController.text,
+        country: 'CountryName', // Replace with actual value
+        city: 'CityName',       // Replace with actual value
+        state: 'StateName',     // Replace with actual value
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
+
+      print('Event Data: ${event.toJson()}');
+      print('Flyer Path: $flyerLink');
 
       eventProvider.createEvent(event, flyerLink).then((_) {
         ScaffoldMessenger.of(context).showSnackBar(

@@ -3,6 +3,7 @@ import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
 import '../constants/constants_export.dart';
 import '../models/create_majlis_model.dart';
+import '../models/update_event_model.dart';
 
 class EventProvider with ChangeNotifier {
   final DioClient _dioClient = DioClient();
@@ -38,7 +39,7 @@ class EventProvider with ChangeNotifier {
 
     try {
       final response = await _dioClient.post(
-        Endpoints.CreateMajlis,
+        Endpoints.createMajlis,
         data: formData,
         options: Options(contentType: 'multipart/form-data'),
       );
@@ -74,7 +75,7 @@ class EventProvider with ChangeNotifier {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
           List<Event> events =
-              data.map((event) => Event.fromJson(event)).toList();
+          data.map((event) => Event.fromJson(event)).toList();
           for (var event in events) {
             print(event.id);
           }
@@ -124,7 +125,7 @@ class EventProvider with ChangeNotifier {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
           List<Event> events =
-              data.map((event) => Event.fromJson(event)).toList();
+          data.map((event) => Event.fromJson(event)).toList();
           _myEvents = events;
           _filteredMyEvents = events;
           notifyListeners();
@@ -173,7 +174,7 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateEvent(Event event, String flyerPath, String userId) async {
+  Future<void> updateEvent(UpdateEvent event, String flyerPath, String userId) async {
     final Map<String, dynamic> updates = event.toJson();
     FormData formData = FormData.fromMap(updates);
 
