@@ -1,21 +1,23 @@
+import 'package:geocoding/geocoding.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
+import 'package:majlisapp/UI/screens/polyline_get_driection/get_Deriction.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../providers/save_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
 
 class MajlisViewScreen extends StatefulWidget {
   const MajlisViewScreen(
       {super.key,
-        required this.eventid,
-        required this.date,
-        required this.time,
-        required this.maulanaName,
-        required this.address,
-        required this.language,
-        required this.gender});
+      required this.eventid,
+      required this.date,
+      required this.time,
+      required this.maulanaName,
+      required this.address,
+      required this.language,
+      required this.gender});
 
   final String eventid;
   final String date;
@@ -32,6 +34,7 @@ class MajlisViewScreen extends StatefulWidget {
 class _MajlisViewScreenState extends State<MajlisViewScreen> {
   bool isBookmarked = false;
   String? errorMessage;
+  LatLng? destinationLatLng;
 
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
@@ -76,6 +79,24 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
         );
       },
     );
+  }
+
+  void _getDirections() async {
+    List<Location> locations = await locationFromAddress(widget.address);
+    if (locations.isNotEmpty) {
+      LatLng latLng =
+          LatLng(locations.first.latitude, locations.first.longitude);
+      setState(() {
+        destinationLatLng = latLng;
+      });
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => GetDrictionCurrentLoction(destination: latLng),
+        ),
+      );
+    }
   }
 
   @override
@@ -140,17 +161,17 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "OTP (Open to Public)",
                 style: MajlisTextTheme().heading7.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: MajlisColorTheme().richerred,
-                ),
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().richerred,
+                    ),
               ),
               SizedBoxes.vertical10Px,
               Text(
                 "Majlis @ ${widget.address}",
                 style: MajlisTextTheme().heading2.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical10Px,
               Row(
@@ -159,9 +180,9 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                   Text(
                     widget.gender,
                     style: MajlisTextTheme().heading6.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: MajlisColorTheme().black,
-                    ),
+                          fontWeight: FontWeight.w700,
+                          color: MajlisColorTheme().black,
+                        ),
                   ),
                   Row(
                     children: [
@@ -173,9 +194,9 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                       Text(
                         widget.language,
                         style: MajlisTextTheme().heading7.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: MajlisColorTheme().ricepaddy,
-                        ),
+                              fontWeight: FontWeight.w700,
+                              color: MajlisColorTheme().ricepaddy,
+                            ),
                       ),
                     ],
                   )
@@ -195,17 +216,17 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                         textAlign: TextAlign.left,
                         "Date",
                         style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: MajlisColorTheme().darkred,
-                        ),
+                              fontWeight: FontWeight.w700,
+                              color: MajlisColorTheme().darkred,
+                            ),
                       ),
                       SizedBoxes.vertical10Px,
                       Text(
                         formattedDate,
                         style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().black,
-                        ),
+                              fontWeight: FontWeight.w500,
+                              color: MajlisColorTheme().black,
+                            ),
                       ),
                     ],
                   ),
@@ -215,17 +236,17 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                       Text(
                         "Time",
                         style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: MajlisColorTheme().darkred,
-                        ),
+                              fontWeight: FontWeight.w700,
+                              color: MajlisColorTheme().darkred,
+                            ),
                       ),
                       SizedBoxes.vertical10Px,
                       Text(
                         widget.time,
                         style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().black,
-                        ),
+                              fontWeight: FontWeight.w500,
+                              color: MajlisColorTheme().black,
+                            ),
                       ),
                     ],
                   ),
@@ -235,49 +256,50 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "Maulana",
                 style: MajlisTextTheme().heading6.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical10Px,
               Text(
                 widget.maulanaName,
                 style: MajlisTextTheme().heading7.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: MajlisColorTheme().black,
-                ),
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().black,
+                    ),
               ),
               SizedBoxes.verticalBig,
               Text(
                 "Address",
                 style: MajlisTextTheme().heading6.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical10Px,
               Text(
                 widget.address,
                 style: MajlisTextTheme().heading7.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: MajlisColorTheme().black,
-                ),
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().black,
+                    ),
               ),
               SizedBoxes.verticalGargangua,
               Center(
                 child: CustomButton(
-                    text: "Get Directions",
-                    color: MajlisColorTheme().darkred,
-                    onPressed: () {},
-                    width: 300),
+                  text: "Get Directions",
+                  color: MajlisColorTheme().darkred,
+                  onPressed: _getDirections,
+                  width: 300,
+                ),
               ),
               SizedBoxes.vertical15Px,
               Text(
                 "Flyer",
                 style: MajlisTextTheme().heading6.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical15Px,
               Center(
@@ -292,17 +314,17 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
               Text(
                 "Notes from Host",
                 style: MajlisTextTheme().heading6.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w700,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical10Px,
               Text(
                 "Kindly make sure to arrive on time to avoid any inconvenience. Take care of your belongings, the management will not be responsible for anything.",
                 style: MajlisTextTheme().body.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: MajlisColorTheme().black,
-                ),
+                      fontWeight: FontWeight.w600,
+                      color: MajlisColorTheme().black,
+                    ),
               ),
             ],
           ),

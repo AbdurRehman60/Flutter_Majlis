@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../constants/color_theme.dart';
 import '../../../../constants/sized_box.dart';
 import '../../../../constants/text_theme.dart';
@@ -6,7 +7,7 @@ import '../../../../constants/text_theme.dart';
 class CustomContactus extends StatelessWidget {
   final String title;
   final String subtitle;
-  final Image image;
+  final SvgPicture image;
   final Color? textcolor;
   final Color? subtitleColor;
   final VoidCallback? onPressed;
@@ -57,7 +58,7 @@ class CustomContactus extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBoxes.verticalTiny,
+                  SizedBoxes.verticalLarge,
                   Text(
                     title,
                     style: MajlisTextTheme().heading7.copyWith(

@@ -1,5 +1,6 @@
 // ignore_for_file: unused_local_variable
 
+import 'package:flutter_svg/svg.dart';
 import 'package:majlisapp/UI/screens/Authentication/Login/widgets/forgot_password.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_contactus.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_setting_screens_topbar.dart';
@@ -55,7 +56,9 @@ class ContactusSettingScreen extends StatelessWidget {
             CustomContactus(
               title: 'Chat on WhatsApp',
               subtitle: 'Typically replies in few hours',
-              image: Image.asset(MajlisAssets.whatsap),
+              image: SvgPicture.asset(
+                MajlisAssets.whatsapp,
+              ),
               textcolor: MajlisColorTheme().greenwhatsap,
               onPressed: () {
                 userProvider.launchWhatsap();
@@ -65,7 +68,7 @@ class ContactusSettingScreen extends StatelessWidget {
             CustomContactus(
                 title: 'Email Us',
                 subtitle: 'support@majlisnearby.com',
-                image: Image.asset(MajlisAssets.email),
+                image: SvgPicture.asset(MajlisAssets.email),
                 textcolor: MajlisColorTheme().darkred,
                 onPressed: () {
                   Navigator.push(

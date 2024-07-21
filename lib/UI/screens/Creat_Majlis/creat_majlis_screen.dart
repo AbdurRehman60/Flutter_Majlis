@@ -48,6 +48,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   }
 
   _onChanged() {
+    // ignore: unnecessary_null_comparison
     if (_sessionToken == null) {
       setState(() {
         _sessionToken = uuid.v4();
@@ -57,6 +58,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   }
 
   void getSuggestion(String input) async {
+    // ignore: constant_identifier_names
     const String PLACES_API_KEY = "AIzaSyDO2VyNH8vC2ZhZX8BhwpkvzxKaSLAE0ic";
 
     try {
@@ -527,8 +529,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                       return Stack(
                         children: [
                           Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 4), // margin between items
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
                             width: 100,
                             height: 100,
                             decoration: BoxDecoration(

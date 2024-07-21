@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
+import 'package:majlisapp/UI/screens/Splash/shared_perfs_helper.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/user_model.dart';
 import 'package:majlisapp/api_manager/dio_client.dart';
@@ -88,34 +89,6 @@ class UserProvider extends ChangeNotifier {
       } else {
         _status = 'error';
         _message = response.data['message'] ?? 'Failed to verify OTP';
-      }
-    } on DioException catch (e) {
-      _status = 'error';
-      _message = 'Network error: ${e.message}';
-    } catch (e) {
-      _status = 'error';
-      _message = 'An error occurred: ${e.toString()}';
-    }
-    _notify();
-  }
-
-  Future<void> login(String email, String password) async {
-    try {
-      final Response response = await _client.post(
-        Endpoints.login,
-        data: {
-          'email': email,
-          'password': password,
-        },
-      );
-
-      if (response.statusCode == 200) {
-        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
-        _status = 'success';
-        _message = 'User logged in successfully';
-      } else {
-        _status = 'error';
-        _message = response.data['message'] ?? 'Failed to log in user';
       }
     } on DioException catch (e) {
       _status = 'error';
@@ -278,36 +251,6 @@ class UserProvider extends ChangeNotifier {
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> Signout(String id) async {
-    try {
-      final Response response =
-          await _client.post(Endpoints.logout, data: {'userId': id});
-
-      if (kDebugMode) {
-        print('Response data: ${response.data}');
-      }
-      if (response.statusCode == 200) {
-        _status = 'verified';
-        _message = 'Logout successfully';
-        if (kDebugMode) {
-          print('Logout successful');
-        }
-      } else {
-        _status = 'error';
-        _message = response.data['message'] ?? 'Failed to logout user';
-        if (kDebugMode) {
-          print('Logout failed: $_message');
-        }
-      }
-    } on DioException catch (e) {
-      _status = 'error';
-      _message = 'Network error: ${e.message}';
-    } catch (e) {
-      _status = 'error';
-      _message = 'An error occurred: ${e.toString()}';
-    }
-    _notify();
-  }
 
   Future<void> getUserData(String id) async {
     if (_user == null) {
@@ -338,6 +281,74 @@ class UserProvider extends ChangeNotifier {
       _status = 'error';
       _message = 'An error occurred: ${e.toString()}';
     }
+    _notify();
+  }
+
+  Future<void> login(String email, String password) async {
+    try {
+      final Response response = await _client.post(
+        Endpoints.login,
+        data: {
+          'email': email,
+          'password': password,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        _user = User.fromJson(response.data['user'] as Map<String, dynamic>);
+        _status = 'success';
+        _message = 'User logged in successfully';
+        await SharedPrefsHelper.saveLoginStatus(true); // Save login status
+        await SharedPrefsHelper.saveUserDetails(
+            _user!.toJson()); // Save user details
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to log in user';
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  Future<void> Signout(String id) async {
+    try {
+      final Response response =
+          await _client.post(Endpoints.logout, data: {'userId': id});
+
+      if (kDebugMode) {
+        print('Response data: ${response.data}');
+      }
+      if (response.statusCode == 200) {
+        _status = 'verified';
+        _message = 'Logout successfully';
+        await SharedPrefsHelper.clearLoginStatus(); // Clear login status
+        if (kDebugMode) {
+          print('Logout successful');
+        }
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to logout user';
+        if (kDebugMode) {
+          print('Logout failed: $_message');
+        }
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }
+
+  void setUser(User user) {
+    _user = user;
     _notify();
   }
 }
