@@ -1,14 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:majlisapp/UI/Widgets/custom_textfiled.dart';
 import 'package:majlisapp/UI/screens/Location/Get_Location_Screen.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import 'package:uuid/uuid.dart';
 import '../../../models/create_majlis_model.dart';
 import '../../../providers/creat_majlis_provider.dart';
 import '../../../providers/user_provider.dart';
+import 'package:http/http.dart' as http;
 
 class CreatMajlisScreen extends StatefulWidget {
   const CreatMajlisScreen({super.key});
@@ -18,6 +22,9 @@ class CreatMajlisScreen extends StatefulWidget {
 }
 
 class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
+  var uuid = const Uuid();
+  String _sessionToken = '1234567890';
+  List<dynamic> _placeList = [];
   final TextEditingController majlisNameController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
   final TextEditingController timeController = TextEditingController();
@@ -31,6 +38,49 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   String? selectedLanguage;
   List<File?>? images = [];
   LatLng? selectedLocation;
+
+  @override
+  void initState() {
+    super.initState();
+    addressController.addListener(() {
+      _onChanged();
+    });
+  }
+
+  _onChanged() {
+    if (_sessionToken == null) {
+      setState(() {
+        _sessionToken = uuid.v4();
+      });
+    }
+    getSuggestion(addressController.text);
+  }
+
+  void getSuggestion(String input) async {
+    const String PLACES_API_KEY = "AIzaSyDO2VyNH8vC2ZhZX8BhwpkvzxKaSLAE0ic";
+
+    try {
+      String baseURL =
+          'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+      String request =
+          '$baseURL?input=$input&key=$PLACES_API_KEY&sessiontoken=$_sessionToken';
+      var response = await http.get(Uri.parse(request));
+      var data = json.decode(response.body);
+      if (kDebugMode) {
+        print('mydata');
+        print(data);
+      }
+      if (response.statusCode == 200) {
+        setState(() {
+          _placeList = json.decode(response.body)['predictions'];
+        });
+      } else {
+        throw Exception('Failed to load predictions');
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +441,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                     ),
               ),
               SizedBoxes.verticalBig,
-              CustomTextField(
+              CustomTextField1(
                 controller: addressController,
                 prefixIcon:
                     const Icon(Icons.location_pin, color: Color(0xFF860010)),
@@ -400,6 +450,13 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                 validator: (value) => value == null || value.isEmpty
                     ? 'Address is required'
                     : null,
+                suggestions: _placeList
+                    .map((place) => place['description'] as String)
+                    .toList(),
+                onSuggestionSelected: (selectedSuggestion) {
+                  addressController.text = selectedSuggestion;
+                  _onChanged(); // Trigger search if needed
+                },
               ),
               SizedBoxes.vertical15Px,
               Text(
