@@ -114,7 +114,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return const SettingScreen();
+                          },
+                        ),
+                      );
+                    },
                     child: SvgPicture.asset(
                       MajlisAssets.profileicon,
                     ),
