@@ -29,7 +29,7 @@ class AccountDeleteScreen extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: 115,
             ),
             Text(
@@ -63,7 +63,7 @@ class AccountDeleteScreen extends StatelessWidget {
                     ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 105,
             ),
             Consumer<UserProvider>(
@@ -81,7 +81,7 @@ class AccountDeleteScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => AccountDeletionEmailVerScreen(),
+                                builder: (context) => const AccountDeletionEmailVerScreen(),
                               ),
                             );
                           } else {

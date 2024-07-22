@@ -1,4 +1,5 @@
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
+import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
 import 'package:majlisapp/UI/screens/Authentication/Login/login.dart';
 import 'package:majlisapp/UI/screens/Authentication/SignUp/signup.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -138,14 +139,27 @@ class _OnboardingState extends State<Onboarding> {
                     color: MajlisColorTheme().darkred),
               ),
               SizedBoxes.vertical10Px,
-              Text(
-                "Continue as Guest",
-                style: MajlisTextTheme().body.copyWith(
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return const AllMajlisScreen();
+                      },
+                    ),
+                  );
+                },
+                child: Text(
+                  "Continue as Guest",
+                  style: MajlisTextTheme().body.copyWith(
                     fontFamily: 'Satoshi',
                     fontWeight: FontWeight.w900,
                     fontSize: 15,
-                    color: MajlisColorTheme().richerred),
+                    color: MajlisColorTheme().richerred,
+                  ),
+                ),
               )
+
             ],
           ),
           Positioned(

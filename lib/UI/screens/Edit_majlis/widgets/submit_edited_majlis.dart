@@ -1,3 +1,4 @@
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
@@ -7,6 +8,7 @@ import 'package:majlisapp/constants/constants_export.dart';
 import '../../../../models/update_event_model.dart';
 import '../../../../providers/creat_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
+import '../../Location/Get_Location_Screen.dart';
 
 class SubmitEditedMajlis extends StatefulWidget {
   const SubmitEditedMajlis({
@@ -45,6 +47,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
   TimeOfDay? selectedTime;
   String? selectedGender;
   String? selectedLanguage;
+  LatLng? selectedLocation;
   List<File?>? images = [];
 
   @override
@@ -420,114 +423,194 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                       ),
                 ),
                 SizedBoxes.vertical15Px,
-                CustomButton(
-                  text: "Point on Map",
-                  color: MajlisColorTheme().darkred,
-                  onPressed: () {},
-                  width: 310,
+                GestureDetector(
+                  onTap: () async {
+                    Map<String, dynamic>? result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const GetLocationScreen(),
+                      ),
+                    );
+
+                    if (result != null && result['position'] != null) {
+                      LatLng position = result['position'] as LatLng;
+                      String address = result['address'] as String;
+
+                      setState(() {
+                        selectedLocation = position;
+                        addressController.text = address;
+                      });
+                    }
+                  },
+                  child: Container(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: MajlisColorTheme().darkred,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.location_on_outlined,
+                            color: MajlisColorTheme().white),
+                        SizedBoxes.horizontal15Px,
+                        Text(
+                          'Point on Map',
+                          style: MajlisTextTheme().heading7.copyWith(
+                            color: MajlisColorTheme().white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 SizedBoxes.vertical26Px,
-                Row(
-                  children: [
-                    Text(
-                      'Upload Flyer (Optional)',
-                      style: MajlisTextTheme().heading6.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: MajlisColorTheme().darkred,
-                          ),
-                    ),
-                    SizedBoxes.horizontalBig,
-                    InkWell(
-                      onTap: _pickImages,
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: MediaQuery.of(context).size.width * 0.22,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: MajlisColorTheme().darkred,
-                              shape: BoxShape.rectangle,
-                              border: Border.all(
-                                  color: MajlisColorTheme().richerred,
-                                  width: 2),
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(8)),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.only(left: 20, top: 8),
-                              child: Text(
-                                'upload',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
+                Text(
+                  'Upload Flyer',
+                  style: MajlisTextTheme().heading6.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
+                ),
+                SizedBoxes.vertical15Px,
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: List.generate(images!.length + 1, (index) {
+                      if (index < images!.length) {
+                        return Stack(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 4),
+                              width: 100,
+                              height: 100,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                image: DecorationImage(
+                                  image: FileImage(images![index]!),
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                             ),
-                          ),
-                          const Positioned(
-                            top: 12,
-                            left: 2,
-                            child: Icon(
-                              Icons.upload_file_outlined,
-                              size: 20,
-                              color: Colors.white,
+                            Positioned(
+                              top: 5,
+                              right: 5,
+                              child: GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    images?.removeAt(index);
+                                  });
+                                },
+                                child: Icon(
+                                  Icons.close,
+                                  color: MajlisColorTheme().white,
+                                  size: 20,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else {
+                        return GestureDetector(
+                          onTap: _pickImages,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            width: 100,
+                            height: 100,
+                            decoration: BoxDecoration(
+                              color: MajlisColorTheme().darkred,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.add_a_photo,
+                                color: MajlisColorTheme().white,
+                                size: 40,
+                              ),
                             ),
                           ),
-                        ],
-                      ),
-                    )
-                  ],
+                        );
+                      }
+                    }),
+                  ),
                 ),
-              ],
+                SizedBoxes.verticalBig,
+                Center(
+                  child: Container(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: MajlisColorTheme().darkred,
+                      border: Border.all(color: MajlisColorTheme().richerred, width: 3),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.delete_forever_outlined,
+                            color: MajlisColorTheme().white),
+                        SizedBoxes.horizontal15Px,
+                        Text(
+                          'Delete Majlis',
+                          style: MajlisTextTheme().heading7.copyWith(
+                            color: MajlisColorTheme().white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
             ),
           ),
-        ),
-      ),
+        )),
     );
   }
 
-  void _pickDate() async {
-    final DateTime? picked = await showDatePicker(
+  Future<void> _pickDate() async {
+    DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2022),
-      lastDate: DateTime(2030),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
     );
-    if (picked != null) {
+    if (pickedDate != null && pickedDate != selectedDate) {
       setState(() {
-        selectedDate = picked;
-        dateController.text = '${picked.year}-${picked.month}-${picked.day}';
+        selectedDate = pickedDate;
+        dateController.text = "${selectedDate!.toLocal()}".split(' ')[0];
       });
     }
   }
 
-  void _pickTime() async {
-    final TimeOfDay? picked = await showTimePicker(
+  Future<void> _pickTime() async {
+    TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
     );
-    if (picked != null) {
+    if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
-        selectedTime = picked;
-        timeController.text = '${picked.hour}:${picked.minute}';
+        selectedTime = pickedTime;
+        timeController.text = pickedTime.format(context);
       });
     }
   }
 
-  void _pickImages() async {
-    final List<Media>? res = await ImagesPicker.pick(
-      count: 20,
+  Future<void> _pickImages() async {
+    List<Media>? pickedImages = await ImagesPicker.pick(
+      count: 5,
       pickType: PickType.image,
     );
-
-    if (res != null) {
-      for (var media in res) {
-        images?.add(File(media.path));
-      }
-      setState(() {});
+    if (pickedImages != null) {
+      setState(() {
+        images = pickedImages.map((media) => File(media.path)).toList();
+      });
     }
   }
+
 
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {

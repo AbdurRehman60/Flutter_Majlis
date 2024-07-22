@@ -1,3 +1,5 @@
+import 'package:majlisapp/models/save_majlis_model.dart';
+
 class Event {
   final String majlisName;
   final String? id;
@@ -36,6 +38,7 @@ class Event {
   Map<String, dynamic> toJson() {
     return {
       'majlisName': majlisName,
+      'id': id,
       'date': date,
       'time': time,
       'maulanaName': maulanaName,
@@ -53,10 +56,13 @@ class Event {
   }
 
   factory Event.fromJson(Map<String, dynamic> json) {
+    if (json.isEmpty) {
+      throw ArgumentError('Invalid JSON data for Event');
+    }
     return Event(
-      majlisName: json['majlisName'] ?? "",
-      id: json['_id'] ?? '',
-      userId: json['userId'] ?? '',
+      majlisName: json['majlisName'] ?? '',
+      id: json['_id'],
+      userId: json['userId'],
       date: json['date'] ?? '',
       time: json['time'] ?? '',
       maulanaName: json['maulanaName'] ?? '',
@@ -69,6 +75,54 @@ class Event {
       country: json['country'] ?? '',
       city: json['city'] ?? '',
       state: json['state'] ?? '',
+    );
+  }
+}
+
+class Bookmark {
+  final String id;
+  final String userId;
+  final Event event;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  Bookmark({
+    required this.id,
+    required this.userId,
+    required this.event,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory Bookmark.fromJson(Map<String, dynamic> json) {
+    if (json.isEmpty) {
+      throw ArgumentError('Invalid JSON data for Bookmark');
+    }
+
+    return Bookmark(
+      id: json['_id'],
+      userId: json['user'],
+      event: Event.fromJson(json['event']),
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      '_id': id,
+      'user': userId,
+      'event': event.toJson(),
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
+    };
+  }
+
+  BookmarkEvent toBookmarkEvent() {
+    return BookmarkEvent(
+      id: id,
+      userId: userId,
+      eventId: event.id ?? '',
     );
   }
 }

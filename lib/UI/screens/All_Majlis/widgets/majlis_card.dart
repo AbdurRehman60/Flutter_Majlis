@@ -6,11 +6,13 @@ class EventCard extends StatefulWidget {
   final String time;
   final String speaker;
   final String language;
+  final String name;
   final String gender;
   final VoidCallback onPressed;
 
   const EventCard({
     super.key,
+    required this.name,
     required this.gender,
     required this.date,
     required this.title,
@@ -38,7 +40,7 @@ class _EventCardState extends State<EventCard> {
                 child: Container(
                   constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.7),
                   child: Text(
-                    widget.title,
+                    widget.name,
                     style: MajlisTextTheme().heading7.copyWith(
                       fontWeight: FontWeight.w800,
                       color: MajlisColorTheme().black,
@@ -74,13 +76,17 @@ class _EventCardState extends State<EventCard> {
               ),
             ],
           ),
-          Row(
+          Wrap(
+            spacing: 4.0, // Space between items
+            runSpacing: 4.0, // Space between lines
             children: [
               Text(widget.time),
               const Text(' | '),
               Text(widget.speaker),
               const Text(' | '),
               Text(widget.language),
+              const Text(' | '),
+              Text(widget.title),
             ],
           ),
           const Divider(

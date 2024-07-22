@@ -12,14 +12,14 @@ class CustomTextWidget extends StatelessWidget {
   final bool isSubtextbody;
 
   const CustomTextWidget({
-    Key? key,
+    super.key,
     required this.text,
     this.textAlign,
     this.isHeading = false,
     this.isSubtext = false,
     this.isBiggerHeading = false,
     this.isSubtextbody = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

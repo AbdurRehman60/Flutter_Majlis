@@ -259,7 +259,6 @@ import 'package:provider/provider.dart';
 import '../../../../constants/sized_box.dart';
 import '../../../../constants/text_theme.dart';
 import '../../../providers/user_provider.dart';
-import '../Authentication/Login/widgets/login_form.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -415,13 +414,10 @@ class _SettingScreenState extends State<SettingScreen> {
                                 fontSize: 16,
                               ),
                             ),
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const LoginForm(),
-                                ),
+                            onPressed: () async {
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                '/loginScreen',
+                                (Route route) => false,
                               );
                             },
                           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majlisapp/UI/screens/Authentication/Login/login.dart';
 import 'package:majlisapp/UI/screens/Splash/splash_screen.dart';
 import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/providers/creat_majlis_provider.dart';
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
           routes: {
             '/home': (context) => const HomeScreen(),
+            '/loginScreen': (context) => const Login(),
           },
           title: 'Majlis Nearby',
           theme: ThemeData(),

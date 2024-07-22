@@ -1,7 +1,4 @@
-import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_card.dart';
-import 'package:majlisapp/UI/screens/All_Majlis/widgets/majlis_view_screen.dart';
-import 'package:majlisapp/UI/screens/Edit_majlis/edit_majlis.dart';
-import 'package:majlisapp/UI/screens/Setting_Screen/setting_screen.dart';
+import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../../providers/creat_majlis_provider.dart';
@@ -10,7 +7,11 @@ import '../../Widgets/searchbar.dart';
 import '../Creat_Majlis/creat_majlis_screen.dart';
 import '../bottom_nav/bottom_bar.dart';
 import '../home/homescreen.dart';
+import 'widgets/majlis_card.dart';
+import 'widgets/majlis_view_screen.dart';
 import 'widgets/bottom_model_sheet.dart';
+import '../Edit_majlis/edit_majlis.dart';
+import '../Setting_Screen/setting_screen.dart';
 
 class AllMajlisScreen extends StatefulWidget {
   const AllMajlisScreen({super.key});
@@ -31,12 +32,10 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     String userId = userProvider.user?.id ?? '';
 
     Future.microtask(() {
-      Provider.of<EventProvider>(context, listen: false)
-          .fetchAllEvents()
-          .then((_) {});
-      Provider.of<EventProvider>(context, listen: false)
-          .fetchMyMajlis(userId)
-          .then((_) {});
+      Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
+      if (userId.isNotEmpty) {
+        Provider.of<EventProvider>(context, listen: false).fetchMyMajlis(userId);
+      }
     });
   }
 
@@ -50,13 +49,19 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   }
 
   void _navigateToDashboard() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) {
-          return const HomeScreen();
-        },
-      ),
-    );
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final String userId = userProvider.user?.id ?? '';
+    if (userId == "") {
+      _showLoginDialog();
+    } else {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) {
+            return const HomeScreen();
+          },
+        ),
+      );
+    }
   }
 
   void _navigateToAllMajalis() {
@@ -70,19 +75,83 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   }
 
   void _navigateToSettings() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) {
-          return const SettingScreen();
-        },
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final String userId = userProvider.user?.id ?? '';
+    if (userId == "") {
+      _showLoginDialog();
+    } else {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) {
+            return const SettingScreen();
+          },
+        ),
+      );
+    }
+  }
+
+
+  void _showLoginDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Colors.black,
+        title: const Row(
+          children: [
+            Icon(
+              Icons.error,
+              color: Colors.red,
+            ),
+            SizedBox(width: 8),
+            Text(
+              'Login Required',
+              style: TextStyle(color: Colors.white),
+            ),
+          ],
+        ),
+        content: const Text(
+          'To use this feature, you need to log in.',
+          style: TextStyle(color: Colors.white),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('OK', style: TextStyle(color: Colors.white)),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const Onboarding()),
+              );
+            },
+            child: const Text('Login', style: TextStyle(color: Colors.white)),
+          ),
+        ],
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context);
+    final String userId = userProvider.user?.id ?? '';
+
+    List<Widget> tabs = [
+      const Tab(text: 'All'),
+    ];
+    List<Widget> tabViews = [
+      _buildAllMajalisTabView(context),
+    ];
+
+    if (userId != "") {
+      tabs.add(const Tab(text: 'My Majalis'));
+      tabViews.add(_buildMyMajalisTabView(context));
+    }
+
     return DefaultTabController(
-      length: 2,
+      length: tabs.length,
       child: Scaffold(
         backgroundColor: MajlisColorTheme().tracesofember,
         body: Padding(
@@ -96,19 +165,23 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   Text(
                     'All Majalis',
                     style: MajlisTextTheme().heading3.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: MajlisColorTheme().darkred,
-                        ),
+                      fontWeight: FontWeight.w600,
+                      color: MajlisColorTheme().darkred,
+                    ),
                   ),
                   InkWell(
                     onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return const CreatMajlisScreen();
-                          },
-                        ),
-                      );
+                      if (userId == "") {
+                        _showLoginDialog();
+                      } else {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return const CreatMajlisScreen();
+                            },
+                          ),
+                        );
+                      }
                     },
                     child: Icon(
                       Icons.add_circle,
@@ -122,9 +195,9 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
               Text(
                 'These are Majalis from across the United States.',
                 style: MajlisTextTheme().heading7.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                  fontWeight: FontWeight.w500,
+                  color: MajlisColorTheme().darkred,
+                ),
               ),
               SizedBoxes.vertical15Px,
               Row(
@@ -155,7 +228,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                             border: Border.all(
                                 color: MajlisColorTheme().richerred, width: 2),
                             borderRadius:
-                                const BorderRadius.all(Radius.circular(8)),
+                            const BorderRadius.all(Radius.circular(8)),
                           ),
                           child: const Padding(
                             padding: EdgeInsets.only(left: 20, top: 8),
@@ -201,105 +274,17 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                     setState(() {
                       _selectedTabIndex = index;
                     });
+
+                    if (index == 1 && userId == "") {
+                      _showLoginDialog();
+                    }
                   },
-                  tabs: const [
-                    Tab(
-                      text: 'All',
-                    ),
-                    Tab(text: 'My Majalis'),
-                  ],
+                  tabs: tabs,
                 ),
               ),
               Expanded(
                 child: TabBarView(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Consumer<EventProvider>(
-                        builder: (context, eventProvider, child) {
-                          final events = eventProvider.events;
-                          if (events == null) {
-                            return const Center(
-                                child: CircularProgressIndicator());
-                          }
-                          return SingleChildScrollView(
-                            child: Column(
-                              children: events.map((event) {
-                                return EventCard(
-                                  date: event.date,
-                                  title: event.address,
-                                  time: event.time,
-                                  speaker: event.maulanaName,
-                                  language: event.language,
-                                  gender: event.gender,
-                                  onPressed: () {
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) {
-                                          return MajlisViewScreen(
-                                            eventid: event.id ?? '',
-                                            date: event.date,
-                                            time: event.time,
-                                            language: event.language,
-                                            gender: event.gender,
-                                            maulanaName: event.maulanaName,
-                                            address: event.address,
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                );
-                              }).toList(),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Consumer<EventProvider>(
-                        builder: (context, eventProvider, child) {
-                          final myEvents = eventProvider.filteredMyEvents;
-                          if (myEvents == null) {
-                            return const Center(
-                                child: CircularProgressIndicator());
-                          }
-                          return SingleChildScrollView(
-                            child: Column(
-                              children: myEvents.map((event) {
-                                return EventCard(
-                                  date: event.date,
-                                  title: event.address,
-                                  time: event.time,
-                                  speaker: event.maulanaName,
-                                  language: event.language,
-                                  gender: event.gender,
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => EditMajlis(
-                                          majlisName: event.majlisName,
-                                          eventid: event.id ?? '',
-                                          date: event.date,
-                                          time: event.time,
-                                          language: event.language,
-                                          gender: event.gender,
-                                          maulanaName: event.maulanaName,
-                                          address: event.address,
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              }).toList(),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
+                  children: tabViews,
                 ),
               ),
             ],
@@ -307,17 +292,122 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
         ),
         bottomNavigationBar: _isLoggedIn
             ? BottomNavigationBarWidget(
-                currentIndex: _currentIndex,
-                onTap: (index) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-                },
-                navigateToDashboard: _navigateToDashboard,
-                navigateToAllMajalis: _navigateToAllMajalis,
-                navigateToSettings: _navigateToSettings,
-              )
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+
+            switch (index) {
+              case 0:
+                _navigateToDashboard();
+                break;
+              case 1:
+                _navigateToAllMajalis();
+                break;
+              case 2:
+                _navigateToSettings();
+                break;
+            }
+          },
+          navigateToDashboard: _navigateToDashboard,
+          navigateToAllMajalis: _navigateToAllMajalis,
+          navigateToSettings: _navigateToSettings,
+        )
             : null,
+      ),
+    );
+  }
+
+  Widget _buildAllMajalisTabView(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Consumer<EventProvider>(
+        builder: (context, eventProvider, child) {
+          final events = eventProvider.events;
+          if (events == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return SingleChildScrollView(
+            child: Column(
+              children: events.map((event) {
+                return EventCard(
+                  name: event.majlisName,
+                  date: event.date,
+                  title: event.address,
+                  time: event.time,
+                  speaker: event.maulanaName,
+                  language: event.language,
+                  gender: event.gender,
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return MajlisViewScreen(
+                            flyerLink: event.flyerLink ?? '',
+                            eventid: event.id ?? '',
+                            date: event.date,
+                            time: event.time,
+                            language: event.language,
+                            gender: event.gender,
+                            maulanaName: event.maulanaName,
+                            address: event.address,
+                          );
+                        },
+                      ),
+                    );
+                  },
+                );
+              }).toList(),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildMyMajalisTabView(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Consumer<EventProvider>(
+        builder: (context, eventProvider, child) {
+          final myEvents = eventProvider.filteredMyEvents;
+          if (myEvents == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return SingleChildScrollView(
+            child: Column(
+              children: myEvents.map((event) {
+                return EventCard(
+                  name: event.majlisName,
+                  date: event.date,
+                  title: event.address,
+                  time: event.time,
+                  speaker: event.maulanaName,
+                  language: event.language,
+                  gender: event.gender,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => EditMajlis(
+                          majlisName: event.majlisName,
+                          eventid: event.id ?? '',
+                          date: event.date,
+                          time: event.time,
+                          language: event.language,
+                          gender: event.gender,
+                          maulanaName: event.maulanaName,
+                          address: event.address,
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }).toList(),
+            ),
+          );
+        },
       ),
     );
   }

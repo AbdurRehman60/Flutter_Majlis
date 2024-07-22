@@ -1,4 +1,5 @@
 import 'package:majlisapp/UI/screens/Authentication/Login/widgets/forgot_password.dart';
+import 'package:majlisapp/UI/screens/Authentication/SignUp/signup.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
 import '../../../../../providers/user_provider.dart';
@@ -28,8 +29,13 @@ class _LoginFormState extends State<LoginForm> {
           children: [
             GestureDetector(
               onTap: () {
-                Navigator.of(context).pop();
-              },
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return const SignUp();
+                    },
+                  ),
+                );              },
               child: Row(
                 children: [
                   Icon(

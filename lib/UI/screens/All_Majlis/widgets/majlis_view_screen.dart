@@ -5,10 +5,13 @@ import 'package:provider/provider.dart';
 
 import '../../../../providers/save_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
+import '../../Authentication/onboarding/onboarding.dart';
+import 'flyer_link.dart';
 
 class MajlisViewScreen extends StatefulWidget {
   const MajlisViewScreen(
       {super.key,
+        required this.flyerLink,
         required this.eventid,
         required this.date,
         required this.time,
@@ -16,7 +19,7 @@ class MajlisViewScreen extends StatefulWidget {
         required this.address,
         required this.language,
         required this.gender});
-
+  final String flyerLink;
   final String eventid;
   final String date;
   final String gender;
@@ -32,6 +35,7 @@ class MajlisViewScreen extends StatefulWidget {
 class _MajlisViewScreenState extends State<MajlisViewScreen> {
   bool isBookmarked = false;
   String? errorMessage;
+  String? bookmarkId;
 
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
@@ -39,23 +43,89 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     return formatter.format(parsedDate);
   }
 
-  void _addBookmark() async {
+  void _toggleBookmark() async {
     final savedProvider = Provider.of<SavedProvider>(context, listen: false);
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     String userId = userProvider.user?.id ?? '';
 
+    if (userId == "") {
+      _showLoginDialog();
+      return;
+    }
+
     try {
-      await savedProvider.addBookmark(userId, widget.eventid);
-      setState(() {
-        isBookmarked = true;
-        errorMessage = null;
-      });
+      if (isBookmarked) {
+        await savedProvider.deleteBookmark(bookmarkId!);
+        if (savedProvider.message == 'Bookmark deleted successfully') {
+          setState(() {
+            isBookmarked = false;
+            bookmarkId = null;
+            errorMessage = null;
+          });
+        } else {
+          throw Exception(savedProvider.message);
+        }
+      } else {
+        await savedProvider.addBookmark(userId, widget.eventid);
+        if (savedProvider.message == 'Bookmark added successfully') {
+          final newBookmark = savedProvider.bookmarks.last;
+          setState(() {
+            isBookmarked = true;
+            bookmarkId = newBookmark.id;
+            errorMessage = null;
+          });
+        } else {
+          throw Exception(savedProvider.message);
+        }
+      }
     } catch (e) {
       setState(() {
         errorMessage = e.toString();
       });
       _showErrorDialog(errorMessage!);
     }
+  }
+
+  void _showLoginDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Colors.black,
+        title: const Row(
+          children: [
+            Icon(
+              Icons.error,
+              color: Colors.red,
+            ),
+            SizedBox(width: 8),
+            Text(
+              'Login Required',
+              style: TextStyle(color: Colors.white),
+            ),
+          ],
+        ),
+        content: const Text(
+          'To use this feature, you need to log in.',
+          style: TextStyle(color: Colors.white),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('OK', style: TextStyle(color: Colors.white)),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const Onboarding()),
+              );
+            },
+            child: const Text('Login', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showErrorDialog(String message) {
@@ -78,6 +148,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
     final formattedDate = _formatDate(widget.date);
@@ -88,7 +159,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
         backgroundColor: Colors.transparent,
         actions: [
           IconButton(
-            onPressed: _addBookmark,
+            onPressed: _toggleBookmark,
             icon: Material(
               elevation: 4,
               color: MajlisColorTheme().white,
@@ -99,7 +170,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                 height: 37,
                 child: isBookmarked
                     ? Icon(Icons.bookmark, color: MajlisColorTheme().darkred)
-                    : Image.asset(MajlisAssets.saved),
+                    : Icon(Icons.bookmark_border, color: MajlisColorTheme().darkred),
               ),
             ),
           ),
@@ -284,7 +355,14 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                 child: CustomButton(
                   text: "Link to Flyer",
                   color: MajlisColorTheme().darkred,
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FlyerScreen(flyerLink: widget.flyerLink),
+                      ),
+                    );
+                  },
                   width: 300,
                 ),
               ),

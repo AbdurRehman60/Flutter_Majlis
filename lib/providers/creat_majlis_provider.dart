@@ -27,6 +27,10 @@ class EventProvider with ChangeNotifier {
 
   List<Event>? get filteredMyEvents => _filteredMyEvents;
 
+  List<Bookmark>? _savedEvents;
+
+  List<Bookmark>? get savedEvents => _savedEvents;
+
   Future<void> createEvent(Event event, String flyerPath) async {
     final Map<String, dynamic> eventData = event.toJson();
     FormData formData = FormData.fromMap(eventData);
@@ -35,7 +39,7 @@ class EventProvider with ChangeNotifier {
       formData.files.add(
         MapEntry(
           'flyerLink',
-          await MultipartFile.fromFile(flyerPath, filename: 'flyer.jpg'),
+          await MultipartFile.fromFile(flyerPath, filename: flyerPath.split('/').last),
         ),
       );
     }
@@ -66,7 +70,6 @@ class EventProvider with ChangeNotifier {
       rethrow;
     }
   }
-
   Future<List<Event>> fetchAllEvents() async {
     try {
       final response = await Dio()
@@ -154,7 +157,7 @@ class EventProvider with ChangeNotifier {
       _filteredEvents = _events;
     } else {
       _filteredEvents = _events?.where((event) {
-        return event.address.toLowerCase().contains(query.toLowerCase()) ||
+        return event.majlisName.toLowerCase().contains(query.toLowerCase()) ||
             event.maulanaName.toLowerCase().contains(query.toLowerCase());
       }).toList();
     }
@@ -166,7 +169,7 @@ class EventProvider with ChangeNotifier {
       _filteredMyEvents = _myEvents;
     } else {
       _filteredMyEvents = _myEvents?.where((event) {
-        return event.address.toLowerCase().contains(query.toLowerCase()) ||
+        return event.majlisName.toLowerCase().contains(query.toLowerCase()) ||
             event.maulanaName.toLowerCase().contains(query.toLowerCase());
       }).toList();
     }
@@ -248,5 +251,101 @@ class EventProvider with ChangeNotifier {
       }
       rethrow;
     }
+  }
+  Future<void> fetchBookmarksByUserId(String userId) async {
+    try {
+      final response = await Dio().get(Endpoints.fetchAllSavedMajlis(userId));
+      debugPrint('Response data: ${response.data}');
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        var jsonResponse = response.data;
+        if (jsonResponse['data'] is List) {
+          _savedEvents = (jsonResponse['data'] as List)
+              .map((json) => Bookmark.fromJson(json))
+              .toList();
+          notifyListeners();
+        } else {
+          throw Exception('Unexpected response format: data is not a list');
+        }
+      } else {
+        throw Exception('Failed to fetch saved events: unexpected response format');
+      }
+    } catch (error) {
+      if (error is DioException) {
+        debugPrint('*** DioError ***');
+        debugPrint('uri: ${error.requestOptions.uri}');
+        debugPrint('statusCode: ${error.response?.statusCode}');
+        debugPrint('headers: ${error.response?.headers}');
+        debugPrint('data: ${error.response?.data}');
+      } else {
+        debugPrint('*** Unknown Error ***');
+        debugPrint(error.toString());
+      }
+      rethrow;
+    }
+  }
+
+
+  Future<void> applyfilterEvents(Map<String, String> queryParams) async {
+    try {
+      print('Applying filter events with query parameters: $queryParams');
+      String queryString = Uri(queryParameters: queryParams).query;
+      print('Query string: $queryString');
+
+      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString');
+      print('Response received: ${response.data}');
+
+      if (response.statusCode == 200) {
+        final responseData = response.data as Map<String, dynamic>;
+
+        print('Response status code: ${responseData['statusCode']}');
+        print('Response data: ${responseData['data']}');
+
+        if (responseData['statusCode'] == 200) {
+          _filteredEvents = (responseData['data'] as List<dynamic>).map((event) => Event.fromJson(event)).toList();
+          notifyListeners();
+        } else {
+          print('Failed to load events, status code: ${responseData['statusCode']}');
+          throw Exception('Failed to load events');
+        }
+      } else {
+        print('Failed to load events, status code: ${response.statusCode}');
+        throw Exception('Failed to load events');
+      }
+    } catch (e) {
+      print('Error occurred: $e');
+      throw Exception('Error occurred: $e');
+    }
+  }
+
+  Future<void> deleteEvent(String id) async {
+    try {
+      final response = await _dioClient.delete(Endpoints.deleteEvent(id));
+      if (response.statusCode == 200) {
+        _events?.removeWhere((event) => event.id == id);
+        _filteredEvents?.removeWhere((event) => event.id == id);
+        _myEvents?.removeWhere((event) => event.id == id);
+        _filteredMyEvents?.removeWhere((event) => event.id == id);
+        notifyListeners();
+      } else {
+        throw Exception('Failed to delete event');
+      }
+    } catch (error) {
+      if (error is DioException) {
+        debugPrint('*** DioError ***');
+        debugPrint('uri: ${error.requestOptions.uri}');
+        debugPrint('statusCode: ${error.response?.statusCode}');
+        debugPrint('headers: ${error.response?.headers}');
+        debugPrint('data: ${error.response?.data}');
+      } else {
+        debugPrint('*** Unknown Error ***');
+        debugPrint(error.toString());
+      }
+      rethrow;
+    }
+  }
+
+  void clearFilters() {
+    _filteredEvents = null;
+    notifyListeners();
   }
 }

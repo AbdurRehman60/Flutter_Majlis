@@ -49,6 +49,7 @@ class UserProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 201) {
+        // print(user?.flag);
         _status = 'otp_sent';
         _message = 'OTP sent to your email. Please verify.';
         _id = User(

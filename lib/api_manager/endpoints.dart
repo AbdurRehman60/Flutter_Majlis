@@ -40,10 +40,16 @@ class Endpoints {
   static String myMajlis(String userId) => '/api/events/user/$userId';
 
   static String updateEvent(String Id) => '/api/events/$Id';
+  static String deleteEvent(String Id) => '/api/events/$Id';
 
-  static String saveMajlis = '/api/bookmarks';
 
   static String deleteuseracc(String id) => '/api/users/$id';
   static String userupdatedata(String id) => '/api/users/$id';
   static String getuserdata(String id) => '/api/users/$id';
+
+  //bookmarks a majlis
+  static String saveMajlis = 'https://buildd-majlis-nearby-backend.vercel.app/api/bookmarks';
+
+  static String fetchAllSavedMajlis(String userId) => 'https://buildd-majlis-nearby-backend.vercel.app/api/bookmarks/user/$userId';
+
 }

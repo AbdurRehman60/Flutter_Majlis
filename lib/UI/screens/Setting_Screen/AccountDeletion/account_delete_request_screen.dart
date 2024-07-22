@@ -45,7 +45,7 @@ class AccountDeleteRequestScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 10),
                   Expanded(
-                    child: const Text(
+                    child: Text(
                       'Account Deleted Successfully',
                       style: TextStyle(
                         fontFamily: 'Satoshi',

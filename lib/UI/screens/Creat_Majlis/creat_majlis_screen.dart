@@ -1,4 +1,3 @@
-import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:majlisapp/UI/screens/Location/Get_Location_Screen.dart';
 import 'package:provider/provider.dart';
@@ -571,31 +570,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
     }
   }
 
-  Future<String> _getAddressFromLatLng(LatLng latLng) async {
-    try {
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-        latLng.latitude,
-        latLng.longitude,
-      );
-
-      if (placemarks.isNotEmpty) {
-        Placemark place = placemarks[0];
-
-        String address = [
-          place.street,
-          place.locality,
-          place.postalCode,
-          place.country,
-        ].where((part) => part != null && part.isNotEmpty).join(', ');
-
-        return address;
-      } else {
-        return 'Unknown location';
-      }
-    } catch (e) {
-      return 'Unknown location';
-    }
-  }
 
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {

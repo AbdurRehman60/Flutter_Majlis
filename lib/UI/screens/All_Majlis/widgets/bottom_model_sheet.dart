@@ -1,10 +1,12 @@
+import 'package:intl/intl.dart';
+import 'package:majlisapp/providers/creat_majlis_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class FilterBottomSheet extends StatefulWidget {
   const FilterBottomSheet({super.key});
 
   @override
-  // ignore: library_private_types_in_public_api
   _FilterBottomSheetState createState() => _FilterBottomSheetState();
 }
 
@@ -16,6 +18,39 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   List<String> selectedGenders = ['Men'];
   String? selectedLocation;
   String? selectedMaulana;
+
+  void _applyFilters() {
+    if (_dateController.text.isNotEmpty && selectedDates.contains('Specific Date')) {
+      selectedDates.removeWhere((date) => date == 'Specific Date');
+      selectedDates.add(_dateController.text);
+    }
+    final filters = {
+      'time': selectedTimes.isEmpty ? '' : selectedTimes.join(',') ,
+      'date': selectedDates.isEmpty ? '' : selectedDates.join(','),
+      'language': selectedLanguages.isEmpty ? '' : selectedLanguages.join(','),
+      'gender': selectedGenders.isEmpty ? '' : selectedGenders.join(','),
+      'maulanaName': selectedMaulana ?? '',
+    };
+    Provider.of<EventProvider>(context, listen: false).applyfilterEvents(filters);
+    Navigator.pop(context);
+  }
+
+  // String _getTimeFilters() {
+  //   List<String> times = [];
+  //   if (selectedTimes.contains('Morning')) {
+  //     times.add('05:00-11:59');
+  //   }
+  //   if (selectedTimes.contains('Afternoon')) {
+  //     times.add('12:00-15:59');
+  //   }
+  //   if (selectedTimes.contains('Evening')) {
+  //     times.add('16:00-21:59');
+  //   }
+  //   if (selectedTimes.contains('Night')) {
+  //     times.add('22:00-04:59');
+  //   }
+  //   return times.join(',');
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +77,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             ),
             SizedBoxes.vertical15Px,
             InkWell(
-              onTap: () {},
+              onTap: () {
+                setState(() {
+                  selectedTimes.clear();
+                  selectedDates.clear();
+                  selectedLanguages.clear();
+                  selectedGenders.clear();
+                  _dateController.clear();
+                  selectedMaulana = null;
+                });
+              },
               child: Stack(
                 children: [
                   Container(
@@ -82,6 +126,24 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             _buildLanguageFilter(),
             _buildGenderFilter(),
             _buildDateFilter(),
+            const SizedBox(height: 20),
+            Center(
+              child: ElevatedButton(
+                onPressed: _applyFilters,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: MajlisColorTheme().richerred,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'Apply Filters',
+                  style: TextStyle(
+                    color: MajlisColorTheme().white,
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -99,9 +161,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             color: MajlisColorTheme().darkred,
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: ['Afternoon', 'Night', 'Evening'].map((option) {
+        Wrap(
+          spacing: 8.0,
+          runSpacing: 4.0,
+          children: ['Morning', 'Afternoon', 'Evening', 'Night'].map((option) {
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -143,8 +206,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             color: MajlisColorTheme().darkred,
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+        Wrap(
+          spacing: 8.0,
+          runSpacing: 4.0,
           children: ['Urdu', 'English', 'Hindi'].map((option) {
             return Row(
               mainAxisSize: MainAxisSize.min,
@@ -187,8 +251,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             color: MajlisColorTheme().darkred,
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+        Wrap(
+          spacing: 8.0,
+          runSpacing: 4.0,
           children: ['Men', 'Women', 'Both'].map((option) {
             return Row(
               mainAxisSize: MainAxisSize.min,
@@ -292,6 +357,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     selectedDates.add('Specific Date');
                   } else {
                     selectedDates.remove('Specific Date');
+                    _dateController.clear();
                   }
                 });
               },
@@ -324,7 +390,11 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       if (picked != null) {
                         setState(() {
                           _dateController.text =
-                          '${picked.day}-${picked.month}-${picked.year}';
+                              DateFormat('yyyy-MM-dd').format(picked);
+                          if (selectedDates.contains('Specific Date')) {
+                            selectedDates.remove('Specific Date');
+                            selectedDates.add(_dateController.text);
+                          }
                         });
                       }
                     },

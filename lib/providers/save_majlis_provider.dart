@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
+import '../models/create_majlis_model.dart';
 import '../models/save_majlis_model.dart';
 
 class SavedProvider extends ChangeNotifier {
@@ -13,9 +14,9 @@ class SavedProvider extends ChangeNotifier {
 
   final DioClient _client = DioClient();
 
-  final List<Bookmark> _bookmarks = [];
+  final List<BookmarkEvent> _bookmarks = [];
 
-  List<Bookmark> get bookmarks => _bookmarks;
+  List<BookmarkEvent> get bookmarks => _bookmarks;
 
   bool _isLoading = false;
 
@@ -30,12 +31,17 @@ class SavedProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _removeBookmark(String bookmarkId) {
+    _bookmarks.removeWhere((bookmark) => bookmark.id == bookmarkId);
+    notifyListeners();
+  }
+
   void _setMessage(String message) {
     _message = message;
     notifyListeners();
   }
 
-  void _addBookmark(Bookmark bookmark) {
+  void _addBookmark(BookmarkEvent bookmark) {
     _bookmarks.add(bookmark);
     notifyListeners();
   }
@@ -53,7 +59,7 @@ class SavedProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 201) {
-        final newBookmark = Bookmark.fromJson(response.data);
+        final newBookmark = BookmarkEvent.fromJson(response.data);
         _addBookmark(newBookmark);
         _setMessage('Bookmark added successfully');
       } else {
@@ -62,9 +68,41 @@ class SavedProvider extends ChangeNotifier {
     } on DioException catch (e) {
       _setMessage('Network error: ${e.message}');
     } catch (e) {
+      print(e);
       _setMessage('An error occurred: ${e.toString()}');
     }
 
     _setLoading(false);
+  }
+
+  Future<void> deleteBookmark(String bookmarkId) async {
+    _setLoading(true);
+
+    try {
+      final Response response = await _client.delete('${Endpoints.saveMajlis}/$bookmarkId');
+
+      // Log the full response for debugging
+      print('Response status: ${response.statusCode}');
+      print('Response data: ${response.data}');
+
+      if (response.statusCode == 200) {
+        _removeBookmark(bookmarkId);
+        _setMessage('Bookmark deleted successfully');
+      } else {
+        _setMessage(response.data['error'] ?? 'Failed to delete bookmark');
+      }
+    } on DioException catch (e) {
+      _setMessage('Network error: ${e.message}');
+    } catch (e) {
+      print("this is the deleteb $e");
+      _setMessage('An error occurred: ${e.toString()}');
+    }
+
+    _setLoading(false);
+  }
+
+  void addBookmarkFromModel(Bookmark bookmark) {
+    final bookmarkEvent = bookmark.toBookmarkEvent();
+    _addBookmark(bookmarkEvent);
   }
 }
