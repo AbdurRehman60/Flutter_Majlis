@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:majlisapp/constants/color_theme.dart';
+import 'package:majlisapp/constants/text_theme.dart';
 
 class GetLocationScreen extends StatefulWidget {
   const GetLocationScreen({super.key});
@@ -16,7 +18,7 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
   final Completer<GoogleMapController> _controller = Completer();
   static const CameraPosition _initialCameraPosition = CameraPosition(
     target: LatLng(31.582045, 74.329376),
-    zoom: 14,
+    zoom: 16,
   );
 
   final List<Marker> _markers = [];
@@ -53,7 +55,7 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
     controller.animateCamera(CameraUpdate.newCameraPosition(
       CameraPosition(
         target: currentLatLng,
-        zoom: 14,
+        zoom: 16,
       ),
     ));
   }
@@ -66,6 +68,7 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
         Placemark place = placemarks[0];
 
         List<String> addressComponents = [
+          place.thoroughfare,
           place.subLocality,
           place.subThoroughfare,
           place.locality,
@@ -102,6 +105,34 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: Material(
+            elevation: 4,
+            color: MajlisColorTheme().white,
+            borderRadius: BorderRadius.circular(8),
+            clipBehavior: Clip.hardEdge,
+            child: SizedBox(
+              width: 37,
+              height: 37,
+              child: Icon(
+                Icons.arrow_back_ios_rounded,
+                color: MajlisColorTheme().darkred,
+              ),
+            ),
+          ),
+        ),
+        title: Text(
+          'Point on Map',
+          style: MajlisTextTheme().heading5.copyWith(
+                fontWeight: FontWeight.w600,
+                color: MajlisColorTheme().darkred,
+              ),
+        ),
+      ),
       body: Column(
         children: [
           Expanded(
@@ -128,7 +159,10 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
             padding: const EdgeInsets.all(8.0),
             child: Text(
               _address,
-              style: const TextStyle(fontSize: 16, color: Colors.black),
+              style: MajlisTextTheme().heading6.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: MajlisColorTheme().darkred,
+                  ),
             ),
           ),
           FloatingActionButton(
@@ -142,7 +176,11 @@ class _GetLocationScreenState extends State<GetLocationScreen> {
                 Navigator.pop(context, null);
               }
             },
-            child: const Icon(Icons.check),
+            backgroundColor: MajlisColorTheme().darkred,
+            child: Icon(
+              Icons.check,
+              color: MajlisColorTheme().white,
+            ),
           ),
         ],
       ),

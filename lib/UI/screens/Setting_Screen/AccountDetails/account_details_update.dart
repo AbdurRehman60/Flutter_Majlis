@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/setting_screen.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_setting_screens_topbar.dart';
@@ -32,6 +34,39 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
 
   String? _selectedGender;
   String? _selectedLang;
+
+  @override
+  void initState() {
+    super.initState();
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final user = userProvider.user;
+
+    if (user != null) {
+      nameController.text = user.name ?? '';
+      emailController.text = user.email;
+      contactNumberController.text = user.phoneNumber ?? '';
+      countryController.text = user.country ?? '';
+      stateController.text = user.state ?? '';
+      cityController.text = user.city ?? '';
+      postalCodeController.text = user.postalCode ?? '';
+      _selectedGender = user.gender;
+    }
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    contactNumberController.dispose();
+    countryController.dispose();
+    stateController.dispose();
+    cityController.dispose();
+    streetAddressController.dispose();
+    postalCodeController.dispose();
+    genderController.dispose();
+    languageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,57 +144,44 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               backgroundColor: Colors.white,
-                              title: const Text(
-                                'Success',
-                                style: TextStyle(
-                                  fontFamily: 'Satoshi',
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.green,
-                                  fontSize: 18,
-                                ),
-                              ),
-                              content: const Row(
+                              title: Column(
                                 children: [
-                                  Icon(
-                                    Icons.check_circle,
-                                    color: Colors.green,
-                                    size: 30,
+                                  SvgPicture.asset(
+                                    MajlisAssets.done,
+                                    height: 50,
+                                    width: 50,
                                   ),
-                                  SizedBox(width: 10),
-                                  Expanded(
+                                  SizedBoxes.verticalMedium,
+                                  const Center(
                                     child: Text(
-                                      'Details Updated Successfully',
+                                      'Successfully \n Submitted',
                                       style: TextStyle(
                                         fontFamily: 'Satoshi',
-                                        color: Colors.black,
-                                        fontSize: 16,
+                                        fontWeight: FontWeight.w900,
+                                        color: Color.fromRGBO(0, 207, 120, 1),
+                                        fontSize: 23,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
                               actions: <Widget>[
-                                TextButton(
-                                  child: const Text(
-                                    'OK',
-                                    style: TextStyle(
-                                      fontFamily: 'Satoshi',
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.blue,
-                                      fontSize: 16,
-                                    ),
+                                Center(
+                                  child: CustomButton(
+                                    text: 'Done',
+                                    color: MajlisColorTheme().richerred,
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const SettingScreen(),
+                                        ),
+                                      );
+                                    },
+                                    width: double.infinity,
                                   ),
-                                  onPressed: () {
-                                    Navigator.of(context)
-                                        .pop(); // Close the dialog
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const SettingScreen(),
-                                      ),
-                                    );
-                                  },
                                 ),
                               ],
                             );
@@ -289,6 +311,9 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
                   child: SizedBox(
                     height: screenWidth * 0.12,
                     child: DropdownButtonFormField<String>(
+                      style: MajlisTextTheme()
+                          .body
+                          .copyWith(fontSize: 10.5, color: Colors.black),
                       value: _selectedGender,
                       decoration: InputDecoration(
                         labelText: '--Select Gender--*',
@@ -339,11 +364,14 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
                   child: SizedBox(
                     height: screenWidth * 0.12,
                     child: DropdownButtonFormField<String>(
+                      style: MajlisTextTheme()
+                          .body
+                          .copyWith(fontSize: 10.5, color: Colors.black),
                       value: _selectedLang,
                       decoration: InputDecoration(
                         labelText: '--Select Language--*',
                         labelStyle: MajlisTextTheme().body.copyWith(
-                            fontSize: screenWidth * 0.032,
+                            fontSize: screenWidth * 0.003,
                             fontWeight: FontWeight.w400,
                             fontFamily: 'Satoshi'),
                         prefixIcon: Image.asset(

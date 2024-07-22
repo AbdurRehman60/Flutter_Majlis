@@ -11,6 +11,7 @@ class CustomTextWidget extends StatelessWidget {
   final bool isSubtext;
   final bool isSubtextbody;
 
+  // ignore: use_super_parameters
   const CustomTextWidget({
     super.key,
     required this.text,

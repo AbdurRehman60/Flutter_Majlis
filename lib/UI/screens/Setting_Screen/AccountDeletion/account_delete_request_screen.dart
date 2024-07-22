@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/AccountDeletion/account_delete_confirm_screen.dart';

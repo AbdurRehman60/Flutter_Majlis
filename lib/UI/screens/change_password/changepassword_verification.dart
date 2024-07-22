@@ -1,8 +1,10 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
-import 'package:majlisapp/UI/screens/Setting_Screen/setting_screen.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_setting_screens_topbar.dart';
+import 'package:majlisapp/UI/screens/home/homescreen.dart';
+import 'package:majlisapp/constants/assets.dart';
 import 'package:majlisapp/constants/color_theme.dart';
 import 'package:majlisapp/constants/sized_box.dart';
 import 'package:majlisapp/constants/text_theme.dart';
@@ -63,55 +65,43 @@ class _ChangePasswordEmailVerificationState
               borderRadius: BorderRadius.circular(16),
             ),
             backgroundColor: Colors.white,
-            title: const Text(
-              'Success',
-              style: TextStyle(
-                fontFamily: 'Satoshi',
-                fontWeight: FontWeight.bold,
-                color: Colors.green,
-                fontSize: 18,
-              ),
-            ),
-            content: const Row(
+            title: Column(
               children: [
-                Icon(
-                  Icons.check_circle,
-                  color: Colors.green,
-                  size: 30,
+                SvgPicture.asset(
+                  MajlisAssets.done,
+                  height: 50,
+                  width: 50,
                 ),
-                SizedBox(width: 10),
-                Expanded(
+                SizedBoxes.verticalMedium,
+                const Center(
                   child: Text(
-                    'Password Change Successfully',
+                    'Successfully \n Event Creat',
                     style: TextStyle(
                       fontFamily: 'Satoshi',
-                      color: Colors.black,
-                      fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                      color: Color.fromRGBO(0, 207, 120, 1),
+                      fontSize: 23,
                     ),
                   ),
                 ),
               ],
             ),
             actions: <Widget>[
-              TextButton(
-                child: const Text(
-                  'OK',
-                  style: TextStyle(
-                    fontFamily: 'Satoshi',
-                    fontWeight: FontWeight.w600,
-                    color: Colors.blue,
-                    fontSize: 16,
-                  ),
+              Center(
+                child: CustomButton(
+                  text: 'Done',
+                  color: MajlisColorTheme().richerred,
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HomeScreen(),
+                      ),
+                    );
+                  },
+                  width: double.infinity,
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop(); // Close the dialog
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SettingScreen(),
-                    ),
-                  );
-                },
               ),
             ],
           );

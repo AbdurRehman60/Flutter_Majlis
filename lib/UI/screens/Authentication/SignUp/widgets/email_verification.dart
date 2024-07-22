@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -15,7 +17,7 @@ class EmailVerification extends StatefulWidget {
 
 class _EmailVerificationState extends State<EmailVerification> {
   final List<TextEditingController> _controllers =
-  List.generate(4, (index) => TextEditingController());
+      List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
 
   @override
@@ -129,11 +131,11 @@ class _EmailVerificationState extends State<EmailVerification> {
                   Text(
                     "Email Verification",
                     style: MajlisTextTheme().heading3.copyWith(
-                      color: MajlisColorTheme().darkred,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: 'Satoshi',
-                    ),
+                          color: MajlisColorTheme().darkred,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          fontFamily: 'Satoshi',
+                        ),
                   ),
                   SizedBoxes.vertical26Px,
                   Text(
@@ -149,11 +151,19 @@ class _EmailVerificationState extends State<EmailVerification> {
                     children: List.generate(4, (index) {
                       return Row(
                         children: [
-                          SizedBox(
+                          Container(
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                border: Border(
+                                    bottom: BorderSide(
+                                  color: MajlisColorTheme().richerred,
+                                  width: 1,
+                                ))),
                             width: 50,
+                            height: 50,
                             child: Material(
                               elevation: 6,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(5),
                               child: TextFormField(
                                 controller: _controllers[index],
                                 focusNode: _focusNodes[index],
@@ -161,24 +171,24 @@ class _EmailVerificationState extends State<EmailVerification> {
                                 keyboardType: TextInputType.number,
                                 textAlign: TextAlign.center,
                                 style: MajlisTextTheme().heading3.copyWith(
-                                  color: MajlisColorTheme().darkred,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w700,
-                                  fontFamily: 'Satoshi',
-                                ),
+                                      color: MajlisColorTheme().darkred,
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w700,
+                                      fontFamily: 'Satoshi',
+                                    ),
                                 decoration: InputDecoration(
                                   counterText: '',
-                                  enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
+                                  enabledBorder: UnderlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5),
                                     borderSide: BorderSide(
-                                      color: MajlisColorTheme().white,
-                                    ),
+                                        color: MajlisColorTheme().richerred,
+                                        width: 2),
                                   ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
+                                  focusedBorder: UnderlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5),
                                     borderSide: BorderSide(
-                                      color: MajlisColorTheme().darkred,
-                                    ),
+                                        color: MajlisColorTheme().richerred,
+                                        width: 2),
                                   ),
                                 ),
                                 onChanged: (value) =>
@@ -186,7 +196,7 @@ class _EmailVerificationState extends State<EmailVerification> {
                               ),
                             ),
                           ),
-                          if (index < 3) const SizedBox(width: 40),
+                          if (index < 3) const SizedBox(width: 20),
                         ],
                       );
                     }),

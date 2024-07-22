@@ -292,7 +292,7 @@ class TermsAndUseScreen extends StatelessWidget {
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-             const  CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You are solely responsible for your interactions with other Users. Majlis Nearby reserves the right, '
                     'but has no obligation, to monitor or mediate disputes between You and other Users.',
@@ -304,7 +304,7 @@ class TermsAndUseScreen extends StatelessWidget {
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-             const  CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You understand that the Website and software embodied within the Website may include security components '
                     'that permit digital materials to be protected, and that use of these materials is subject to usage rules set '
@@ -437,7 +437,7 @@ class TermsAndUseScreen extends StatelessWidget {
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              const  CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'To use a Majlis Nearby mobile application (the “Mobile Apps”)'
                     ' You must have a mobile device that is compatible with the Mobile Apps. Majlis Nearby does not warrant that the Mobile Apps will be compatible with Your mobile device. Majlis Nearby, hereby grants You a non-exclusive, non-transferable, revocable license to use a compiled code copy of the Mobile Apps for one Majlis Nearby account on one mobile device owned or leased solely by You, for Your personal use. You acknowledge that Majlis Nearby may from time to time issue upgraded versions of the Mobile Apps, and may automatically electronically upgrade the version of the Mobile Apps that You are using on your mobile device. You consent to such automatic upgrading on Your mobile device and agree that these Terms will '
@@ -468,7 +468,7 @@ class TermsAndUseScreen extends StatelessWidget {
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              const  CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'subsidiaries, affiliates, and their respective officers, directors, successors, subsidiaries, contractors, technology providers, advertisers, employees and agents, from and against any claims, actions, losses, costs, liability or demands, including without limitation reasonable legal and accounting fees, alleging or resulting from (i) Your use of the Services, (ii) Your breach of these Terms, including Your representations and warranties herein or (iii) Your violation of any applicable laws.\n\n'
                     'Majlis Nearby reserves the right, at Your expense, to assume the exclusive defense and control of any matter for which You are required to indemnify Us and You agree to cooperate with Our defense of these claims. You agree not to settle any matter without the prior written consent of Majlis Nearby. Majlis Nearby will use reasonable efforts to notify You of any such claim, action or proceeding upon becoming aware of it.',

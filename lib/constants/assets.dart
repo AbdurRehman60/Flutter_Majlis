@@ -25,7 +25,8 @@ class MajlisAssets {
   static String home = "assets/icons/home.png";
   static String edit = "assets/icons/pencil_edit.png";
   static String contactusred = 'assets/icons/contact_us_red.png';
-  static String email = 'assets/icons/email.png';
-  static String whatsap = 'assets/icons/whatsap.png';
+  static String email = 'assets/icons/email.svg';
+  static String whatsapp = 'assets/icons/whatsapp.svg';
   static String success = 'assets/icons/success.png';
+  static String done = 'assets/icons/done.svg';
 }

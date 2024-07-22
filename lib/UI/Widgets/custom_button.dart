@@ -32,7 +32,7 @@ class CustomButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
           minimumSize: const Size.fromHeight(43),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
             side: BorderSide(color: Colors.white.withOpacity(0.85)),
           ),
           shadowColor: Colors.black.withOpacity(0.15),
@@ -44,7 +44,7 @@ class CustomButton extends StatelessWidget {
             text,
             style: const TextStyle(
               fontFamily: 'Satoshi',
-              fontSize: 16,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
             ),
           ),

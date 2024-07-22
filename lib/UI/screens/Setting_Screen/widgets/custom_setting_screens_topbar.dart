@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
@@ -25,17 +27,22 @@ class CustomSettingScreensTopbar extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: onPressed,
-              child: Container(
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(5),
-                    color: MajlisColorTheme().tracesofember,
-                    border:
-                        Border.all(width: 1, color: MajlisColorTheme().white)),
-                child: Padding(
-                  padding: const EdgeInsets.all(2.0),
-                  child: Icon(
-                    Icons.arrow_back_ios_rounded,
-                    color: MajlisColorTheme().darkred,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                icon: Material(
+                  elevation: 4,
+                  color: MajlisColorTheme().white,
+                  borderRadius: BorderRadius.circular(8),
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox(
+                    width: 34,
+                    height: 34,
+                    child: Icon(
+                      Icons.arrow_back_ios_rounded,
+                      color: MajlisColorTheme().darkred,
+                    ),
                   ),
                 ),
               ),
@@ -46,7 +53,7 @@ class CustomSettingScreensTopbar extends StatelessWidget {
               style: MajlisTextTheme().body.copyWith(
                     fontFamily: 'Satoshi',
                     fontWeight: FontWeight.w700,
-                    fontSize: screenWidth * 0.04,
+                    fontSize: screenWidth * 0.05,
                     color: MajlisColorTheme().darkred,
                   ),
             ),

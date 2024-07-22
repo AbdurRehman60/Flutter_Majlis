@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -14,11 +16,12 @@ class ResetPassword extends StatefulWidget {
 
 class _ResetPasswordState extends State<ResetPassword> {
   final List<TextEditingController> _controllers =
-  List.generate(4, (index) => TextEditingController());
+      List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
 
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   @override
   void dispose() {
@@ -159,11 +162,11 @@ class _ResetPasswordState extends State<ResetPassword> {
                     Text(
                       "Return",
                       style: MajlisTextTheme().body.copyWith(
-                        fontFamily: 'Satoshi',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                            fontFamily: 'Satoshi',
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                            color: MajlisColorTheme().darkred,
+                          ),
                     ),
                   ],
                 ),
@@ -177,11 +180,11 @@ class _ResetPasswordState extends State<ResetPassword> {
                 child: Text(
                   "Reset Password",
                   style: MajlisTextTheme().heading3.copyWith(
-                    color: MajlisColorTheme().darkred,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Satoshi',
-                  ),
+                        color: MajlisColorTheme().darkred,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: 'Satoshi',
+                      ),
                 ),
               ),
             ),
@@ -214,11 +217,11 @@ class _ResetPasswordState extends State<ResetPassword> {
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.center,
                           style: MajlisTextTheme().heading3.copyWith(
-                            color: MajlisColorTheme().darkred,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            fontFamily: 'Satoshi',
-                          ),
+                                color: MajlisColorTheme().darkred,
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                fontFamily: 'Satoshi',
+                              ),
                           decoration: InputDecoration(
                             counterText: '',
                             enabledBorder: OutlineInputBorder(
@@ -293,11 +296,11 @@ class _ResetPasswordState extends State<ResetPassword> {
                   return userProvider.isLoading
                       ? const CircularProgressIndicator()
                       : CustomButton(
-                    text: "Reset Password",
-                    color: MajlisColorTheme().darkred,
-                    onPressed: () => _resetPassword(userProvider),
-                    width: 254,
-                  );
+                          text: "Reset Password",
+                          color: MajlisColorTheme().darkred,
+                          onPressed: () => _resetPassword(userProvider),
+                          width: 254,
+                        );
                 },
               ),
             ),
@@ -313,6 +316,7 @@ class _ResetPasswordState extends State<ResetPassword> {
       ),
     );
   }
+
   String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
