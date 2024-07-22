@@ -15,7 +15,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   List<String> selectedTimes = [];
   List<String> selectedDates = [];
   List<String> selectedLanguages = ['Urdu'];
-  List<String> selectedGenders = ['Men'];
+  List<String> selectedGenders = ['Male'];
   String? selectedLocation;
   String? selectedMaulana;
 
@@ -25,7 +25,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       selectedDates.add(_dateController.text);
     }
     final filters = {
-      'time': selectedTimes.isEmpty ? '' : selectedTimes.join(',') ,
+      'time': selectedTimes.isEmpty ? '' : selectedTimes.join(','),
       'date': selectedDates.isEmpty ? '' : selectedDates.join(','),
       'language': selectedLanguages.isEmpty ? '' : selectedLanguages.join(','),
       'gender': selectedGenders.isEmpty ? '' : selectedGenders.join(','),
@@ -35,25 +35,22 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     Navigator.pop(context);
   }
 
-  // String _getTimeFilters() {
-  //   List<String> times = [];
-  //   if (selectedTimes.contains('Morning')) {
-  //     times.add('05:00-11:59');
-  //   }
-  //   if (selectedTimes.contains('Afternoon')) {
-  //     times.add('12:00-15:59');
-  //   }
-  //   if (selectedTimes.contains('Evening')) {
-  //     times.add('16:00-21:59');
-  //   }
-  //   if (selectedTimes.contains('Night')) {
-  //     times.add('22:00-04:59');
-  //   }
-  //   return times.join(',');
-  // }
+  void _clearFilters() {
+    setState(() {
+      selectedTimes.clear();
+      selectedDates.clear();
+      selectedLanguages = ['Urdu'];
+      selectedGenders = ['Male'];
+      _dateController.clear();
+      selectedMaulana = null;
+    });
+    Provider.of<EventProvider>(context, listen: false).clearFilters();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final eventProvider = Provider.of<EventProvider>(context, listen: false);
+
     return Container(
       padding: const EdgeInsets.all(25.0),
       child: SingleChildScrollView(
@@ -77,16 +74,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             ),
             SizedBoxes.vertical15Px,
             InkWell(
-              onTap: () {
-                setState(() {
-                  selectedTimes.clear();
-                  selectedDates.clear();
-                  selectedLanguages.clear();
-                  selectedGenders.clear();
-                  _dateController.clear();
-                  selectedMaulana = null;
-                });
-              },
+              onTap: _clearFilters,
               child: Stack(
                 children: [
                   Container(
@@ -110,7 +98,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     ),
                   ),
                   Positioned(
-                    top: 7,
+                    top: 8,
                     left: 3,
                     child: Icon(
                       Icons.filter_alt_off_rounded,
@@ -254,7 +242,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Wrap(
           spacing: 8.0,
           runSpacing: 4.0,
-          children: ['Men', 'Women', 'Both'].map((option) {
+          children: ['Male', 'Female', 'Both'].map((option) {
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [

@@ -91,6 +91,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   }
 
 
+
+
   void _showLoginDialog() {
     showDialog(
       context: context,
@@ -137,6 +139,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
     final String userId = userProvider.user?.id ?? '';
+
+
 
     List<Widget> tabs = [
       const Tab(text: 'All'),
@@ -218,6 +222,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   InkWell(
                     onTap: () => _showBottomSheet(context),
                     child: Stack(
+
                       children: [
                         Container(
                           width: MediaQuery.of(context).size.width * 0.22,
@@ -243,7 +248,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                           ),
                         ),
                         const Positioned(
-                          top: 12,
+                          top: 10,
                           left: 2,
                           child: Icon(
                             Icons.filter_list_alt,
@@ -266,7 +271,9 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   indicator: BoxDecoration(
                     color: MajlisColorTheme().darkred,
                     borderRadius: BorderRadius.circular(8),
+
                   ),
+                  dividerColor: Colors.transparent,
                   labelColor: MajlisColorTheme().white,
                   unselectedLabelColor: MajlisColorTheme().darkred,
                   indicatorSize: TabBarIndicatorSize.tab,
@@ -391,6 +398,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => EditMajlis(
+                          flyerLink: event.flyerLink ?? '',
                           majlisName: event.majlisName,
                           eventid: event.id ?? '',
                           date: event.date,

@@ -2,10 +2,12 @@ import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/screens/Edit_majlis/widgets/submit_edited_majlis.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../Widgets/custom_button.dart';
+import '../All_Majlis/widgets/flyer_link.dart';
 
 class EditMajlis extends StatefulWidget {
   const EditMajlis(
       {super.key,
+        required this.flyerLink,
         required this.majlisName,
       required this.date,
       required this.time,
@@ -14,6 +16,7 @@ class EditMajlis extends StatefulWidget {
       required this.language,
       required this.gender,
       required this.eventid});
+  final String flyerLink;
  final String majlisName;
   final String date;
   final String gender;
@@ -49,6 +52,7 @@ class _EditMajlisState extends State<EditMajlis> {
                 context,
                 MaterialPageRoute(
                   builder: (context) => SubmitEditedMajlis(
+                    flyerLink: widget.flyerLink,
                     majlisName: widget.majlisName,
                     address: widget.address,
                     language: widget.language,
@@ -255,7 +259,14 @@ class _EditMajlisState extends State<EditMajlis> {
                 child: CustomButton(
                   text: "Link to Flyer",
                   color: MajlisColorTheme().darkred,
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FlyerScreen(flyerLink: widget.flyerLink),
+                      ),
+                    );
+                  },
                   width: 300,
                 ),
               ),

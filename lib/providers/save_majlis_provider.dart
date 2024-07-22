@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
-import '../models/create_majlis_model.dart';
 import '../models/save_majlis_model.dart';
 
 class SavedProvider extends ChangeNotifier {
@@ -79,7 +78,8 @@ class SavedProvider extends ChangeNotifier {
     _setLoading(true);
 
     try {
-      final Response response = await _client.delete('${Endpoints.saveMajlis}/$bookmarkId');
+      final Response response = await _client.delete(
+          '${Endpoints.saveMajlis}/$bookmarkId');
 
       // Log the full response for debugging
       print('Response status: ${response.statusCode}');
@@ -99,10 +99,5 @@ class SavedProvider extends ChangeNotifier {
     }
 
     _setLoading(false);
-  }
-
-  void addBookmarkFromModel(Bookmark bookmark) {
-    final bookmarkEvent = bookmark.toBookmarkEvent();
-    _addBookmark(bookmarkEvent);
   }
 }

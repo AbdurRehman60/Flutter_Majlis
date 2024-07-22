@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -5,14 +7,20 @@ import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import 'package:uuid/uuid.dart';
 import '../../../../models/update_event_model.dart';
 import '../../../../providers/creat_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
+import '../../../Widgets/custom_textfiled.dart';
 import '../../Location/Get_Location_Screen.dart';
+import 'package:http/http.dart' as http;
+
+import '../../home/homescreen.dart';
 
 class SubmitEditedMajlis extends StatefulWidget {
   const SubmitEditedMajlis({
     super.key,
+    required this.flyerLink,
     required this.majlisName,
     required this.address,
     required this.time,
@@ -22,6 +30,7 @@ class SubmitEditedMajlis extends StatefulWidget {
     required this.speaker,
     required this.eventid,
   });
+  final String flyerLink;
  final String majlisName;
   final String eventid;
   final String date;
@@ -36,6 +45,10 @@ class SubmitEditedMajlis extends StatefulWidget {
 }
 
 class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
+  var uuid = const Uuid();
+  String _sessionToken = '1234567890';
+  List<dynamic> _placeList = [];
+
   late TextEditingController nameController;
   late TextEditingController dateController;
   late TextEditingController timeController;
@@ -59,12 +72,55 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     addressController = TextEditingController(text: widget.address);
     selectedGender = widget.gender;
     selectedLanguage = widget.language;
+    addressController.addListener(() {
+      _onChanged();
+    });
   }
 
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
     final DateFormat formatter = DateFormat('dd MMM yyyy');
     return formatter.format(parsedDate);
+  }
+
+
+
+  _onChanged() {
+    if (_sessionToken == null) {
+      setState(() {
+        _sessionToken = uuid.v4();
+      });
+    }
+    getSuggestion(addressController.text);
+  }
+
+  void getSuggestion(String input) async {
+    // ignore: constant_identifier_names
+    const String PLACES_API_KEY = "AIzaSyDO2VyNH8vC2ZhZX8BhwpkvzxKaSLAE0ic";
+
+    try {
+      String baseURL =
+          'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+      String request =
+          '$baseURL?input=$input&key=$PLACES_API_KEY&sessiontoken=$_sessionToken';
+      var response = await http.get(Uri.parse(request));
+      var data = json.decode(response.body);
+      if (kDebugMode) {
+        print('mydata');
+        print(data);
+      }
+      if (response.statusCode == 200) {
+        setState(() {
+          _placeList = json.decode(response.body)['predictions'];
+        });
+      } else {
+        throw Exception('Failed to load predictions');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
   }
 
   @override
@@ -177,14 +233,17 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                               ),
                               SizedBoxes.horizontalMedium,
                               Expanded(
-                                child: TextFormField(
-                                  controller: dateController,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    hintText: _formatDate(widget.date),
-                                    hintStyle: TextStyle(
-                                      fontSize: 16,
-                                      color: MajlisColorTheme().darkred,
+                                child: IgnorePointer(
+                                  child: TextFormField(
+                                    controller: dateController,
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      hintText: widget.date,
+                                      hintStyle: TextStyle(
+                                        fontSize: 16,
+                                        color: MajlisColorTheme().darkred,
+                                      ),
+
                                     ),
                                   ),
                                 ),
@@ -316,7 +375,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                             fillColor: const Color.fromARGB(153, 255, 255, 255),
                           ),
                           icon: const Icon(Icons.keyboard_arrow_down_outlined),
-                          items: ['Male', 'Female', 'Other']
+                          items: ['Male', 'Female', 'Both']
                               .map((gender) => DropdownMenuItem<String>(
                                     value: gender,
                                     child: Text(gender),
@@ -404,15 +463,23 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                       ),
                 ),
                 SizedBoxes.verticalBig,
-                CustomTextField(
+                CustomTextField1(
                   controller: addressController,
-                  prefixIcon: const Icon(Icons.location_on_outlined,
-                      color: Color(0xFF860010)),
-                  hintText: widget.address,
-                  hintStyle: const TextStyle(color: Color(0xFF860010)),
+                  prefixIcon:
+                  const Icon(Icons.location_pin, color: Color(0xFF860010)),
+                  hintText: "Complete Address",
+                  hintStyle: const TextStyle(
+                      color: Color(0xFF860010), fontWeight: FontWeight.w400),
                   validator: (value) => value == null || value.isEmpty
                       ? 'Address is required'
                       : null,
+                  suggestions: _placeList
+                      .map((place) => place['description'] as String)
+                      .toList(),
+                  onSuggestionSelected: (selectedSuggestion) {
+                    addressController.text = selectedSuggestion;
+                    _onChanged();
+                  },
                 ),
                 SizedBoxes.vertical15Px,
                 Text(
@@ -637,9 +704,57 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
 
       eventProvider.updateEvent(event, flyerLink, userProvider.user?.id ?? '')
           .then((_) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Event updated successfully')));
-        Navigator.of(context).pop();
+        showDialog(
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              backgroundColor: Colors.white,
+              title: Column(
+                children: [
+                  SvgPicture.asset(
+                    MajlisAssets.done,
+                    height: 50,
+                    width: 50,
+                  ),
+                  SizedBoxes.verticalMedium,
+                  const Center(
+                    child: Text(
+                      'Successfully \n Event Creat',
+                      style: TextStyle(
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w900,
+                        color: Color.fromRGBO(0, 207, 120, 1),
+                        fontSize: 23,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: <Widget>[
+                Center(
+                  child: CustomButton(
+                    text: 'Done',
+                    color: MajlisColorTheme().richerred,
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                      );
+                    },
+                    width: double.infinity,
+                  ),
+                ),
+              ],
+            );
+          },
+        );
       }).catchError((error) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Failed to update event')));

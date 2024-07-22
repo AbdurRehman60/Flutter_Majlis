@@ -1,3 +1,6 @@
+import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -6,6 +9,8 @@ import 'package:provider/provider.dart';
 import '../../../../providers/save_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
 import '../../Authentication/onboarding/onboarding.dart';
+import '../../home/homescreen.dart';
+import '../../polyline_get_driection/get_Deriction.dart';
 import 'flyer_link.dart';
 
 class MajlisViewScreen extends StatefulWidget {
@@ -28,6 +33,8 @@ class MajlisViewScreen extends StatefulWidget {
   final String time;
   final String maulanaName;
 
+
+
   @override
   State<MajlisViewScreen> createState() => _MajlisViewScreenState();
 }
@@ -36,6 +43,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   bool isBookmarked = false;
   String? errorMessage;
   String? bookmarkId;
+  LatLng? destinationLatLng;
 
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
@@ -73,6 +81,57 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
             isBookmarked = true;
             bookmarkId = newBookmark.id;
             errorMessage = null;
+            showDialog(
+              // ignore: use_build_context_synchronously
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  backgroundColor: Colors.white,
+                  title: Column(
+                    children: [
+                      SvgPicture.asset(
+                        MajlisAssets.done,
+                        height: 50,
+                        width: 50,
+                      ),
+                      SizedBoxes.verticalMedium,
+                      const Center(
+                        child: Text(
+                          'Successfully \n Event Bookmarked',
+                          style: TextStyle(
+                            fontFamily: 'Satoshi',
+                            fontWeight: FontWeight.w900,
+                            color: Color.fromRGBO(0, 207, 120, 1),
+                            fontSize: 23,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    Center(
+                      child: CustomButton(
+                        text: 'Done',
+                        color: MajlisColorTheme().richerred,
+                        onPressed: () {
+                          Navigator.pop(context);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HomeScreen(),
+                            ),
+                          );
+                        },
+                        width: double.infinity,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            );
           });
         } else {
           throw Exception(savedProvider.message);
@@ -146,6 +205,24 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
         );
       },
     );
+  }
+
+  void _getDirections() async {
+    List<Location> locations = await locationFromAddress(widget.address);
+    if (locations.isNotEmpty) {
+      LatLng latLng =
+      LatLng(locations.first.latitude, locations.first.longitude);
+      setState(() {
+        destinationLatLng = latLng;
+      });
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => GetDrictionCurrentLoction(destination: latLng),
+        ),
+      );
+    }
   }
 
 
@@ -339,7 +416,9 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                 child: CustomButton(
                     text: "Get Directions",
                     color: MajlisColorTheme().darkred,
-                    onPressed: () {},
+                    onPressed: () {
+                      _getDirections();
+                    },
                     width: 300),
               ),
               SizedBoxes.vertical15Px,

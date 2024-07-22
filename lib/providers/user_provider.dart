@@ -319,7 +319,7 @@ class UserProvider extends ChangeNotifier {
   Future<void> Signout(String id) async {
     try {
       final Response response =
-          await _client.post(Endpoints.logout, data: {'userId': id});
+      await _client.post(Endpoints.logout, data: {'userId': id});
 
       if (kDebugMode) {
         print('Response data: ${response.data}');
@@ -327,7 +327,7 @@ class UserProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         _status = 'verified';
         _message = 'Logout successfully';
-        await SharedPrefsHelper.clearLoginStatus(); // Clear login status
+        await SharedPrefsHelper.clearLoginStatus();
         if (kDebugMode) {
           print('Logout successful');
         }
@@ -352,4 +352,5 @@ class UserProvider extends ChangeNotifier {
     _user = user;
     _notify();
   }
+
 }

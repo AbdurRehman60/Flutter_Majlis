@@ -114,20 +114,24 @@ class _OnboardingState extends State<Onboarding> {
                 child: OrDivider(),
               ),
               SizedBoxes.vertical15Px,
-              CustomButton(
-                width: 254,
-                text: "Sign In to Exisiting Account",
-                color: MajlisColorTheme().tracesofember,
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const Login(),
-                    ),
-                  );
-                },
-                textColor: MajlisColorTheme().darkred,
-                elevation: 20,
+              Material(
+                elevation: 5,
+                borderRadius: BorderRadius.circular(12),
+                child: CustomButton(
+                  width: 254,
+                  text: "Sign In to Exisiting Account",
+                  color: MajlisColorTheme().tracesofember,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Login(),
+                      ),
+                    );
+                  },
+                  textColor: MajlisColorTheme().darkred,
+                  elevation: 20,
+                ),
               ),
               SizedBoxes.verticalGargangua,
               Text(
