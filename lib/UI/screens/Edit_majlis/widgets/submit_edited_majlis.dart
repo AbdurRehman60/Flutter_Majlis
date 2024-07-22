@@ -1,4 +1,6 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
@@ -20,7 +22,7 @@ class SubmitEditedMajlis extends StatefulWidget {
     required this.speaker,
     required this.eventid,
   });
- final String majlisName;
+  final String majlisName;
   final String eventid;
   final String date;
   final String address;
@@ -552,11 +554,60 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
-      eventProvider.updateEvent(event, flyerLink, userProvider.user?.id ?? '')
+      eventProvider
+          .updateEvent(event, flyerLink, userProvider.user?.id ?? '')
           .then((_) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Event updated successfully')));
-        Navigator.of(context).pop();
+        showDialog(
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              backgroundColor: Colors.white,
+              title: Column(
+                children: [
+                  SvgPicture.asset(
+                    MajlisAssets.done,
+                    height: 50,
+                    width: 50,
+                  ),
+                  SizedBoxes.verticalMedium,
+                  const Center(
+                    child: Text(
+                      'Successfully \n Submitted',
+                      style: TextStyle(
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w900,
+                        color: Color.fromRGBO(0, 207, 120, 1),
+                        fontSize: 23,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: <Widget>[
+                Center(
+                  child: CustomButton(
+                    text: 'Done',
+                    color: MajlisColorTheme().richerred,
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                      );
+                    },
+                    width: double.infinity,
+                  ),
+                ),
+              ],
+            );
+          },
+        );
       }).catchError((error) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Failed to update event')));

@@ -1,8 +1,12 @@
+// ignore_for_file: unnecessary_null_comparison, unused_element
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfiled.dart';
 import 'package:majlisapp/UI/screens/Location/Get_Location_Screen.dart';
+import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:provider/provider.dart';
 import 'package:images_picker/images_picker.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
@@ -48,7 +52,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   }
 
   _onChanged() {
-    // ignore: unnecessary_null_comparison
     if (_sessionToken == null) {
       setState(() {
         _sessionToken = uuid.v4();
@@ -80,7 +83,9 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         throw Exception('Failed to load predictions');
       }
     } catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
     }
   }
 
@@ -448,7 +453,8 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                 prefixIcon:
                     const Icon(Icons.location_pin, color: Color(0xFF860010)),
                 hintText: "Complete Address",
-                hintStyle: const TextStyle(color: Color(0xFF860010)),
+                hintStyle: const TextStyle(
+                    color: Color(0xFF860010), fontWeight: FontWeight.w400),
                 validator: (value) => value == null || value.isEmpty
                     ? 'Address is required'
                     : null,
@@ -682,9 +688,57 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
       eventProvider.createEvent(event, flyerLink).then((_) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Event created successfully')));
-        Navigator.of(context).pop();
+        showDialog(
+          // ignore: use_build_context_synchronously
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              backgroundColor: Colors.white,
+              title: Column(
+                children: [
+                  SvgPicture.asset(
+                    MajlisAssets.done,
+                    height: 50,
+                    width: 50,
+                  ),
+                  SizedBoxes.verticalMedium,
+                  const Center(
+                    child: Text(
+                      'Successfully \n Event Creat',
+                      style: TextStyle(
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w900,
+                        color: Color.fromRGBO(0, 207, 120, 1),
+                        fontSize: 23,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: <Widget>[
+                Center(
+                  child: CustomButton(
+                    text: 'Done',
+                    color: MajlisColorTheme().richerred,
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                      );
+                    },
+                    width: double.infinity,
+                  ),
+                ),
+              ],
+            );
+          },
+        );
       }).catchError((error) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Failed to create event')));

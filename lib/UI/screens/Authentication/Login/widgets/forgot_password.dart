@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:majlisapp/UI/screens/Authentication/Login/widgets/reset_password.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
@@ -100,11 +102,11 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                     Text(
                       "Return",
                       style: MajlisTextTheme().body.copyWith(
-                        fontFamily: 'Satoshi',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                            fontFamily: 'Satoshi',
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                            color: MajlisColorTheme().darkred,
+                          ),
                     ),
                   ],
                 ),
@@ -118,11 +120,11 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                 child: Text(
                   "Forgot Password?",
                   style: MajlisTextTheme().heading3.copyWith(
-                    color: MajlisColorTheme().darkred,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'Satoshi',
-                  ),
+                        color: MajlisColorTheme().darkred,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: 'Satoshi',
+                      ),
                 ),
               ),
             ),
@@ -134,11 +136,11 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                 child: Text(
                   "Enter the email address associated with your account and we will send instructions for resetting your password.",
                   style: MajlisTextTheme().heading3.copyWith(
-                    color: MajlisColorTheme().darkred,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: 'Satoshi',
-                  ),
+                        color: MajlisColorTheme().darkred,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Satoshi',
+                      ),
                 ),
               ),
             ),
@@ -162,37 +164,41 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                   return userProvider.isLoading
                       ? const CircularProgressIndicator()
                       : CustomButton(
-                    text: "Send Email",
-                    color: MajlisColorTheme().darkred,
-                    onPressed: () async {
-                      await userProvider.requestPasswordReset(emailController.text);
-                      if (userProvider.status == 'otp_sent') {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>ResetPassword(email: emailController.text),
-                          ),
+                          text: "Send Email",
+                          color: MajlisColorTheme().darkred,
+                          onPressed: () async {
+                            await userProvider
+                                .requestPasswordReset(emailController.text);
+                            if (userProvider.status == 'otp_sent') {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ResetPassword(
+                                      email: emailController.text),
+                                ),
+                              );
+                            } else {
+                              showDialog(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: Text(userProvider.status == 'otp_sent'
+                                      ? 'Success'
+                                      : 'Error'),
+                                  content: Text(userProvider.message),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: const Text('OK'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                          },
+                          width: 254,
                         );
-                      } else {
-                        showDialog(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: Text(userProvider.status == 'otp_sent' ? 'Success' : 'Error'),
-                            content: Text(userProvider.message),
-                            actions: [
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: const Text('OK'),
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-                    },
-                    width: 254,
-                  );
                 },
               ),
             ),

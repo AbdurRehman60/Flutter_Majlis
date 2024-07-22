@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:country_state_city_pro/country_state_city_pro.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -25,7 +27,8 @@ class OnboardingFormLast extends StatefulWidget {
 
 class _OnboardingFormLastState extends State<OnboardingFormLast> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _streetAddressController = TextEditingController();
+  final TextEditingController _streetAddressController =
+      TextEditingController();
   final TextEditingController _postalCodeController = TextEditingController();
   final TextEditingController _countryController = TextEditingController();
   final TextEditingController _stateController = TextEditingController();
@@ -51,21 +54,21 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
             Text(
               "Almost there...",
               style: MajlisTextTheme().heading3.copyWith(
-                color: MajlisColorTheme().darkred,
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Satoshi',
-              ),
+                    color: MajlisColorTheme().darkred,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Satoshi',
+                  ),
             ),
             SizedBoxes.vertical15Px,
             Text(
               "Your Address",
               style: MajlisTextTheme().heading3.copyWith(
-                color: MajlisColorTheme().darkred,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Satoshi',
-              ),
+                    color: MajlisColorTheme().darkred,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Satoshi',
+                  ),
             ),
             SizedBoxes.vertical15Px,
             FormField(
@@ -105,7 +108,8 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                         prefixIcon: Image.asset(MajlisAssets.location),
                         filled: true,
                         fillColor: const Color.fromARGB(153, 255, 255, 255),
-                        suffixIcon: const Icon(Icons.keyboard_arrow_down_outlined),
+                        suffixIcon:
+                            const Icon(Icons.keyboard_arrow_down_outlined),
                       ),
                     ),
                     if (state.hasError)
@@ -218,7 +222,8 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                       'postalCode': _postalCodeController.text,
                     };
 
-                    await userProvider.updateUser(currentUser!.id, updatedUserData);
+                    await userProvider.updateUser(
+                        currentUser!.id, updatedUserData);
 
                     if (userProvider.status == 'success') {
                       Navigator.push(

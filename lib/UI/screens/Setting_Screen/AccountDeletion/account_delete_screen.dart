@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/AccountDeletion/account_deletion_email_ver_screen.dart';
@@ -29,7 +31,7 @@ class AccountDeleteScreen extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: 115,
             ),
             Text(
@@ -63,7 +65,7 @@ class AccountDeleteScreen extends StatelessWidget {
                     ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 105,
             ),
             Consumer<UserProvider>(
@@ -71,7 +73,6 @@ class AccountDeleteScreen extends StatelessWidget {
                 return userProvider.isLoading
                     ? const CircularProgressIndicator()
                     : CustomButton(
-
                         text: "Continue",
                         color: MajlisColorTheme().darkred,
                         onPressed: () async {
@@ -81,7 +82,8 @@ class AccountDeleteScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => AccountDeletionEmailVerScreen(),
+                                builder: (context) =>
+                                    const AccountDeletionEmailVerScreen(),
                               ),
                             );
                           } else {
@@ -91,7 +93,6 @@ class AccountDeleteScreen extends StatelessWidget {
                               ),
                             );
                           }
-
                         },
                         width: screenWidth * 0.8,
                       );

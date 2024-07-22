@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:majlisapp/UI/screens/Authentication/Login/widgets/forgot_password.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
@@ -40,11 +42,11 @@ class _LoginFormState extends State<LoginForm> {
                   Text(
                     "Return",
                     style: MajlisTextTheme().body.copyWith(
-                      fontFamily: 'Satoshi',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                          fontFamily: 'Satoshi',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                          color: MajlisColorTheme().darkred,
+                        ),
                   ),
                 ],
               ),
@@ -53,11 +55,11 @@ class _LoginFormState extends State<LoginForm> {
             Text(
               "Welcome Back!",
               style: MajlisTextTheme().heading3.copyWith(
-                color: MajlisColorTheme().darkred,
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Satoshi',
-              ),
+                    color: MajlisColorTheme().darkred,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Satoshi',
+                  ),
             ),
             SizedBoxes.vertical26Px,
             CustomTextField(
@@ -66,10 +68,10 @@ class _LoginFormState extends State<LoginForm> {
               labelText: "Email Address",
               validator: validateEmail,
               labelStyle: MajlisTextTheme().body.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                fontFamily: 'Satoshi',
-              ),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Satoshi',
+                  ),
               filled: true,
               fillColor: const Color.fromARGB(153, 255, 255, 255),
             ),
@@ -87,10 +89,10 @@ class _LoginFormState extends State<LoginForm> {
               obscureText: true,
               validator: validatePassword,
               labelStyle: MajlisTextTheme().body.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                fontFamily: 'Satoshi',
-              ),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Satoshi',
+                  ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -99,11 +101,11 @@ class _LoginFormState extends State<LoginForm> {
                   child: Text(
                     'Forgot Password?',
                     style: MajlisTextTheme().subtext.copyWith(
-                      fontFamily: 'Satoshi',
-                      color: MajlisColorTheme().darkred,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 14.5,
-                    ),
+                          fontFamily: 'Satoshi',
+                          color: MajlisColorTheme().darkred,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14.5,
+                        ),
                   ),
                   onPressed: () {
                     Navigator.push(
@@ -131,11 +133,11 @@ class _LoginFormState extends State<LoginForm> {
                 textAlign: TextAlign.center,
                 text: TextSpan(
                   style: MajlisTextTheme().subtext.copyWith(
-                    fontSize: 14,
-                    fontFamily: 'Satoshi',
-                    fontWeight: FontWeight.w400,
-                    color: MajlisColorTheme().darkred,
-                  ),
+                        fontSize: 14,
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w400,
+                        color: MajlisColorTheme().darkred,
+                      ),
                   children: const [
                     TextSpan(
                       text: "By Clicking “Sign In”, you agree to our ",
@@ -167,7 +169,6 @@ class _LoginFormState extends State<LoginForm> {
     );
   }
 
-
   void _login(BuildContext context) async {
     if (_formKey.currentState?.validate() ?? false) {
       final String email = emailController.text;
@@ -179,10 +180,48 @@ class _LoginFormState extends State<LoginForm> {
       if (userProvider.status == 'success') {
         Navigator.of(context).pushReplacementNamed('/home');
       } else if (userProvider.status == 'error') {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(userProvider.message),
-          ),
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              backgroundColor: MajlisColorTheme().black,
+              content: Row(
+                children: [
+                  Icon(
+                    Icons.error,
+                    color: MajlisColorTheme().darkred,
+                    size: 30,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '    Incorrect Email or\n        Password',
+                      style: TextStyle(
+                          fontFamily: 'Satoshi',
+                          color: MajlisColorTheme().white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+              actions: <Widget>[
+                Center(
+                  child: CustomButton(
+                    text: 'Try Again',
+                    color: MajlisColorTheme().darkred,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    width: double.infinity,
+                  ),
+                ),
+              ],
+            );
+          },
         );
       }
     }

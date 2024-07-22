@@ -11,7 +11,7 @@ class TermsAndUseScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       body: SafeArea(
-        minimum: EdgeInsets.all(23),
+        minimum: const EdgeInsets.all(23),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -24,12 +24,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 },
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Effective Date: July 1st, 2024',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'These Terms of Use (“Terms”) apply to all websites, services, software,applications, Content and Majlis Nearby & Majlis Near Me '
                     '(as defined below)(collectively, the “Services”) provided by Majlis Nearby & Majlis Near Me '
@@ -52,12 +52,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Definitions',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     '“Content” means all content contained on the Website or on our app, '
                     'including all text, images, audio content, videos, designs, graphics, '
@@ -81,12 +81,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Eligibility and Account',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'If You are accessing and accepting these '
                     'Terms on behalf of a company or other legal entity, You represent that '
                     'You have the authority to bind that company or legal entity to these Terms.'
@@ -127,12 +127,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Usage',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You agree and warrant that You will not use the Services in a manner that is illegal '
                     'or otherwise inconsistent with these Terms. In addition, You will not use the Services '
@@ -180,12 +180,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Purchases of Majlis Nearby Products on Website',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'Customers who purchase Majlis Nearby Products through a Website must be over the age of 18 with '
                     'a valid credit card accepted by Majlis Nearby or other permitted payment method accepted by Majlis Nearby.\n\n'
@@ -225,12 +225,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Currency',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'We are based in the United States and operate with US dollars as '
                     'Our primary currency. We issue payments in US dollars. If You are purchasing Majlis Nearby '
@@ -240,12 +240,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Taxation Consequences',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You acknowledge that We make no claims or promises regarding any and all tax '
                     'obligations or consequences that may result from Your activities on the Website or use of the Services. '
@@ -256,22 +256,22 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Handling Fee',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'We do not have a fee to sign-up and create an account',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Payments',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'We may use Shopify, PayPal, Klarna, Afterpay, Apple Pay, and/or Google Pay to process payments '
                     'for our Products or Services (collectively, "Payment Processors") at our discretion. Sending or '
@@ -287,24 +287,24 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Interactions with Other Users',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You are solely responsible for your interactions with other Users. Majlis Nearby reserves the right, '
                     'but has no obligation, to monitor or mediate disputes between You and other Users.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Security Components',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'You understand that the Website and software embodied within the Website may include security components '
                     'that permit digital materials to be protected, and that use of these materials is subject to usage rules set '
@@ -314,12 +314,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Digital Millennium Copyright Act ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'If You are a copyright owner or a direct agent thereof and believe that any User submission or other '
                     'Content infringes upon Your copyrights, You may submit a notification pursuant to the Digital Millennium '
@@ -348,12 +348,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'User Content ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'Majlis Nearby may offer community features, such as forums, as part of the Services. You must be over the age '
                     'of 18 to participate in any community features. In addition, Majlis Nearby may allow You to submit information '
@@ -409,12 +409,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Intellectual Property  ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'The Services are protected under patent, copyright, '
                     'trademark, and/or other laws. Subject to Your compliance with the Terms,'
                     ' Majlis Nearby and/or its licensors provide You with a limited, non-exclusive,'
@@ -432,12 +432,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Mobile Apps  ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'To use a Majlis Nearby mobile application (the “Mobile Apps”)'
                     ' You must have a mobile device that is compatible with the Mobile Apps. Majlis Nearby does not warrant that the Mobile Apps will be compatible with Your mobile device. Majlis Nearby, hereby grants You a non-exclusive, non-transferable, revocable license to use a compiled code copy of the Mobile Apps for one Majlis Nearby account on one mobile device owned or leased solely by You, for Your personal use. You acknowledge that Majlis Nearby may from time to time issue upgraded versions of the Mobile Apps, and may automatically electronically upgrade the version of the Mobile Apps that You are using on your mobile device. You consent to such automatic upgrading on Your mobile device and agree that these Terms will '
@@ -450,12 +450,12 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Limitation of Liability   ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'YOU ACKNOWLEDGE AND AGREE THAT, TO THE FULLEST EXTENT PERMITTED BY LAW, THE ENTIRE RISK OF USING THE SERVICES REMAINS WITH YOU AND IN NO EVENT SHALL Majlis Nearby BE LIABLE FOR ANY DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DIRECT, INDIRECT, SPECIAL, INCIDENTAL AND CONSEQUENTIAL DAMAGES, LOST PROFITS, OR DAMAGES RESULTING FROM LOST DATA, LOST PROFITS, LOST EMPLOYMENT OPPORTUNITY OR BUSINESS INTERRUPTION, OR FOR ANY DAMAGES TO PROPERTY OF ANY KIND OR FOR PERSONAL OR BODILY INJURY OR EMOTIONAL DISTRESS) RESULTING FROM THE USE OR INABILITY TO USE THE SERVICES OR THE Majlis Nearby PRODUCTS, WHETHER BASED ON CONTRACT, WARRANTY, TORT (INCLUDING NEGLIGENCE), OR ANY OTHER LEGAL THEORY, AND WHETHER OR NOT Majlis Nearby IS ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, EVEN IF A LIMITED REMEDY SET FORTH HEREIN IS FOUND TO HAVE FAILED ITS ESSENTIAL PURPOSE.\n\n'
                     'IN NO EVENT WILL Majlis Nearby’s AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THESE TERMS OR FROM THE USE OF OR INABILITY TO USE THE SERVICES OR Majlis Nearby PRODUCTS EXCEED THE AMOUNTS YOU HAVE PAID TO Majlis Nearby FOR USE OF THE SERVICES AND THE AMOUNTS YOU PAID FOR THE Majlis Nearby PRODUCTS. THE LIMITATIONS OF DAMAGES SET FORTH ABOVE ARE FUNDAMENTAL ELEMENTS OF THE BASIS OF THE BARGAIN BETWEEN Majlis Nearby AND YOU. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR LIMITATION OF LIABILITY FOR CONSEQUENTIAL OR INCIDENTAL DAMAGES, SO THE ABOVE LIMITATION MAY NOT APPLY TO YOU.\n\n'
@@ -463,36 +463,36 @@ class TermsAndUseScreen extends StatelessWidget {
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Indemnity  ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'subsidiaries, affiliates, and their respective officers, directors, successors, subsidiaries, contractors, technology providers, advertisers, employees and agents, from and against any claims, actions, losses, costs, liability or demands, including without limitation reasonable legal and accounting fees, alleging or resulting from (i) Your use of the Services, (ii) Your breach of these Terms, including Your representations and warranties herein or (iii) Your violation of any applicable laws.\n\n'
                     'Majlis Nearby reserves the right, at Your expense, to assume the exclusive defense and control of any matter for which You are required to indemnify Us and You agree to cooperate with Our defense of these claims. You agree not to settle any matter without the prior written consent of Majlis Nearby. Majlis Nearby will use reasonable efforts to notify You of any such claim, action or proceeding upon becoming aware of it.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Term and Termination ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'These Terms will remain in full force and effect while You are a User of the Services. Majlis Nearby reserves the right, at its sole discretion, to pursue all of its legal remedies, including but not limited to suspending, disabling or terminating Your account and/or Your access to and ability to use the Services and/or any other services provided to You by Majlis Nearby, at any time for any or no reason and without any notice. Even after You are no longer a User of the Services, the provisions of these Terms will remain in effect.\n\n'
                     'You may terminate this Agreement at any time by ceasing all use of the Services. All sections which by their nature should survive the expiration or termination of this Agreement shall continue in full force and effect subsequent to and notwithstanding the expiration or termination of this Agreement.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text: 'Miscellaneous ',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              CustomTextWidget(
+              const CustomTextWidget(
                 text:
                     'Privacy: See Our Privacy Policy for information and notices concerning Majlis Nearby’s collection and use of Your personal information.\n\n'
                     'Removal of Your Information: If You believe Your name and/or other personally identifiable information have been used on Our Website without Your permission and You would like to have such information removed, please send Us a request by email at support@MajlisNearby.com.\n\n'

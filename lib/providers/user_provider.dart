@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import 'package:majlisapp/UI/screens/Splash/shared_perfs_helper.dart';
@@ -249,8 +251,6 @@ class UserProvider extends ChangeNotifier {
     }
     _notify();
   }
-
-  // ignore: non_constant_identifier_names
 
   Future<void> getUserData(String id) async {
     if (_user == null) {

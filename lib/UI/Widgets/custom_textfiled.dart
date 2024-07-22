@@ -1,6 +1,10 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: library_private_types_in_public_api
 
-class CustomTextField1 extends StatelessWidget {
+// ignore: unnecessary_import
+import 'package:flutter/material.dart';
+import 'package:majlisapp/constants/constants_export.dart';
+
+class CustomTextField1 extends StatefulWidget {
   final TextEditingController controller;
   final Icon prefixIcon;
   final String hintText;
@@ -8,8 +12,11 @@ class CustomTextField1 extends StatelessWidget {
   final String? Function(String?)? validator;
   final List<String> suggestions;
   final ValueChanged<String>? onSuggestionSelected;
+  final InputBorder? enabledBorder;
+  final InputBorder? focusedBorder;
 
-  CustomTextField1({
+  const CustomTextField1({
+    super.key,
     required this.controller,
     required this.prefixIcon,
     required this.hintText,
@@ -17,52 +24,119 @@ class CustomTextField1 extends StatelessWidget {
     this.validator,
     this.suggestions = const [],
     this.onSuggestionSelected,
+    this.enabledBorder,
+    this.focusedBorder,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        TextFormField(
-          controller: controller,
-          decoration: InputDecoration(
-            prefixIcon: prefixIcon,
-            hintText: hintText,
-            hintStyle: hintStyle,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-          validator: validator,
-          onChanged: (text) {
-            if (onSuggestionSelected != null) {
-              onSuggestionSelected!(text);
-            }
-          },
-        ),
-        if (suggestions.isNotEmpty)
-          Positioned(
-            top: 50, // Adjust this as needed
-            left: 0,
-            right: 0,
+  _CustomTextField1State createState() => _CustomTextField1State();
+}
 
-            child: Container(
-              height: 550,
-              color: Colors.white,
-              child: Column(
-                children: suggestions.map((suggestion) {
-                  return ListTile(
-                    title: Text(suggestion),
-                    onTap: () {
-                      controller.text = suggestion;
-                      suggestions.clear();
-                      if (onSuggestionSelected != null) {
-                        onSuggestionSelected!(suggestion);
-                      }
-                    },
-                  );
-                }).toList(),
+class _CustomTextField1State extends State<CustomTextField1> {
+  late List<String> _filteredSuggestions;
+
+  @override
+  void initState() {
+    super.initState();
+    _filteredSuggestions = widget.suggestions;
+  }
+
+  void _filterSuggestions(String input) {
+    setState(() {
+      _filteredSuggestions = widget.suggestions
+          .where((suggestion) =>
+              suggestion.toLowerCase().contains(input.toLowerCase()))
+          .toList();
+    });
+  }
+
+  void _clearInput() {
+    widget.controller.clear();
+    _filterSuggestions('');
+    if (widget.onSuggestionSelected != null) {
+      widget.onSuggestionSelected!('');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Material(
+          elevation: 04,
+          borderRadius: BorderRadius.circular(8),
+          child: TextFormField(
+            controller: widget.controller,
+            decoration: InputDecoration(
+              prefixIcon: widget.prefixIcon,
+              hintText: widget.hintText,
+              hintStyle: widget.hintStyle,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(
+                  color: MajlisColorTheme().neutral200,
+                ),
               ),
+              enabledBorder: widget.enabledBorder ??
+                  OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide(
+                      color: MajlisColorTheme().white,
+                    ),
+                  ),
+              focusedBorder: widget.focusedBorder ??
+                  OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide(
+                      color: MajlisColorTheme().black,
+                    ),
+                  ),
+              suffixIcon: widget.controller.text.isNotEmpty
+                  ? IconButton(
+                      icon: Icon(
+                        Icons.clear,
+                        color: MajlisColorTheme().darkred,
+                        weight: 50,
+                      ),
+                      onPressed: _clearInput,
+                    )
+                  : null,
+            ),
+            validator: widget.validator,
+            onChanged: (text) {
+              _filterSuggestions(text);
+              if (widget.onSuggestionSelected != null) {
+                widget.onSuggestionSelected!(text);
+              }
+            },
+          ),
+        ),
+        if (_filteredSuggestions.isNotEmpty)
+          Container(
+            constraints: const BoxConstraints(maxHeight: 200),
+            color: MajlisColorTheme().tracesofember,
+            child: ListView.builder(
+              itemCount: _filteredSuggestions.length,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  title: Text(
+                    _filteredSuggestions[index],
+                    style: MajlisTextTheme().heading7.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: MajlisColorTheme().darkred,
+                        ),
+                  ),
+                  onTap: () {
+                    widget.controller.text = _filteredSuggestions[index];
+                    setState(() {
+                      _filteredSuggestions.clear();
+                    });
+                    if (widget.onSuggestionSelected != null) {
+                      widget.onSuggestionSelected!(_filteredSuggestions[index]);
+                    }
+                  },
+                );
+              },
             ),
           ),
       ],

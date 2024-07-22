@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
@@ -193,7 +195,8 @@ class _SignUpFormState extends State<SignUpForm> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => EmailVerification(email: emailController.text),
+            builder: (context) =>
+                EmailVerification(email: emailController.text),
           ),
         );
       } else {
