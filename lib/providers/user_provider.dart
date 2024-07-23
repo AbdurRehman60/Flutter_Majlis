@@ -220,6 +220,11 @@ class UserProvider extends ChangeNotifier {
     await whatsapp();
   }
 
+  Future<void> launchEmail() async {
+    await sendEmail();
+  }
+
+
   Future<void> DeleteUser(String id) async {
     try {
       final Response response =
@@ -369,6 +374,23 @@ class UserProvider extends ChangeNotifier {
       }
     } catch (e) {
       await launch(webUrl, forceSafariVC: false, forceWebView: false);
+    }
+  }
+
+  Future<void> sendEmail() async {
+    final Uri emailLaunchUri = Uri(
+      scheme: 'mailto',
+      path: 'support@majlisnearby.com',
+      queryParameters: {
+        'subject': 'Support Request',
+        'body': 'Hi,'
+      },
+    );
+
+    if (await canLaunch(emailLaunchUri.toString())) {
+      await launch(emailLaunchUri.toString());
+    } else {
+      throw 'Could not launch email client';
     }
   }
 }

@@ -69,11 +69,7 @@ class ContactusSettingScreen extends StatelessWidget {
               image: SvgPicture.asset(MajlisAssets.email),
               textcolor: MajlisColorTheme().darkred,
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const ForgotPassword()),
-                );
+                userProvider.launchEmail();
               },
             ),
             SizedBoxes.verticalBig,
