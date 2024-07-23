@@ -1,5 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import 'package:majlisapp/UI/screens/Splash/shared_perfs_helper.dart';
@@ -126,8 +128,9 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> updateUser(
-      String id, Map<String, dynamic> updatedUserData) async {if (_user == null) {
+  Future<void> updateUser(String id,
+      Map<String, dynamic> updatedUserData) async {
+    if (_user == null) {
       _status = 'error';
       _message = 'User not logged in';
       _notify();
@@ -183,7 +186,8 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> resetPassword(String email, String otp, String newPassword) async {
+  Future<void> resetPassword(String email, String otp,
+      String newPassword) async {
     _notify();
     try {
       final Response response = await _client.post(
@@ -213,22 +217,13 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> launchWhatsap() async {
-    const whatsappUrl = "https://web.whatsapp.com";
-    final Uri uri = Uri.parse(whatsappUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(
-        Uri.parse(whatsappUrl),
-        mode: LaunchMode.inAppBrowserView,
-      );
-    } else {
-      throw 'Could not launch $whatsappUrl';
-    }
+    await whatsapp();
   }
 
   Future<void> DeleteUser(String id) async {
     try {
       final Response response =
-          await _client.delete(Endpoints.deleteuseracc(id));
+      await _client.delete(Endpoints.deleteuseracc(id));
 
       if (response.statusCode == 200) {
         _status = 'Deleted';
@@ -350,4 +345,30 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> whatsapp() async {
+    String contact = "+923222297791";
+    String text = 'Hi, I need assistance';
+    String androidUrl = "whatsapp://send?phone=$contact&text=$text";
+    String iosUrl = "https://wa.me/$contact?text=${Uri.encodeComponent(text)}";
+
+    String webUrl = 'https://api.whatsapp.com/send/?phone=$contact&text=hi';
+
+    try {
+      if (Platform.isIOS) {
+        if (await canLaunch(iosUrl)) {
+          await launch(iosUrl);
+        } else {
+          throw 'Could not launch iOS URL';
+        }
+      } else {
+        if (await canLaunch(androidUrl)) {
+          await launch(androidUrl);
+        } else {
+          throw 'Could not launch Android URL';
+        }
+      }
+    } catch (e) {
+      await launch(webUrl, forceSafariVC: false, forceWebView: false);
+    }
+  }
 }

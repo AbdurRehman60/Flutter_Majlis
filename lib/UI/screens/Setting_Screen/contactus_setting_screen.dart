@@ -1,13 +1,11 @@
-// ignore_for_file: unused_local_variable
-
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:majlisapp/constants/constants_export.dart';
+import 'package:majlisapp/providers/user_provider.dart';
 import 'package:majlisapp/UI/screens/Authentication/Login/widgets/forgot_password.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_contactus.dart';
 import 'package:majlisapp/UI/screens/Setting_Screen/widgets/custom_setting_screens_topbar.dart';
-import 'package:majlisapp/constants/constants_export.dart';
-
-import 'package:majlisapp/providers/user_provider.dart';
-import 'package:provider/provider.dart';
 
 class ContactusSettingScreen extends StatelessWidget {
   const ContactusSettingScreen({super.key});
@@ -42,7 +40,7 @@ class ContactusSettingScreen extends StatelessWidget {
                     child: Image.asset(MajlisAssets.contactusred)),
                 SizedBoxes.horizontal10Px,
                 Text(
-                  'In case of any issues or problems,please\ncontact us using the following options:',
+                  'In case of any issues or problems, please\ncontact us using the following options:',
                   style: MajlisTextTheme().subtext.copyWith(
                       fontFamily: 'Satoshi',
                       color: MajlisColorTheme().black,
@@ -66,17 +64,18 @@ class ContactusSettingScreen extends StatelessWidget {
             ),
             SizedBoxes.verticalBig,
             CustomContactus(
-                title: 'Email Us',
-                subtitle: 'support@majlisnearby.com',
-                image: SvgPicture.asset(MajlisAssets.email),
-                textcolor: MajlisColorTheme().darkred,
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const ForgotPassword()),
-                  );
-                }),
+              title: 'Email Us',
+              subtitle: 'support@majlisnearby.com',
+              image: SvgPicture.asset(MajlisAssets.email),
+              textcolor: MajlisColorTheme().darkred,
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ForgotPassword()),
+                );
+              },
+            ),
             SizedBoxes.verticalBig,
           ],
         ),
