@@ -1,4 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
@@ -14,7 +17,6 @@ import '../../../../providers/user_provider.dart';
 import '../../../Widgets/custom_textfiled.dart';
 import '../../Location/Get_Location_Screen.dart';
 import 'package:http/http.dart' as http;
-
 import '../../home/homescreen.dart';
 
 class SubmitEditedMajlis extends StatefulWidget {
@@ -31,7 +33,7 @@ class SubmitEditedMajlis extends StatefulWidget {
     required this.eventid,
   });
   final String flyerLink;
- final String majlisName;
+  final String majlisName;
   final String eventid;
   final String date;
   final String address;
@@ -49,10 +51,10 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
   String _sessionToken = '1234567890';
   List<dynamic> _placeList = [];
 
-  late TextEditingController nameController;
   late TextEditingController dateController;
   late TextEditingController timeController;
   late TextEditingController maulanaNameController;
+  late TextEditingController majlisNameController;
   late TextEditingController addressController;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -75,6 +77,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     addressController.addListener(() {
       _onChanged();
     });
+    majlisNameController = TextEditingController(text: widget.majlisName);
   }
 
   String _formatDate(String date) {
@@ -82,8 +85,6 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     final DateFormat formatter = DateFormat('dd MMM yyyy');
     return formatter.format(parsedDate);
   }
-
-
 
   _onChanged() {
     if (_sessionToken == null) {
@@ -95,7 +96,6 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
   }
 
   void getSuggestion(String input) async {
-    // ignore: constant_identifier_names
     const String PLACES_API_KEY = "AIzaSyDO2VyNH8vC2ZhZX8BhwpkvzxKaSLAE0ic";
 
     try {
@@ -122,6 +122,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
       }
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -180,33 +181,33 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                 Text(
                   'Edit Majlis',
                   style: MajlisTextTheme().heading1.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.vertical15Px,
                 Text(
                   ' Your Majlis will be OTP',
                   style: MajlisTextTheme().headline.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: MajlisColorTheme().black,
-                      ),
+                    fontWeight: FontWeight.w600,
+                    color: MajlisColorTheme().black,
+                  ),
                 ),
                 SizedBoxes.verticalMicro,
                 Text(
                   ' Open to Public',
                   style: MajlisTextTheme().small.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: MajlisColorTheme().richerred,
-                      ),
+                    fontWeight: FontWeight.w500,
+                    color: MajlisColorTheme().richerred,
+                  ),
                 ),
                 SizedBoxes.vertical26Px,
                 Text(
                   'Date & Time*',
                   style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.vertical10Px,
                 Row(
@@ -243,7 +244,6 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                                         fontSize: 16,
                                         color: MajlisColorTheme().darkred,
                                       ),
-
                                     ),
                                   ),
                                 ),
@@ -276,7 +276,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                               Expanded(
                                 child: Padding(
                                   padding:
-                                      const EdgeInsets.only(left: 8, top: 5),
+                                  const EdgeInsets.only(left: 8, top: 5),
                                   child: TextFormField(
                                     controller: timeController,
                                     decoration: InputDecoration(
@@ -299,11 +299,30 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                 ),
                 SizedBoxes.vertical26Px,
                 Text(
+                  'Majlis Name*',
+                  style: MajlisTextTheme().heading6.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
+                ),
+                SizedBoxes.vertical10Px,
+                CustomTextField(
+                  controller: majlisNameController,
+                  prefixIcon: const Icon(Icons.person_pin_sharp,
+                      color: Color(0xFF860010)),
+                  hintText: widget.majlisName,
+                  hintStyle: const TextStyle(color: Color(0xFF860010)),
+                  validator: (value) => value == null || value.isEmpty
+                      ? 'Majlis name is required'
+                      : null,
+                ),
+                SizedBoxes.vertical26Px,
+                Text(
                   'Maulana*',
                   style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.vertical10Px,
                 CustomTextField(
@@ -322,17 +341,17 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                     Text(
                       'Gender*',
                       style: MajlisTextTheme().heading6.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: MajlisColorTheme().darkred,
-                          ),
+                        fontWeight: FontWeight.w800,
+                        color: MajlisColorTheme().darkred,
+                      ),
                     ),
                     SizedBoxes.horizontalExtrasGargangua,
                     Text(
                       'Language*',
                       style: MajlisTextTheme().heading6.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: MajlisColorTheme().darkred,
-                          ),
+                        fontWeight: FontWeight.w800,
+                        color: MajlisColorTheme().darkred,
+                      ),
                     ),
                   ],
                 ),
@@ -377,9 +396,9 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                           icon: const Icon(Icons.keyboard_arrow_down_outlined),
                           items: ['Male', 'Female', 'Both']
                               .map((gender) => DropdownMenuItem<String>(
-                                    value: gender,
-                                    child: Text(gender),
-                                  ))
+                            value: gender,
+                            child: Text(gender),
+                          ))
                               .toList(),
                           onChanged: (String? newValue) {
                             setState(() {
@@ -387,7 +406,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                             });
                           },
                           validator: (value) =>
-                              value == null ? 'Gender is required' : null,
+                          value == null ? 'Gender is required' : null,
                         ),
                       ),
                     ),
@@ -430,9 +449,9 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                           icon: const Icon(Icons.keyboard_arrow_down_outlined),
                           items: ['English', 'Urdu', "Hindi"]
                               .map((lang) => DropdownMenuItem<String>(
-                                    value: lang,
-                                    child: Text(lang),
-                                  ))
+                            value: lang,
+                            child: Text(lang),
+                          ))
                               .toList(),
                           onChanged: (String? newValue) {
                             setState(() {
@@ -440,7 +459,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                             });
                           },
                           validator: (value) =>
-                              value == null ? 'Language is required' : null,
+                          value == null ? 'Language is required' : null,
                         ),
                       ),
                     ),
@@ -450,17 +469,17 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                 Text(
                   'Address',
                   style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.vertical10Px,
                 Text(
                   'Write the full address of the location, or pinpoint the location from the map.',
                   style: MajlisTextTheme().heading7.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w500,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.verticalBig,
                 CustomTextField1(
@@ -485,9 +504,9 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                 Text(
                   'or',
                   style: MajlisTextTheme().heading6.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: MajlisColorTheme().darkred,
-                      ),
+                    fontWeight: FontWeight.w600,
+                    color: MajlisColorTheme().darkred,
+                  ),
                 ),
                 SizedBoxes.vertical15Px,
                 GestureDetector(
@@ -604,37 +623,11 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                     }),
                   ),
                 ),
-                SizedBoxes.verticalBig,
-                Center(
-                  child: Container(
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: MajlisColorTheme().darkred,
-                      border: Border.all(color: MajlisColorTheme().richerred, width: 3),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.delete_forever_outlined,
-                            color: MajlisColorTheme().white),
-                        SizedBoxes.horizontal15Px,
-                        Text(
-                          'Delete Majlis',
-                          style: MajlisTextTheme().heading7.copyWith(
-                            color: MajlisColorTheme().white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
+              ],
             ),
           ),
-        )),
+        ),
+      ),
     );
   }
 
@@ -657,6 +650,12 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
+      builder: (BuildContext context, Widget? child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+          child: child!,
+        );
+      },
     );
     if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
@@ -665,6 +664,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
       });
     }
   }
+
 
   Future<void> _pickImages() async {
     List<Media>? pickedImages = await ImagesPicker.pick(
@@ -723,7 +723,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                   SizedBoxes.verticalMedium,
                   const Center(
                     child: Text(
-                      'Successfully \n Event Creat',
+                      'Successfully \n Event Created',
                       style: TextStyle(
                         fontFamily: 'Satoshi',
                         fontWeight: FontWeight.w900,

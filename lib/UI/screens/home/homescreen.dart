@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jhijri/_src/_jHijri.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
@@ -8,6 +9,7 @@ import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
 import '../../../providers/creat_majlis_provider.dart';
 import '../../../providers/user_provider.dart';
+import '../All_Majlis/widgets/majlis_view_screen.dart';
 import '../bottom_nav/bottom_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _fetchSavedEvents();
+    _fetchUpcomingSavedEvents();
   }
 
   Future<void> _fetchSavedEvents() async {
@@ -33,6 +36,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final userId = userProvider.user?.id;
     if (userId != null) {
       await eventProvider.fetchBookmarksByUserId(userId);
+    }
+  }
+
+  Future<void> _fetchUpcomingSavedEvents() async {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final eventProvider = Provider.of<EventProvider>(context, listen: false);
+    final userId = userProvider.user?.id;
+    if (userId != null) {
+      await eventProvider.fetchTodayBookmarksByUserId(userId);
     }
   }
 
@@ -93,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
     String islamicMonth = getIslamicMonthName(hijriDate.monthName);
     int islamicDay = hijriDate.day;
     int islamicYear = hijriDate.year;
-    String islamicDate = '$islamicYear ${islamicMonth.padLeft(2, '0')} ${islamicDay.toString().padLeft(2, '0')}';
+    String islamicDate = '$islamicMonth $islamicDay, $islamicYear AH';
 
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
@@ -138,27 +150,90 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               SizedBoxes.verticalGargangua,
-              UpcomingEventCard(
-                title: "Majlis @ Central Park",
-                host: "@Sajjad",
-                time: "3:45 pm",
-                startsIn: "35",
-                ontap: () {},
+              Card(
+                color: MajlisColorTheme().darkred,
+                child: eventProvider.upcomingsavedEvents != null && eventProvider.upcomingsavedEvents!.isNotEmpty
+                    ? Column(
+                  children: eventProvider.upcomingsavedEvents!.map((bookmark) {
+                    return UpcomingEventCard(
+                      title: bookmark.majlisName,
+                      host: username,
+                      time: bookmark.time,
+                      startsIn: bookmark.date,
+                      ontap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return MajlisViewScreen(
+                                date: bookmark.date,
+                                time:bookmark.time,
+                                language: bookmark.language,
+                                gender: bookmark.gender,
+                                maulanaName: bookmark.maulanaName,
+                                address: bookmark.address,
+                                flyerLink: bookmark.flyerLink,
+                                eventid: bookmark.id,
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    );
+                  }).toList(),
+                )
+                    : Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Text(
+                    'There are no upcoming events',
+                    style: MajlisTextTheme().heading5.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: MajlisColorTheme().white,
+                    ),
+                  ),
+                ),
               ),
               SizedBoxes.verticalGargangua,
               Card(
                 color: MajlisColorTheme().white,
-                child: Column(
-                  children: eventProvider.savedEvents?.map((bookmark) {
+                child: eventProvider.savedEvents != null && eventProvider.savedEvents!.isNotEmpty
+                    ? Column(
+                  children: eventProvider.savedEvents!.map((bookmark) {
                     return SavedEventCard(
                       title: bookmark.event.majlisName,
-                      host: bookmark.event.maulanaName,
+                      host: username,
                       time: bookmark.event.time,
                       startsIn: bookmark.event.date,
                       tags: [bookmark.event.address, bookmark.event.language, bookmark.event.gender],
-                      ontap: () {},
+                      ontap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return MajlisViewScreen(
+                                date: bookmark.event.date,
+                                time:bookmark.event.time,
+                                language: bookmark.event.language,
+                                gender: bookmark.event.gender,
+                                maulanaName: bookmark.event.maulanaName,
+                                address: bookmark.event.address,
+                                flyerLink: bookmark.event.flyerLink,
+                                eventid: bookmark.id,
+                              );
+                            },
+                          ),
+                        );
+                      },
                     );
-                  }).toList() ?? [],
+                  }).toList(),
+                )
+                    : Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Text(
+                    'There are no saved events',
+                    style: MajlisTextTheme().heading5.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: MajlisColorTheme().darkred,
+                    ),
+                  ),
                 ),
               ),
             ],

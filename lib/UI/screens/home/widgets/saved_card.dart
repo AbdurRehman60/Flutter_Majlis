@@ -73,7 +73,7 @@ class SavedEventCard extends StatelessWidget {
             ),
             SizedBoxes.verticalTiny,
             Text(
-              'Starts in $startsIn Minutes',
+              startsIn,
               style: TextStyle(
                 color: MajlisColorTheme().darkred,
                 fontWeight: FontWeight.bold,

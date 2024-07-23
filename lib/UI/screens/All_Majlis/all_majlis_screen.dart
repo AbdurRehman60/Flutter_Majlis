@@ -1,8 +1,10 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../../providers/creat_majlis_provider.dart';
 import '../../../providers/user_provider.dart';
+import '../../Widgets/custom_button.dart';
 import '../../Widgets/searchbar.dart';
 import '../Creat_Majlis/creat_majlis_screen.dart';
 import '../bottom_nav/bottom_bar.dart';
@@ -95,43 +97,53 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
 
   void _showLoginDialog() {
     showDialog(
+      // ignore: use_build_context_synchronously
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.black,
-        title: const Row(
-          children: [
-            Icon(
-              Icons.error,
-              color: Colors.red,
-            ),
-            SizedBox(width: 8),
-            Text(
-              'Login Required',
-              style: TextStyle(color: Colors.white),
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          backgroundColor: MajlisColorTheme().black,
+          content: Row(
+            children: [
+              Icon(
+                Icons.error,
+                color: MajlisColorTheme().darkred,
+                size: 30,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'To use this feature, Login first',
+                  style: TextStyle(
+                      fontFamily: 'Satoshi',
+                      color: MajlisColorTheme().white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            Center(
+              child: CustomButton(
+                text: 'Login',
+                color: MajlisColorTheme().darkred,
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return const Onboarding();
+                      },
+                    ),
+                  );                },
+                width: double.infinity,
+              ),
             ),
           ],
-        ),
-        content: const Text(
-          'To use this feature, you need to log in.',
-          style: TextStyle(color: Colors.white),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: const Text('OK', style: TextStyle(color: Colors.white)),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const Onboarding()),
-              );
-            },
-            child: const Text('Login', style: TextStyle(color: Colors.white)),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 

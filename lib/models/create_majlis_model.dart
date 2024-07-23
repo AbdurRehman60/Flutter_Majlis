@@ -11,7 +11,7 @@ class Event {
   final String gender;
   final String address;
   final String mapCoordinates;
-  final String? flyerLink;
+  final String flyerLink;
   final String? userId;
   final String country;
   final String city;
@@ -29,7 +29,7 @@ class Event {
     required this.gender,
     required this.address,
     required this.mapCoordinates,
-    this.flyerLink,
+    required this.flyerLink,
     required this.country,
     required this.city,
     required this.state,
@@ -71,7 +71,7 @@ class Event {
       gender: json['gender'] ?? '',
       address: json['address'] ?? '',
       mapCoordinates: json['mapCoordinates'] ?? '',
-      flyerLink: json['flyerLink'],
+      flyerLink: json['flyerLink'] ?? '',
       country: json['country'] ?? '',
       city: json['city'] ?? '',
       state: json['state'] ?? '',
@@ -124,5 +124,74 @@ class Bookmark {
       userId: userId,
       eventId: event.id ?? '',
     );
+  }
+}
+
+
+
+class UpcomingSavedBookmark {
+  final String id;
+  final String userId;
+  final String maulanaName;
+  final String majlisName;
+  final String time;
+  final String date;
+  final String address;
+  final String language;
+  final String gender;
+  final String flyerLink;
+
+
+
+  UpcomingSavedBookmark({
+    required this.id,
+    required this.userId,
+    required this.majlisName,
+    required this.date,
+    required this.time,
+    required this.maulanaName,
+    required this.address,
+    required this.language,
+    required this.gender,
+    required this.flyerLink,
+
+
+  });
+
+  factory UpcomingSavedBookmark.fromJson(Map<String, dynamic> json) {
+    if (json.isEmpty) {
+      throw ArgumentError('Invalid JSON data for Bookmark');
+    }
+
+    return UpcomingSavedBookmark(
+      id: json['_id'],
+      userId: json['user'],
+      date: json['date'] ?? '',
+      time: json['time'] ?? '',
+      language: json['language'] ?? '',
+      gender: json['gender'] ?? '',
+      address: json['address'] ?? '',
+      majlisName: json['majlisName'] ?? '',
+      maulanaName: json['maulanaName'] ?? '',
+      flyerLink: json['flyerLink'] ?? '',
+    );
+
+
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      '_id': id,
+      'user': userId,
+      'date': date,
+      'time': time,
+      'maulanaName': maulanaName,
+      'language': language,
+      'gender': gender,
+      'address': address,
+      'majslisName': majlisName,
+      'flyerLink': flyerLink,
+
+    };
   }
 }

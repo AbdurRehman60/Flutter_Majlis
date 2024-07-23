@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
 import '../constants/constants_export.dart';
@@ -30,6 +31,9 @@ class EventProvider with ChangeNotifier {
   List<Bookmark>? _savedEvents;
 
   List<Bookmark>? get savedEvents => _savedEvents;
+  List<UpcomingSavedBookmark>? _upcomingsavedEvents;
+
+  List<UpcomingSavedBookmark>? get upcomingsavedEvents => _upcomingsavedEvents;
 
   Future<void> createEvent(Event event, String flyerPath) async {
     final Map<String, dynamic> eventData = event.toJson();
@@ -70,30 +74,26 @@ class EventProvider with ChangeNotifier {
       rethrow;
     }
   }
+
   Future<List<Event>> fetchAllEvents() async {
     try {
-      final response = await Dio()
-          .get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
+      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> &&
-          jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events =
-              data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
           _events = events;
           _filteredEvents = events;
           notifyListeners();
 
           return events;
         } else {
-          throw Exception(
-              'Unexpected response format: missing data key or data is not a list');
+          throw Exception('Unexpected response format: missing data key or data is not a list');
         }
       } else {
-        throw Exception(
-            'Failed to load events: unexpected response format or status code not 200');
+        throw Exception('Failed to load events: unexpected response format or status code not 200');
       }
     } catch (error) {
       if (error is DioException) {
@@ -122,12 +122,10 @@ class EventProvider with ChangeNotifier {
 
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> &&
-          jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events =
-              data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
           _myEvents = events;
           _filteredMyEvents = events;
           notifyListeners();
@@ -176,8 +174,7 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateEvent(
-      UpdateEvent event, String flyerPath, String userId) async {
+  Future<void> updateEvent(UpdateEvent event, String flyerPath, String userId) async {
     final Map<String, dynamic> updates = event.toJson();
     FormData formData = FormData.fromMap(updates);
 
@@ -252,6 +249,7 @@ class EventProvider with ChangeNotifier {
       rethrow;
     }
   }
+
   Future<void> fetchBookmarksByUserId(String userId) async {
     try {
       final response = await Dio().get(Endpoints.fetchAllSavedMajlis(userId));
@@ -283,7 +281,6 @@ class EventProvider with ChangeNotifier {
       rethrow;
     }
   }
-
 
   Future<void> applyfilterEvents(Map<String, String> queryParams) async {
     try {
@@ -347,5 +344,42 @@ class EventProvider with ChangeNotifier {
   void clearFilters() {
     _filteredEvents = null;
     notifyListeners();
+  }
+
+
+  Future<void> fetchTodayBookmarksByUserId(String userId) async {
+    try {
+      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/bookmarks/today/$userId');
+      debugPrint('Response data: ${response.data}');
+
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        var jsonResponse = response.data;
+        if (jsonResponse['data'] is List) {
+          var dataList = jsonResponse['data'] as List;
+          _upcomingsavedEvents = dataList
+              .where((json) => json != null && json is Map<String, dynamic>)
+              .map((json) => UpcomingSavedBookmark.fromJson(json as Map<String, dynamic>))
+              .toList();
+          print("this is the $_upcomingsavedEvents");
+          notifyListeners();
+        } else {
+          throw Exception('Unexpected response format: data is not a list');
+        }
+      } else {
+        throw Exception('Failed to fetch today\'s bookmarks: unexpected response format');
+      }
+    } catch (error) {
+      if (error is DioException) {
+        debugPrint('*** DioError ***');
+        debugPrint('uri: ${error.requestOptions.uri}');
+        debugPrint('statusCode: ${error.response?.statusCode}');
+        debugPrint('headers: ${error.response?.headers}');
+        debugPrint('data: ${error.response?.data}');
+      } else {
+        debugPrint('*** Unknown Error ***');
+        debugPrint(error.toString());
+      }
+      rethrow;
+    }
   }
 }

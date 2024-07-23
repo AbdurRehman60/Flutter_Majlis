@@ -5,10 +5,13 @@ class UpcomingEventCard extends StatelessWidget {
   final String host;
   final String time;
   final String startsIn;
+  // final List<String> tags;
   final VoidCallback ontap;
 
   const UpcomingEventCard({
     super.key,
+    // required this.tags,
+
     required this.ontap,
     required this.title,
     required this.host,
@@ -25,7 +28,7 @@ class UpcomingEventCard extends StatelessWidget {
         child: Container(
           color: MajlisColorTheme().darkred,
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -74,12 +77,26 @@ class UpcomingEventCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Starts in $startsIn Minutes',
+                   startsIn,
                   style: MajlisTextTheme().headline.copyWith(
                         fontWeight: FontWeight.w600,
                         color: MajlisColorTheme().white,
                       ),
                 ),
+                SizedBoxes.verticalMicro,
+
+                const Divider()
+                // Wrap(
+                //   spacing: 8.0,
+                //   runSpacing: 4.0,
+                //   children: tags.map((tag) {
+                //     return Chip(
+                //       label: Text(tag),
+                //       backgroundColor: Colors.grey[200],
+                //       labelStyle: TextStyle(color: MajlisColorTheme().darkred),
+                //     );
+                //   }).toList(),
+                // ),
               ],
             ),
           ),

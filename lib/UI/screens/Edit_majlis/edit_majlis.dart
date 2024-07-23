@@ -1,8 +1,13 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:majlisapp/UI/screens/Edit_majlis/widgets/submit_edited_majlis.dart';
 import 'package:majlisapp/constants/constants_export.dart';
+import 'package:provider/provider.dart';
+import '../../../providers/creat_majlis_provider.dart';
 import '../../Widgets/custom_button.dart';
 import '../All_Majlis/widgets/flyer_link.dart';
+import '../home/homescreen.dart';
 
 class EditMajlis extends StatefulWidget {
   const EditMajlis(
@@ -35,6 +40,90 @@ class _EditMajlisState extends State<EditMajlis> {
     final DateFormat formatter = DateFormat('dd MMM yyyy');
     return formatter.format(parsedDate);
   }
+
+  void _deleteEvent() async {
+    final eventProvider = Provider.of<EventProvider>(context, listen: false);
+    try {
+      await eventProvider.deleteEvent(widget.eventid);
+
+      // Show success dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            backgroundColor: Colors.white,
+            title: Column(
+              children: [
+                SvgPicture.asset(
+                  MajlisAssets.done,
+                  height: 50,
+                  width: 50,
+                ),
+                const SizedBox(height: 12),
+                const Center(
+                  child: Text(
+                    'Successfully \n Event Deleted',
+                    style: TextStyle(
+                      fontFamily: 'Satoshi',
+                      fontWeight: FontWeight.w900,
+                      color: Color.fromRGBO(0, 207, 120, 1),
+                      fontSize: 23,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+            actions: <Widget>[
+              Center(
+                child: CustomButton(
+                  text: 'Done',
+                  color: MajlisColorTheme().richerred,
+                  onPressed: () {
+                    Navigator.pop(context); // Close dialog
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Onboarding(),
+                      ),
+                    );
+                  },
+                  width: double.infinity,
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+    } catch (e) {
+      _showErrorDialog('Failed to delete event: $e');
+    }
+  }
+
+  void _showErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Error'),
+          content: Text(message),
+          actions: [
+            TextButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -285,6 +374,38 @@ class _EditMajlisState extends State<EditMajlis> {
                       fontWeight: FontWeight.w600,
                       color: MajlisColorTheme().black,
                     ),
+              ),
+              SizedBoxes.verticalExtraGargangua,
+              SizedBoxes.verticalGargangua,
+              Center(
+                child: GestureDetector(
+                  onTap: _deleteEvent,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: MajlisColorTheme().darkred,
+                      border: Border.all(
+                          color: MajlisColorTheme().richerred, width: 3),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.delete_forever_outlined,
+                            color: MajlisColorTheme().white),
+                        SizedBoxes.horizontal15Px,
+                        Text(
+                          'Delete Majlis',
+                          style: MajlisTextTheme().heading7.copyWith(
+                            color: MajlisColorTheme().white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

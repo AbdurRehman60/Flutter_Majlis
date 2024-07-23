@@ -118,12 +118,12 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                         color: MajlisColorTheme().richerred,
                         onPressed: () {
                           Navigator.pop(context);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const HomeScreen(),
-                            ),
-                          );
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) => const HomeScreen(),
+                          //   ),
+                          // );
                         },
                         width: double.infinity,
                       ),
@@ -149,41 +149,48 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.black,
-        title: const Row(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        backgroundColor: MajlisColorTheme().black,
+        content: Row(
           children: [
             Icon(
               Icons.error,
-              color: Colors.red,
+              color: MajlisColorTheme().darkred,
+              size: 30,
             ),
-            SizedBox(width: 8),
-            Text(
-              'Login Required',
-              style: TextStyle(color: Colors.white),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'To use this feature, Login first',
+                style: TextStyle(
+                    fontFamily: 'Satoshi',
+                    color: MajlisColorTheme().white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
-        content: const Text(
-          'To use this feature, you need to log in.',
-          style: TextStyle(color: Colors.white),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: const Text('OK', style: TextStyle(color: Colors.white)),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const Onboarding()),
-              );
-            },
-            child: const Text('Login', style: TextStyle(color: Colors.white)),
+        actions: <Widget>[
+          Center(
+            child: CustomButton(
+              text: 'Login',
+              color: MajlisColorTheme().darkred,
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return const Onboarding();
+                    },
+                  ),
+                );                },
+              width: double.infinity,
+            ),
           ),
         ],
-      ),
+      )
     );
   }
 
@@ -229,6 +236,8 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   @override
   Widget build(BuildContext context) {
     final formattedDate = _formatDate(widget.date);
+    final userProvider = Provider.of<UserProvider>(context);
+    final String userId = userProvider.user?.id ?? '';
 
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
@@ -417,8 +426,13 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                     text: "Get Directions",
                     color: MajlisColorTheme().darkred,
                     onPressed: () {
-                      _getDirections();
+                      if (userId == "") {
+                        _showLoginDialog();
+                      } else {
+                        _getDirections();
+                      }
                     },
+
                     width: 300),
               ),
               SizedBoxes.vertical15Px,
