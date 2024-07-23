@@ -32,6 +32,7 @@ class UserProvider extends ChangeNotifier {
   String get status => _status;
 
   String _message = '';
+  bool get isGuest => _user == null;
 
   String get message => _message;
 
@@ -43,7 +44,44 @@ class UserProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> register(String email, String password) async {
+  void _resetToGuest() {
+    _user = null;
+    _status = 'guest';
+    _message = 'You are now a guest user.';
+    _notify();
+  }
+
+  Future<void> Signout(String id) async {
+    try {
+      final Response response = await _client.post(Endpoints.logout, data: {'userId': id});
+
+      if (kDebugMode) {
+        print('Response data: ${response.data}');
+      }
+      if (response.statusCode == 200) {
+        await SharedPrefsHelper.clearLoginStatus();
+        _user = null; // Clear user data
+        _status = 'verified';
+        _message = 'Logout successfully';
+        if (kDebugMode) {
+          print('Logout successful');
+        }
+      } else {
+        _status = 'error';
+        _message = response.data['message'] ?? 'Failed to logout user';
+        if (kDebugMode) {
+          print('Logout failed: $_message');
+        }
+      }
+    } on DioException catch (e) {
+      _status = 'error';
+      _message = 'Network error: ${e.message}';
+    } catch (e) {
+      _status = 'error';
+      _message = 'An error occurred: ${e.toString()}';
+    }
+    _notify();
+  }  Future<void> register(String email, String password) async {
     try {
       final Response response = await _client.post(
         Endpoints.signup,
@@ -313,37 +351,6 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> Signout(String id) async {
-    try {
-      final Response response =
-      await _client.post(Endpoints.logout, data: {'userId': id});
-
-      if (kDebugMode) {
-        print('Response data: ${response.data}');
-      }
-      if (response.statusCode == 200) {
-        _status = 'verified';
-        _message = 'Logout successfully';
-        await SharedPrefsHelper.clearLoginStatus();
-        if (kDebugMode) {
-          print('Logout successful');
-        }
-      } else {
-        _status = 'error';
-        _message = response.data['message'] ?? 'Failed to logout user';
-        if (kDebugMode) {
-          print('Logout failed: $_message');
-        }
-      }
-    } on DioException catch (e) {
-      _status = 'error';
-      _message = 'Network error: ${e.message}';
-    } catch (e) {
-      _status = 'error';
-      _message = 'An error occurred: ${e.toString()}';
-    }
-    _notify();
-  }
 
   void setUser(User user) {
     _user = user;
@@ -351,7 +358,7 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> whatsapp() async {
-    String contact = "+923222297791";
+    String contact = "+14693964939";
     String text = 'Hi, I need assistance';
     String androidUrl = "whatsapp://send?phone=$contact&text=$text";
     String iosUrl = "https://wa.me/$contact?text=${Uri.encodeComponent(text)}";
@@ -380,7 +387,7 @@ class UserProvider extends ChangeNotifier {
   Future<void> sendEmail() async {
     final Uri emailLaunchUri = Uri(
       scheme: 'mailto',
-      path: 'support@majlisnearby.com',
+      path: 'majlisnearbyofficial@gmail.com',
       queryParameters: {
         'subject': 'Support Request',
         'body': 'Hi,'
