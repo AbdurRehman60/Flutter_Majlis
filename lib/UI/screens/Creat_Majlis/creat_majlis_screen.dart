@@ -41,7 +41,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   List<File?>? images = [];
   LatLng? selectedLocation;
 
-
   @override
   void initState() {
     super.initState();
@@ -51,6 +50,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
   }
 
   _onChanged() {
+    // ignore: unnecessary_null_comparison
     if (_sessionToken == null) {
       setState(() {
         _sessionToken = uuid.v4();
@@ -450,7 +450,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
               CustomTextField1(
                 controller: addressController,
                 prefixIcon:
-                const Icon(Icons.location_pin, color: Color(0xFF860010)),
+                    const Icon(Icons.location_pin, color: Color(0xFF860010)),
                 hintText: "Complete Address",
                 hintStyle: const TextStyle(
                     color: Color(0xFF860010), fontWeight: FontWeight.w400),
@@ -464,7 +464,8 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                   addressController.text = selectedSuggestion;
                   _onChanged(); // Trigger search if needed
                 },
-              ),              SizedBoxes.vertical15Px,
+              ),
+              SizedBoxes.vertical15Px,
               Text(
                 'or',
                 style: MajlisTextTheme().heading6.copyWith(
@@ -613,6 +614,12 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
     TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
+      builder: (BuildContext context, Widget? child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+          child: child!,
+        );
+      },
     );
     if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
@@ -633,7 +640,6 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
       });
     }
   }
-
 
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {

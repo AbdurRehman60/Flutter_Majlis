@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jhijri/_src/_jHijri.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/all_majlis_screen.dart';
@@ -121,9 +120,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     'Hi, $username',
                     style: MajlisTextTheme().heading3.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                          fontWeight: FontWeight.w800,
+                          color: MajlisColorTheme().darkred,
+                        ),
                   ),
                   InkWell(
                     onTap: () {
@@ -145,96 +144,101 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 islamicDate,
                 style: MajlisTextTheme().heading5.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w400,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.verticalGargangua,
               Card(
                 color: MajlisColorTheme().darkred,
-                child: eventProvider.upcomingsavedEvents != null && eventProvider.upcomingsavedEvents!.isNotEmpty
+                child: eventProvider.upcomingsavedEvents != null &&
+                        eventProvider.upcomingsavedEvents!.isNotEmpty
                     ? Column(
-                  children: eventProvider.upcomingsavedEvents!.map((bookmark) {
-                    return UpcomingEventCard(
-                      title: bookmark.majlisName,
-                      host: username,
-                      time: bookmark.time,
-                      startsIn: bookmark.date,
-                      ontap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return MajlisViewScreen(
-                                date: bookmark.date,
-                                time:bookmark.time,
-                                language: bookmark.language,
-                                gender: bookmark.gender,
-                                maulanaName: bookmark.maulanaName,
-                                address: bookmark.address,
-                                flyerLink: bookmark.flyerLink,
-                                eventid: bookmark.id,
+                        children:
+                            eventProvider.upcomingsavedEvents!.map((bookmark) {
+                          return UpcomingEventCard(
+                            title: bookmark.majlisName,
+                            host: username,
+                            time: bookmark.time,
+                            startsIn: bookmark.date,
+                            ontap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) {
+                                    return MajlisViewScreen(
+                                      date: bookmark.date,
+                                      time: bookmark.time,
+                                      language: bookmark.language,
+                                      gender: bookmark.gender,
+                                      maulanaName: bookmark.maulanaName,
+                                      address: bookmark.address,
+                                      flyerLink: bookmark.flyerLink,
+                                      eventid: bookmark.id,
+                                    );
+                                  },
+                                ),
                               );
                             },
-                          ),
-                        );
-                      },
-                    );
-                  }).toList(),
-                )
+                          );
+                        }).toList(),
+                      )
                     : Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    'There are no upcoming events',
-                    style: MajlisTextTheme().heading5.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: MajlisColorTheme().white,
-                    ),
-                  ),
-                ),
+                        padding: const EdgeInsets.all(16.0),
+                        child: UpcomingEventCard(
+                          ontap: () {},
+                          host: '',
+                          time: '00.00',
+                          title: 'No Upcoming Saved',
+                          startsIn: '00.00',
+                        )),
               ),
               SizedBoxes.verticalGargangua,
               Card(
                 color: MajlisColorTheme().white,
-                child: eventProvider.savedEvents != null && eventProvider.savedEvents!.isNotEmpty
+                child: eventProvider.savedEvents != null &&
+                        eventProvider.savedEvents!.isNotEmpty
                     ? Column(
-                  children: eventProvider.savedEvents!.map((bookmark) {
-                    return SavedEventCard(
-                      title: bookmark.event.majlisName,
-                      host: username,
-                      time: bookmark.event.time,
-                      startsIn: bookmark.event.date,
-                      tags: [bookmark.event.address, bookmark.event.language, bookmark.event.gender],
-                      ontap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return MajlisViewScreen(
-                                date: bookmark.event.date,
-                                time:bookmark.event.time,
-                                language: bookmark.event.language,
-                                gender: bookmark.event.gender,
-                                maulanaName: bookmark.event.maulanaName,
-                                address: bookmark.event.address,
-                                flyerLink: bookmark.event.flyerLink,
-                                eventid: bookmark.id,
+                        children: eventProvider.savedEvents!.map((bookmark) {
+                          return SavedEventCard(
+                            title: bookmark.event.majlisName,
+                            host: username,
+                            time: bookmark.event.time,
+                            startsIn: bookmark.event.date,
+                            tags: [
+                              bookmark.event.address,
+                              bookmark.event.language,
+                              bookmark.event.gender
+                            ],
+                            ontap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) {
+                                    return MajlisViewScreen(
+                                      date: bookmark.event.date,
+                                      time: bookmark.event.time,
+                                      language: bookmark.event.language,
+                                      gender: bookmark.event.gender,
+                                      maulanaName: bookmark.event.maulanaName,
+                                      address: bookmark.event.address,
+                                      flyerLink: bookmark.event.flyerLink,
+                                      eventid: bookmark.id,
+                                    );
+                                  },
+                                ),
                               );
                             },
-                          ),
-                        );
-                      },
-                    );
-                  }).toList(),
-                )
+                          );
+                        }).toList(),
+                      )
                     : Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    'There are no saved events',
-                    style: MajlisTextTheme().heading5.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: MajlisColorTheme().darkred,
-                    ),
-                  ),
-                ),
+                        padding: const EdgeInsets.all(16.0),
+                        child: SavedEventCard(
+                            title: "No Saved Majlis",
+                            host: "",
+                            time: "00.0",
+                            startsIn: "00.00",
+                            tags: const ["No City", "No Langauge", "No Mulana"],
+                            ontap: () {})),
               ),
             ],
           ),
@@ -242,16 +246,16 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: _isLoggedIn
           ? BottomNavigationBarWidget(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        navigateToDashboard: _navigateToDashboard,
-        navigateToAllMajalis: _navigateToAllMajalis,
-        navigateToSettings: _navigateToSettings,
-      )
+              currentIndex: _currentIndex,
+              onTap: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              navigateToDashboard: _navigateToDashboard,
+              navigateToAllMajalis: _navigateToAllMajalis,
+              navigateToSettings: _navigateToSettings,
+            )
           : null,
     );
   }

@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable, library_private_types_in_public_api
+
 import 'package:intl/intl.dart';
 import 'package:majlisapp/providers/creat_majlis_provider.dart';
 import 'package:provider/provider.dart';
@@ -14,13 +16,14 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   final TextEditingController _dateController = TextEditingController();
   List<String> selectedTimes = [];
   List<String> selectedDates = [];
-  List<String> selectedLanguages = ['Urdu'];
-  List<String> selectedGenders = ['Male'];
+  List<String> selectedLanguages = [];
+  List<String> selectedGenders = [];
   String? selectedLocation;
   String? selectedMaulana;
 
   void _applyFilters() {
-    if (_dateController.text.isNotEmpty && selectedDates.contains('Specific Date')) {
+    if (_dateController.text.isNotEmpty &&
+        selectedDates.contains('Specific Date')) {
       selectedDates.removeWhere((date) => date == 'Specific Date');
       selectedDates.add(_dateController.text);
     }
@@ -31,7 +34,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       'gender': selectedGenders.isEmpty ? '' : selectedGenders.join(','),
       'maulanaName': selectedMaulana ?? '',
     };
-    Provider.of<EventProvider>(context, listen: false).applyfilterEvents(filters);
+    Provider.of<EventProvider>(context, listen: false)
+        .applyfilterEvents(filters);
     Navigator.pop(context);
   }
 
@@ -39,8 +43,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     setState(() {
       selectedTimes.clear();
       selectedDates.clear();
-      selectedLanguages = ['Urdu'];
-      selectedGenders = ['Male'];
+      selectedLanguages = [];
+      selectedGenders = [];
       _dateController.clear();
       selectedMaulana = null;
     });
@@ -60,17 +64,17 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             Text(
               'Filters',
               style: MajlisTextTheme().heading2.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+                    fontWeight: FontWeight.w700,
+                    color: MajlisColorTheme().darkred,
+                  ),
             ),
             SizedBoxes.verticalTiny,
             Text(
               'Select one or two tags to filter Majalis.',
               style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w500,
-                color: MajlisColorTheme().darkred,
-              ),
+                    fontWeight: FontWeight.w500,
+                    color: MajlisColorTheme().darkred,
+                  ),
             ),
             SizedBoxes.vertical15Px,
             InkWell(
@@ -91,9 +95,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       child: Text(
                         'Remove Filters',
                         style: MajlisTextTheme().heading7.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().white,
-                        ),
+                              fontWeight: FontWeight.w500,
+                              color: MajlisColorTheme().white,
+                            ),
                       ),
                     ),
                   ),
@@ -145,9 +149,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Time',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -190,9 +194,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Languages',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -235,9 +239,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Gender',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -280,9 +284,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Date',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
