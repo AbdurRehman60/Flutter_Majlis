@@ -1,5 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import 'package:majlisapp/UI/screens/Splash/shared_perfs_helper.dart';
@@ -134,7 +136,6 @@ class UserProvider extends ChangeNotifier {
       _notify();
       return;
     }
-
     try {
       final Response response = await _client.patch(
         Endpoints.updateUser(id),
@@ -216,16 +217,11 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> launchWhatsap() async {
-    const whatsappUrl = "https://web.whatsapp.com";
-    final Uri uri = Uri.parse(whatsappUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(
-        Uri.parse(whatsappUrl),
-        mode: LaunchMode.inAppBrowserView,
-      );
-    } else {
-      throw 'Could not launch $whatsappUrl';
-    }
+    await whatsapp();
+  }
+
+  Future<void> launchEmail() async {
+    await sendEmail();
   }
 
   Future<void> DeleteUser(String id) async {
@@ -319,7 +315,7 @@ class UserProvider extends ChangeNotifier {
   Future<void> Signout(String id) async {
     try {
       final Response response =
-      await _client.post(Endpoints.logout, data: {'userId': id});
+          await _client.post(Endpoints.logout, data: {'userId': id});
 
       if (kDebugMode) {
         print('Response data: ${response.data}');
@@ -353,4 +349,44 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> whatsapp() async {
+    String contact = "+";
+    String text = 'Hi, I need assistance';
+    String androidUrl = "whatsapp://send?phone=$contact&text=$text";
+    String iosUrl = "https://wa.me/$contact?text=${Uri.encodeComponent(text)}";
+
+    String webUrl = 'https://api.whatsapp.com/send/?phone=$contact&text=hi';
+
+    try {
+      if (Platform.isIOS) {
+        if (await canLaunch(iosUrl)) {
+          await launch(iosUrl);
+        } else {
+          throw 'Could not launch iOS URL';
+        }
+      } else {
+        if (await canLaunch(androidUrl)) {
+          await launch(androidUrl);
+        } else {
+          throw 'Could not launch Android URL';
+        }
+      }
+    } catch (e) {
+      await launch(webUrl, forceSafariVC: false, forceWebView: false);
+    }
+  }
+
+  Future<void> sendEmail() async {
+    final Uri emailLaunchUri = Uri(
+      scheme: 'mailto',
+      path: 'support@majlisnearby.com',
+      queryParameters: {'subject': 'Support Request', 'body': 'Hi,'},
+    );
+
+    if (await canLaunch(emailLaunchUri.toString())) {
+      await launch(emailLaunchUri.toString());
+    } else {
+      throw 'Could not launch email client';
+    }
+  }
 }

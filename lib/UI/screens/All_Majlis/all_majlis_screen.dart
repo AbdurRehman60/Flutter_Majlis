@@ -1,4 +1,3 @@
-import 'package:flutter_svg/svg.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -36,7 +35,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     Future.microtask(() {
       Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
       if (userId.isNotEmpty) {
-        Provider.of<EventProvider>(context, listen: false).fetchMyMajlis(userId);
+        Provider.of<EventProvider>(context, listen: false)
+            .fetchMyMajlis(userId);
       }
     });
   }
@@ -92,9 +92,6 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     }
   }
 
-
-
-
   void _showLoginDialog() {
     showDialog(
       // ignore: use_build_context_synchronously
@@ -137,7 +134,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                         return const Onboarding();
                       },
                     ),
-                  );                },
+                  );
+                },
                 width: double.infinity,
               ),
             ),
@@ -151,8 +149,6 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
     final String userId = userProvider.user?.id ?? '';
-
-
 
     List<Widget> tabs = [
       const Tab(text: 'All'),
@@ -181,9 +177,9 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   Text(
                     'All Majalis',
                     style: MajlisTextTheme().heading3.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: MajlisColorTheme().darkred,
-                    ),
+                          fontWeight: FontWeight.w600,
+                          color: MajlisColorTheme().darkred,
+                        ),
                   ),
                   InkWell(
                     onTap: () {
@@ -211,9 +207,9 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
               Text(
                 'These are Majalis from across the United States.',
                 style: MajlisTextTheme().heading7.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: MajlisColorTheme().darkred,
-                ),
+                      fontWeight: FontWeight.w500,
+                      color: MajlisColorTheme().darkred,
+                    ),
               ),
               SizedBoxes.vertical15Px,
               Row(
@@ -234,7 +230,6 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   InkWell(
                     onTap: () => _showBottomSheet(context),
                     child: Stack(
-
                       children: [
                         Container(
                           width: MediaQuery.of(context).size.width * 0.22,
@@ -245,7 +240,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                             border: Border.all(
                                 color: MajlisColorTheme().richerred, width: 2),
                             borderRadius:
-                            const BorderRadius.all(Radius.circular(8)),
+                                const BorderRadius.all(Radius.circular(8)),
                           ),
                           child: const Padding(
                             padding: EdgeInsets.only(left: 20, top: 8),
@@ -283,7 +278,6 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   indicator: BoxDecoration(
                     color: MajlisColorTheme().darkred,
                     borderRadius: BorderRadius.circular(8),
-
                   ),
                   dividerColor: Colors.transparent,
                   labelColor: MajlisColorTheme().white,
@@ -311,28 +305,28 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
         ),
         bottomNavigationBar: _isLoggedIn
             ? BottomNavigationBarWidget(
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
+                currentIndex: _currentIndex,
+                onTap: (index) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
 
-            switch (index) {
-              case 0:
-                _navigateToDashboard();
-                break;
-              case 1:
-                _navigateToAllMajalis();
-                break;
-              case 2:
-                _navigateToSettings();
-                break;
-            }
-          },
-          navigateToDashboard: _navigateToDashboard,
-          navigateToAllMajalis: _navigateToAllMajalis,
-          navigateToSettings: _navigateToSettings,
-        )
+                  switch (index) {
+                    case 0:
+                      _navigateToDashboard();
+                      break;
+                    case 1:
+                      _navigateToAllMajalis();
+                      break;
+                    case 2:
+                      _navigateToSettings();
+                      break;
+                  }
+                },
+                navigateToDashboard: _navigateToDashboard,
+                navigateToAllMajalis: _navigateToAllMajalis,
+                navigateToSettings: _navigateToSettings,
+              )
             : null,
       ),
     );

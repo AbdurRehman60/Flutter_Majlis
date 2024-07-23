@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
@@ -68,7 +67,9 @@ class SavedProvider extends ChangeNotifier {
     } on DioException catch (e) {
       _setMessage('Network error: ${e.message}');
     } catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
       _setMessage('An error occurred: ${e.toString()}');
     }
 
@@ -79,12 +80,13 @@ class SavedProvider extends ChangeNotifier {
     _setLoading(true);
 
     try {
-      final Response response = await _client.delete(
-          '${Endpoints.saveMajlis}/$bookmarkId');
+      final Response response =
+          await _client.delete('${Endpoints.saveMajlis}/$bookmarkId');
 
       // Log the full response for debugging
-      print('Response status: ${response.statusCode}');
-      print('Response data: ${response.data}');
+      if (kDebugMode) {
+        print('Response data: ${response.data}');
+      }
 
       if (response.statusCode == 200) {
         _removeBookmark(bookmarkId);
@@ -95,7 +97,9 @@ class SavedProvider extends ChangeNotifier {
     } on DioException catch (e) {
       _setMessage('Network error: ${e.message}');
     } catch (e) {
-      print("this is the deleteb $e");
+      if (kDebugMode) {
+        print("this is the deleteb $e");
+      }
       _setMessage('An error occurred: ${e.toString()}');
     }
 

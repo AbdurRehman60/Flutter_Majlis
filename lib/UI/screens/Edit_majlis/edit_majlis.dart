@@ -1,19 +1,21 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
+
 import 'package:majlisapp/UI/screens/Edit_majlis/widgets/submit_edited_majlis.dart';
+import 'package:majlisapp/UI/screens/home/homescreen.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
 import '../../../providers/creat_majlis_provider.dart';
 import '../../Widgets/custom_button.dart';
 import '../All_Majlis/widgets/flyer_link.dart';
-import '../home/homescreen.dart';
 
 class EditMajlis extends StatefulWidget {
   const EditMajlis(
       {super.key,
-        required this.flyerLink,
-        required this.majlisName,
+      required this.flyerLink,
+      required this.majlisName,
       required this.date,
       required this.time,
       required this.maulanaName,
@@ -22,7 +24,7 @@ class EditMajlis extends StatefulWidget {
       required this.gender,
       required this.eventid});
   final String flyerLink;
- final String majlisName;
+  final String majlisName;
   final String date;
   final String gender;
   final String language;
@@ -87,7 +89,7 @@ class _EditMajlisState extends State<EditMajlis> {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const Onboarding(),
+                        builder: (context) => const HomeScreen(),
                       ),
                     );
                   },
@@ -98,7 +100,6 @@ class _EditMajlisState extends State<EditMajlis> {
           );
         },
       );
-
     } catch (e) {
       _showErrorDialog('Failed to delete event: $e');
     }
@@ -124,10 +125,8 @@ class _EditMajlisState extends State<EditMajlis> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     final formattedDate = _formatDate(widget.date);
 
     return Scaffold(
@@ -148,7 +147,8 @@ class _EditMajlisState extends State<EditMajlis> {
                     time: widget.time,
                     gender: widget.gender,
                     date: widget.date,
-                    speaker: widget.maulanaName, eventid: widget.eventid,
+                    speaker: widget.maulanaName,
+                    eventid: widget.eventid,
                   ),
                 ),
               );
@@ -352,7 +352,8 @@ class _EditMajlisState extends State<EditMajlis> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => FlyerScreen(flyerLink: widget.flyerLink),
+                        builder: (context) =>
+                            FlyerScreen(flyerLink: widget.flyerLink),
                       ),
                     );
                   },
@@ -399,8 +400,8 @@ class _EditMajlisState extends State<EditMajlis> {
                         Text(
                           'Delete Majlis',
                           style: MajlisTextTheme().heading7.copyWith(
-                            color: MajlisColorTheme().white,
-                          ),
+                                color: MajlisColorTheme().white,
+                              ),
                         ),
                       ],
                     ),

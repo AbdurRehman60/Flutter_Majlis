@@ -1,5 +1,6 @@
+// ignore_for_file: avoid_print
+
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import '../api_manager/dio_client.dart';
 import '../api_manager/endpoints.dart';
 import '../constants/constants_export.dart';
@@ -43,7 +44,8 @@ class EventProvider with ChangeNotifier {
       formData.files.add(
         MapEntry(
           'flyerLink',
-          await MultipartFile.fromFile(flyerPath, filename: flyerPath.split('/').last),
+          await MultipartFile.fromFile(flyerPath,
+              filename: flyerPath.split('/').last),
         ),
       );
     }
@@ -77,23 +79,28 @@ class EventProvider with ChangeNotifier {
 
   Future<List<Event>> fetchAllEvents() async {
     try {
-      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
+      final response = await Dio()
+          .get('https://buildd-majlis-nearby-backend.vercel.app/api/events');
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> &&
+          jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events =
+              data.map((event) => Event.fromJson(event)).toList();
           _events = events;
           _filteredEvents = events;
           notifyListeners();
 
           return events;
         } else {
-          throw Exception('Unexpected response format: missing data key or data is not a list');
+          throw Exception(
+              'Unexpected response format: missing data key or data is not a list');
         }
       } else {
-        throw Exception('Failed to load events: unexpected response format or status code not 200');
+        throw Exception(
+            'Failed to load events: unexpected response format or status code not 200');
       }
     } catch (error) {
       if (error is DioException) {
@@ -122,10 +129,12 @@ class EventProvider with ChangeNotifier {
 
       var jsonResponse = response.data;
 
-      if (jsonResponse is Map<String, dynamic> && jsonResponse['statusCode'] == 200) {
+      if (jsonResponse is Map<String, dynamic> &&
+          jsonResponse['statusCode'] == 200) {
         if (jsonResponse['data'] is List) {
           List<dynamic> data = jsonResponse['data'];
-          List<Event> events = data.map((event) => Event.fromJson(event)).toList();
+          List<Event> events =
+              data.map((event) => Event.fromJson(event)).toList();
           _myEvents = events;
           _filteredMyEvents = events;
           notifyListeners();
@@ -174,7 +183,8 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateEvent(UpdateEvent event, String flyerPath, String userId) async {
+  Future<void> updateEvent(
+      UpdateEvent event, String flyerPath, String userId) async {
     final Map<String, dynamic> updates = event.toJson();
     FormData formData = FormData.fromMap(updates);
 
@@ -265,7 +275,8 @@ class EventProvider with ChangeNotifier {
           throw Exception('Unexpected response format: data is not a list');
         }
       } else {
-        throw Exception('Failed to fetch saved events: unexpected response format');
+        throw Exception(
+            'Failed to fetch saved events: unexpected response format');
       }
     } catch (error) {
       if (error is DioException) {
@@ -288,7 +299,8 @@ class EventProvider with ChangeNotifier {
       String queryString = Uri(queryParameters: queryParams).query;
       print('Query string: $queryString');
 
-      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString');
+      final response = await Dio().get(
+          'https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString');
       print('Response received: ${response.data}');
 
       if (response.statusCode == 200) {
@@ -298,10 +310,13 @@ class EventProvider with ChangeNotifier {
         print('Response data: ${responseData['data']}');
 
         if (responseData['statusCode'] == 200) {
-          _filteredEvents = (responseData['data'] as List<dynamic>).map((event) => Event.fromJson(event)).toList();
+          _filteredEvents = (responseData['data'] as List<dynamic>)
+              .map((event) => Event.fromJson(event))
+              .toList();
           notifyListeners();
         } else {
-          print('Failed to load events, status code: ${responseData['statusCode']}');
+          print(
+              'Failed to load events, status code: ${responseData['statusCode']}');
           throw Exception('Failed to load events');
         }
       } else {
@@ -346,10 +361,10 @@ class EventProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
   Future<void> fetchTodayBookmarksByUserId(String userId) async {
     try {
-      final response = await Dio().get('https://buildd-majlis-nearby-backend.vercel.app/api/bookmarks/today/$userId');
+      final response = await Dio().get(
+          'https://buildd-majlis-nearby-backend.vercel.app/api/bookmarks/today/$userId');
       debugPrint('Response data: ${response.data}');
 
       if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
@@ -358,7 +373,8 @@ class EventProvider with ChangeNotifier {
           var dataList = jsonResponse['data'] as List;
           _upcomingsavedEvents = dataList
               .where((json) => json != null && json is Map<String, dynamic>)
-              .map((json) => UpcomingSavedBookmark.fromJson(json as Map<String, dynamic>))
+              .map((json) =>
+                  UpcomingSavedBookmark.fromJson(json as Map<String, dynamic>))
               .toList();
           print("this is the $_upcomingsavedEvents");
           notifyListeners();
@@ -366,7 +382,8 @@ class EventProvider with ChangeNotifier {
           throw Exception('Unexpected response format: data is not a list');
         }
       } else {
-        throw Exception('Failed to fetch today\'s bookmarks: unexpected response format');
+        throw Exception(
+            'Failed to fetch today\'s bookmarks: unexpected response format');
       }
     } catch (error) {
       if (error is DioException) {
