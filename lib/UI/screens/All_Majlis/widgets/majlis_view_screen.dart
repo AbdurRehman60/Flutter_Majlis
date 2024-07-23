@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -5,7 +6,9 @@ import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import 'package:provider/provider.dart';
-
+import 'package:dio/dio.dart';
+import '../../../../api_manager/endpoints.dart';
+import '../../../../models/create_majlis_model.dart';
 import '../../../../providers/save_majlis_provider.dart';
 import '../../../../providers/user_provider.dart';
 import '../../Authentication/onboarding/onboarding.dart';
@@ -14,16 +17,18 @@ import '../../polyline_get_driection/get_Deriction.dart';
 import 'flyer_link.dart';
 
 class MajlisViewScreen extends StatefulWidget {
-  const MajlisViewScreen(
-      {super.key,
-        required this.flyerLink,
-        required this.eventid,
-        required this.date,
-        required this.time,
-        required this.maulanaName,
-        required this.address,
-        required this.language,
-        required this.gender});
+  const MajlisViewScreen({
+    super.key,
+    required this.flyerLink,
+    required this.eventid,
+    required this.date,
+    required this.time,
+    required this.maulanaName,
+    required this.address,
+    required this.language,
+    required this.gender,
+  });
+
   final String flyerLink;
   final String eventid;
   final String date;
@@ -32,8 +37,6 @@ class MajlisViewScreen extends StatefulWidget {
   final String address;
   final String time;
   final String maulanaName;
-
-
 
   @override
   State<MajlisViewScreen> createState() => _MajlisViewScreenState();
@@ -44,6 +47,62 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   String? errorMessage;
   String? bookmarkId;
   LatLng? destinationLatLng;
+  List<Bookmark> _savedEvents = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _checkIfBookmarked();
+  }
+
+  Future<void> _checkIfBookmarked() async {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    String userId = userProvider.user?.id ?? '';
+
+    if (userId.isNotEmpty) {
+      await fetchBookmarksByUserId(userId);
+      bool isEventBookmarked = _savedEvents.any((bookmark) => bookmark.event.id == widget.eventid);
+      setState(() {
+        isBookmarked = isEventBookmarked;
+        if (isEventBookmarked) {
+          bookmarkId = _savedEvents.firstWhere((bookmark) => bookmark.event.id == widget.eventid).id;
+        }
+      });
+    }
+  }
+
+  Future<void> fetchBookmarksByUserId(String userId) async {
+    try {
+      final response = await Dio().get(Endpoints.fetchAllSavedMajlis(userId));
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        var jsonResponse = response.data;
+        if (jsonResponse['data'] is List) {
+          _savedEvents = (jsonResponse['data'] as List)
+              .map((json) => Bookmark.fromJson(json))
+              .toList();
+          setState(() {
+            _savedEvents = _savedEvents;
+          });
+        } else {
+          throw Exception('Unexpected response format: data is not a list');
+        }
+      } else {
+        throw Exception('Failed to fetch saved events: unexpected response format');
+      }
+    } catch (error) {
+      if (error is DioException) {
+        debugPrint('*** DioError ***');
+        debugPrint('uri: ${error.requestOptions.uri}');
+        debugPrint('statusCode: ${error.response?.statusCode}');
+        debugPrint('headers: ${error.response?.headers}');
+        debugPrint('data: ${error.response?.data}');
+      } else {
+        debugPrint('*** Unknown Error ***');
+        debugPrint(error.toString());
+      }
+      rethrow;
+    }
+  }
 
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
@@ -56,7 +115,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     String userId = userProvider.user?.id ?? '';
 
-    if (userId == "") {
+    if (userId.isEmpty) {
       _showLoginDialog();
       return;
     }
@@ -81,58 +140,51 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
             isBookmarked = true;
             bookmarkId = newBookmark.id;
             errorMessage = null;
-            showDialog(
-              // ignore: use_build_context_synchronously
-              context: context,
-              builder: (BuildContext context) {
-                return AlertDialog(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  backgroundColor: Colors.white,
-                  title: Column(
-                    children: [
-                      SvgPicture.asset(
-                        MajlisAssets.done,
-                        height: 50,
-                        width: 50,
-                      ),
-                      SizedBoxes.verticalMedium,
-                      const Center(
-                        child: Text(
-                          'Successfully \n Event Bookmarked',
-                          style: TextStyle(
-                            fontFamily: 'Satoshi',
-                            fontWeight: FontWeight.w900,
-                            color: Color.fromRGBO(0, 207, 120, 1),
-                            fontSize: 23,
-                          ),
+          });
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                backgroundColor: Colors.white,
+                title: Column(
+                  children: [
+                    SvgPicture.asset(
+                      MajlisAssets.done,
+                      height: 50,
+                      width: 50,
+                    ),
+                    SizedBoxes.verticalMedium,
+                    const Center(
+                      child: Text(
+                        'Successfully \n Event Bookmarked',
+                        style: TextStyle(
+                          fontFamily: 'Satoshi',
+                          fontWeight: FontWeight.w900,
+                          color: Color.fromRGBO(0, 207, 120, 1),
+                          fontSize: 23,
                         ),
-                      ),
-                    ],
-                  ),
-                  actions: <Widget>[
-                    Center(
-                      child: CustomButton(
-                        text: 'Done',
-                        color: MajlisColorTheme().richerred,
-                        onPressed: () {
-                          Navigator.pop(context);
-                          // Navigator.push(
-                          //   context,
-                          //   MaterialPageRoute(
-                          //     builder: (context) => const HomeScreen(),
-                          //   ),
-                          // );
-                        },
-                        width: double.infinity,
                       ),
                     ),
                   ],
-                );
-              },
-            );
-          });
+                ),
+                actions: <Widget>[
+                  Center(
+                    child: CustomButton(
+                      text: 'Done',
+                      color: MajlisColorTheme().richerred,
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      width: double.infinity,
+                    ),
+                  ),
+                ],
+              );
+            },
+          );
         } else {
           throw Exception(savedProvider.message);
         }
@@ -147,50 +199,51 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
 
   void _showLoginDialog() {
     showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        backgroundColor: MajlisColorTheme().black,
-        content: Row(
-          children: [
-            Icon(
-              Icons.error,
-              color: MajlisColorTheme().darkred,
-              size: 30,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'To use this feature, Login first',
-                style: TextStyle(
-                    fontFamily: 'Satoshi',
-                    color: MajlisColorTheme().white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold),
+        context: context,
+        builder: (context) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          backgroundColor: MajlisColorTheme().black,
+          content: Row(
+            children: [
+              Icon(
+                Icons.error,
+                color: MajlisColorTheme().darkred,
+                size: 30,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'To use this feature, Login first',
+                  style: TextStyle(
+                      fontFamily: 'Satoshi',
+                      color: MajlisColorTheme().white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            Center(
+              child: CustomButton(
+                text: 'Login',
+                color: MajlisColorTheme().darkred,
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return const Onboarding();
+                      },
+                    ),
+                  );
+                },
+                width: double.infinity,
               ),
             ),
           ],
-        ),
-        actions: <Widget>[
-          Center(
-            child: CustomButton(
-              text: 'Login',
-              color: MajlisColorTheme().darkred,
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return const Onboarding();
-                    },
-                  ),
-                );                },
-              width: double.infinity,
-            ),
-          ),
-        ],
-      )
+        )
     );
   }
 
@@ -232,7 +285,6 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     final formattedDate = _formatDate(widget.date);
@@ -242,19 +294,27 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: MajlisColorTheme().tracesofember,
+        elevation: 0,
         actions: [
-          IconButton(
-            onPressed: _toggleBookmark,
-            icon: Material(
-              elevation: 4,
-              color: MajlisColorTheme().white,
-              borderRadius: BorderRadius.circular(8),
-              clipBehavior: Clip.hardEdge,
-              child: SizedBox(
-                width: 37,
-                height: 37,
-                child: isBookmarked
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: MajlisColorTheme().white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.5),
+                    spreadRadius: 2,
+                    blurRadius: 4,
+                    offset: const Offset(0, 2), // changes position of shadow
+                  ),
+                ],
+              ),
+              child: IconButton(
+                onPressed: _toggleBookmark,
+                icon: isBookmarked
                     ? Icon(Icons.bookmark, color: MajlisColorTheme().darkred)
                     : Icon(Icons.bookmark_border, color: MajlisColorTheme().darkred),
               ),

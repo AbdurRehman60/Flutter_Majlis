@@ -127,14 +127,12 @@ class UserProvider extends ChangeNotifier {
   }
 
   Future<void> updateUser(
-      String id, Map<String, dynamic> updatedUserData) async {
-    if (_user == null) {
+      String id, Map<String, dynamic> updatedUserData) async {if (_user == null) {
       _status = 'error';
       _message = 'User not logged in';
       _notify();
       return;
     }
-
     try {
       final Response response = await _client.patch(
         Endpoints.updateUser(id),
@@ -185,8 +183,7 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> resetPassword(
-      String email, String otp, String newPassword) async {
+  Future<void> resetPassword(String email, String otp, String newPassword) async {
     _notify();
     try {
       final Response response = await _client.post(
