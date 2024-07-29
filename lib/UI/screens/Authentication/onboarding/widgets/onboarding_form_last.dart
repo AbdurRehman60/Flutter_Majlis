@@ -192,8 +192,8 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Postal code is required';
-                  } else if (value.length != 6) {
-                    return 'Postal code must be 6 characters long';
+                  } else if (value.length != 5) {
+                    return 'Postal code must be 5 characters long';
                   }
                   return null;
                 },

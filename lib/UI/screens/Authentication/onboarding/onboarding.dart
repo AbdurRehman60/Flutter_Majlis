@@ -122,7 +122,7 @@ class _OnboardingState extends State<Onboarding> {
                   text: "Sign In to Exisiting Account",
                   color: MajlisColorTheme().tracesofember,
                   onPressed: () {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const Login(),
@@ -156,14 +156,13 @@ class _OnboardingState extends State<Onboarding> {
                 child: Text(
                   "Continue as Guest",
                   style: MajlisTextTheme().body.copyWith(
-                    fontFamily: 'Satoshi',
-                    fontWeight: FontWeight.w900,
-                    fontSize: 15,
-                    color: MajlisColorTheme().richerred,
-                  ),
+                        fontFamily: 'Satoshi',
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                        color: MajlisColorTheme().richerred,
+                      ),
                 ),
               )
-
             ],
           ),
           Positioned(
