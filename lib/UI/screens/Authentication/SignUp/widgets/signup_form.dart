@@ -1,5 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:flutter/gestures.dart';
+import 'package:majlisapp/UI/screens/Setting_Screen/AccountDeletion/TermsAndUse/terms_and_use_screen.dart';
+import 'package:majlisapp/UI/screens/Setting_Screen/PrivacyPolicy/privacy_policy_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/UI/Widgets/custom_button.dart';
 import 'package:majlisapp/UI/Widgets/custom_textfields.dart';
@@ -124,37 +127,55 @@ class _SignUpFormState extends State<SignUpForm> {
             ),
             SizedBoxes.verticalBig,
             Center(
-              child: RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: MajlisTextTheme().subtext.copyWith(
+                child: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                style: MajlisTextTheme().subtext.copyWith(
                       fontSize: 14,
                       fontFamily: 'Satoshi',
                       fontWeight: FontWeight.w400,
-                      color: MajlisColorTheme().darkred),
-                  children: const [
-                    TextSpan(
-                      text: "By Clicking “Continue”, you agree to our ",
+                      color: MajlisColorTheme().darkred,
                     ),
-                    TextSpan(
-                      text: "Terms of Use",
-                      style: TextStyle(
-                          decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.w500),
+                children: [
+                  const TextSpan(
+                    text: "By Clicking “Continue”, you agree to our ",
+                  ),
+                  TextSpan(
+                    text: "Terms of Use",
+                    style: const TextStyle(
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.w500,
                     ),
-                    TextSpan(
-                      text: " and ",
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const TermsAndUseScreen()));
+                      },
+                  ),
+                  const TextSpan(
+                    text: " and ",
+                  ),
+                  TextSpan(
+                    text: "Privacy Policy",
+                    style: const TextStyle(
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.w500,
                     ),
-                    TextSpan(
-                      text: "Privacy Policy",
-                      style: TextStyle(
-                          decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const PrivacyPolicyScreen()));
+                      },
+                  ),
+                ],
               ),
-            ),
+            )),
           ],
         ),
       ),

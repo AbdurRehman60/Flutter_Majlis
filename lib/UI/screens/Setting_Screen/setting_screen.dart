@@ -32,7 +32,7 @@ class _SettingScreenState extends State<SettingScreen> {
   final bool _isLoggedIn = true;
 
   void _navigateToDashboard() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const HomeScreen();
@@ -42,7 +42,7 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   void _navigateToAllMajalis() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const AllMajlisScreen();
@@ -52,7 +52,7 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   void _navigateToSettings() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const SettingScreen();
@@ -78,11 +78,11 @@ class _SettingScreenState extends State<SettingScreen> {
             Text(
               'Settings',
               style: MajlisTextTheme().heading1.copyWith(
-                fontFamily: 'Satoshi',
-                color: MajlisColorTheme().darkred,
-                fontWeight: FontWeight.w900,
-                fontSize: screenWidth * 0.1,
-              ),
+                    fontFamily: 'Satoshi',
+                    color: MajlisColorTheme().darkred,
+                    fontWeight: FontWeight.w900,
+                    fontSize: screenWidth * 0.1,
+                  ),
             ),
             SizedBoxes.verticalBig,
             if (userProvider.user != null) ...[
@@ -95,7 +95,7 @@ class _SettingScreenState extends State<SettingScreen> {
                     context,
                     MaterialPageRoute(
                         builder: (context) =>
-                        const AccountDetailsUserinfoScreen()),
+                            const AccountDetailsUserinfoScreen()),
                   );
                 },
               ),
@@ -118,8 +118,7 @@ class _SettingScreenState extends State<SettingScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) =>
-                          const ContactusSettingScreen()),
+                          builder: (context) => const ContactusSettingScreen()),
                     );
                   }),
               SizedBoxes.verticalBig,
@@ -184,7 +183,7 @@ class _SettingScreenState extends State<SettingScreen> {
                                   MaterialPageRoute(
                                     builder: (context) => const Onboarding(),
                                   ),
-                                      (Route<dynamic> route) => false,
+                                  (Route<dynamic> route) => false,
                                 );
                               },
                             ),
@@ -209,12 +208,12 @@ class _SettingScreenState extends State<SettingScreen> {
               Text(
                 'You are logged in as a guest user.',
                 style: MajlisTextTheme().subtext.copyWith(
-                  fontFamily: 'Satoshi',
-                  color: MajlisColorTheme().black,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 14,
-                  letterSpacing: -0.96,
-                ),
+                      fontFamily: 'Satoshi',
+                      color: MajlisColorTheme().black,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      letterSpacing: -0.96,
+                    ),
               ),
             ],
             SizedBoxes.verticalBig,
@@ -245,16 +244,16 @@ class _SettingScreenState extends State<SettingScreen> {
       ),
       bottomNavigationBar: _isLoggedIn
           ? BottomNavigationBarWidget(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        navigateToDashboard: _navigateToDashboard,
-        navigateToAllMajalis: _navigateToAllMajalis,
-        navigateToSettings: _navigateToSettings,
-      )
+              currentIndex: _currentIndex,
+              onTap: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              navigateToDashboard: _navigateToDashboard,
+              navigateToAllMajalis: _navigateToAllMajalis,
+              navigateToSettings: _navigateToSettings,
+            )
           : null,
     );
   }

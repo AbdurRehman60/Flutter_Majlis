@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToDashboard() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const HomeScreen();
@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToAllMajalis() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const AllMajlisScreen();
@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToSettings() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const SettingScreen();

@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: non_constant_identifier_names, deprecated_member_use
 
 import 'dart:io';
 
@@ -53,7 +53,8 @@ class UserProvider extends ChangeNotifier {
 
   Future<void> Signout(String id) async {
     try {
-      final Response response = await _client.post(Endpoints.logout, data: {'userId': id});
+      final Response response =
+          await _client.post(Endpoints.logout, data: {'userId': id});
 
       if (kDebugMode) {
         print('Response data: ${response.data}');
@@ -81,7 +82,9 @@ class UserProvider extends ChangeNotifier {
       _message = 'An error occurred: ${e.toString()}';
     }
     _notify();
-  }  Future<void> register(String email, String password) async {
+  }
+
+  Future<void> register(String email, String password) async {
     try {
       final Response response = await _client.post(
         Endpoints.signup,
@@ -166,8 +169,8 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> updateUser(String id,
-      Map<String, dynamic> updatedUserData) async {
+  Future<void> updateUser(
+      String id, Map<String, dynamic> updatedUserData) async {
     if (_user == null) {
       _status = 'error';
       _message = 'User not logged in';
@@ -224,8 +227,8 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> resetPassword(String email, String otp,
-      String newPassword) async {
+  Future<void> resetPassword(
+      String email, String otp, String newPassword) async {
     _notify();
     try {
       final Response response = await _client.post(
@@ -262,11 +265,10 @@ class UserProvider extends ChangeNotifier {
     await sendEmail();
   }
 
-
   Future<void> DeleteUser(String id) async {
     try {
       final Response response =
-      await _client.delete(Endpoints.deleteuseracc(id));
+          await _client.delete(Endpoints.deleteuseracc(id));
 
       if (response.statusCode == 200) {
         _status = 'Deleted';
@@ -351,7 +353,6 @@ class UserProvider extends ChangeNotifier {
     _notify();
   }
 
-
   void setUser(User user) {
     _user = user;
     _notify();
@@ -388,10 +389,7 @@ class UserProvider extends ChangeNotifier {
     final Uri emailLaunchUri = Uri(
       scheme: 'mailto',
       path: 'majlisnearbyofficial@gmail.com',
-      queryParameters: {
-        'subject': 'Support Request',
-        'body': 'Hi,'
-      },
+      queryParameters: {'subject': 'Support Request', 'body': 'Hi,'},
     );
 
     if (await canLaunch(emailLaunchUri.toString())) {

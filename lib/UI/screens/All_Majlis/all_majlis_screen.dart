@@ -56,7 +56,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     if (userId == "") {
       _showLoginDialog();
     } else {
-      Navigator.of(context).push(
+      Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (context) {
             return const HomeScreen();
@@ -67,7 +67,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   }
 
   void _navigateToAllMajalis() {
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) {
           return const AllMajlisScreen();
@@ -82,7 +82,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
     if (userId == "") {
       _showLoginDialog();
     } else {
-      Navigator.of(context).push(
+      Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (context) {
             return const SettingScreen();
