@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/my_majlis_eventcard.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
+import 'package:majlisapp/UI/screens/Resubmit/resubmit_majlis.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 import '../../../providers/creat_majlis_provider.dart';
@@ -410,22 +411,43 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   language: event.language,
                   gender: event.gender,
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => EditMajlis(
-                          flyerLink: event.flyerLink ?? '',
-                          majlisName: event.majlisName,
-                          eventid: event.id ?? '',
-                          date: event.date,
-                          time: event.time,
-                          language: event.language,
-                          gender: event.gender,
-                          maulanaName: event.maulanaName,
-                          address: event.address,
+                    if (event.status == 'Rejected') {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ResubmitMajlis(
+                            rejectionReason: event.rejectionReason ?? '',
+                            status: event.status,
+                            flyerLink: event.flyerLink ?? '',
+                            majlisName: event.majlisName,
+                            eventid: event.id ?? '',
+                            date: event.date,
+                            time: event.time,
+                            language: event.language,
+                            gender: event.gender,
+                            maulanaName: event.maulanaName,
+                            address: event.address,
+                          ),
                         ),
-                      ),
-                    );
+                      );
+                    } else {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => EditMajlis(
+                            flyerLink: event.flyerLink ?? '',
+                            majlisName: event.majlisName,
+                            eventid: event.id ?? '',
+                            date: event.date,
+                            time: event.time,
+                            language: event.language,
+                            gender: event.gender,
+                            maulanaName: event.maulanaName,
+                            address: event.address,
+                          ),
+                        ),
+                      );
+                    }
                   },
                 );
               }).toList(),

@@ -31,6 +31,7 @@ class SubmitEditedMajlis extends StatefulWidget {
     required this.speaker,
     required this.eventid,
   });
+
   final String flyerLink;
   final String majlisName;
   final String eventid;
@@ -198,7 +199,16 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                   style: MajlisTextTheme().small.copyWith(
                         fontWeight: FontWeight.w500,
                         color: MajlisColorTheme().richerred,
+                        fontStyle: FontStyle.italic,
                       ),
+                ),
+                SizedBoxes.vertical15Px,
+                Text(
+                  "THIS SETTING CANNOT BE CHANGED",
+                  style: MajlisTextTheme().body.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.italic),
                 ),
                 SizedBoxes.vertical26Px,
                 Text(
@@ -682,25 +692,28 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
       final username = userProvider.user?.name ?? '';
 
       final event = UpdateEvent(
-        majlisName: widget.majlisName,
-        id: widget.eventid,
-        date: dateController.text,
-        time: timeController.text,
-        maulanaName: maulanaNameController.text,
-        gender: selectedGender!,
-        language: selectedLanguage!,
-        address: addressController.text,
-        userId: userProvider.user?.userDetails.id ?? '',
-        status: 'In Review',
-        mapCoordinates: '0,0',
-        flyerLink: '', country: '', city: '', state: '',
-        name: username
-      );
+          majlisName: widget.majlisName,
+          id: widget.eventid,
+          date: dateController.text,
+          time: timeController.text,
+          maulanaName: maulanaNameController.text,
+          gender: selectedGender!,
+          language: selectedLanguage!,
+          address: addressController.text,
+          userId: userProvider.user?.userDetails.id ?? '',
+          status: 'In Review',
+          mapCoordinates: '0,0',
+          flyerLink: '',
+          country: '',
+          city: '',
+          state: '',
+          name: username);
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
       eventProvider
-          .updateEvent(event, flyerLink, userProvider.user?.userDetails.id ?? '')
+          .updateEvent(
+              event, flyerLink, userProvider.user?.userDetails.id ?? '')
           .then((_) {
         showDialog(
           // ignore: use_build_context_synchronously
@@ -721,7 +734,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
                   SizedBoxes.verticalMedium,
                   const Center(
                     child: Text(
-                      'Successfully \n Event Created',
+                      'Successfully \n Event Submitted',
                       style: TextStyle(
                         fontFamily: 'Satoshi',
                         fontWeight: FontWeight.w900,

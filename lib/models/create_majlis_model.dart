@@ -19,8 +19,10 @@ class Event {
   final String country;
   final String city;
   final String state;
+  final String? rejectionReason;
 
   Event({
+    this.rejectionReason,
     required this.userId,
     required this.name,
     required this.majlisName,
@@ -65,6 +67,7 @@ class Event {
     }
 
     return Event(
+      rejectionReason: json['rejectionReason'] as String? ?? '',
       majlisName: json['majlisName'] as String? ?? '',
       userId: userId,
       name: userName,

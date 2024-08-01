@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:majlisapp/constants/constants_export.dart';
 
 class MyMajlisEventCard extends StatefulWidget {
