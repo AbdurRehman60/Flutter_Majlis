@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+import 'package:majlisapp/UI/screens/All_Majlis/widgets/my_majlis_eventcard.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
 import 'package:provider/provider.dart';
 import 'package:majlisapp/constants/constants_export.dart';
@@ -30,7 +32,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   void initState() {
     super.initState();
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    String userId = userProvider.user?.id ?? '';
+    String userId = userProvider.user?.userDetails.id?? '';
 
     Future.microtask(() {
       Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
@@ -52,7 +54,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
 
   void _navigateToDashboard() {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    final String userId = userProvider.user?.id ?? '';
+    final String userId = userProvider.user?.userDetails.id ?? '';
     if (userId == "") {
       _showLoginDialog();
     } else {
@@ -78,7 +80,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
 
   void _navigateToSettings() {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    final String userId = userProvider.user?.id ?? '';
+    final String userId = userProvider.user?.userDetails.id ?? '';
     if (userId == "") {
       _showLoginDialog();
     } else {
@@ -148,8 +150,10 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
-    final String userId = userProvider.user?.id ?? '';
+    final String userId = userProvider.user?.userDetails.id ?? '';
 
+    DateTime now = DateTime.now();
+    String formattedDate = DateFormat('EEEE, MMMM d yyyy').format(now);
     List<Widget> tabs = [
       const Tab(text: 'All'),
     ];
@@ -295,6 +299,11 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
                   tabs: tabs,
                 ),
               ),
+              SizedBoxes.vertical22Px,
+              Text(
+               formattedDate,
+                style: MajlisTextTheme().heading1.copyWith(fontWeight: FontWeight.w900, fontSize: 16, color: MajlisColorTheme().darkred, fontFamily: 'Satoshi'),
+              ),
               Expanded(
                 child: TabBarView(
                   children: tabViews,
@@ -391,7 +400,8 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
           return SingleChildScrollView(
             child: Column(
               children: myEvents.map((event) {
-                return EventCard(
+                return MyMajlisEventCard(
+                  status: event.status,
                   name: event.majlisName,
                   date: event.date,
                   title: event.address,

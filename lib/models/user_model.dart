@@ -1,6 +1,11 @@
-class User {
-  // final bool? flag;
+class UserDetails {
   final String id;
+
+  UserDetails(this.id);
+}
+
+class User {
+  final UserDetails userDetails;
   final String email;
   final String? password;
   final DateTime createdAt;
@@ -19,8 +24,7 @@ class User {
   final String? name;
 
   User({
-    // this.flag,
-    required this.id,
+    required this.userDetails,
     required this.email,
     this.password,
     required this.createdAt,
@@ -41,8 +45,7 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      // flag: json['flag'] as bool,
-      id: json['_id'] as String,
+      userDetails: UserDetails(json['_id'] as String),
       email: json['email'] as String,
       password: json['password'] as String?,
       createdAt: DateTime.parse(json['createdAt'] as String),
@@ -66,8 +69,7 @@ class User {
 
   Map<String, dynamic> toJson() {
     return {
-      // 'flag':flag
-      '_id': id,
+      '_id': userDetails.id,
       'email': email,
       'password': password,
       'createdAt': createdAt.toIso8601String(),

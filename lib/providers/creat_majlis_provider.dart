@@ -9,7 +9,8 @@ import '../models/update_event_model.dart';
 
 class EventProvider with ChangeNotifier {
   final DioClient _dioClient = DioClient();
-
+  Event? _event;
+Event? get  event => _event;
   Event? _id;
 
   Event? get id => _id;
@@ -235,7 +236,6 @@ class EventProvider with ChangeNotifier {
       rethrow;
     }
   }
-
   Future<void> fetchEventById(String id) async {
     try {
       final response = await _dioClient.get(Endpoints.getEventByID(id));

@@ -21,6 +21,8 @@ class SavedEventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("this is the hello host $host");
+
     return InkWell(
       onTap: ontap,
       child: Padding(
@@ -40,12 +42,14 @@ class SavedEventCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  '$title ',
-                  style: TextStyle(
-                    color: MajlisColorTheme().richerred,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                Flexible(
+                  child: Text(
+                    '$title ',
+                    style: TextStyle(
+                      color: MajlisColorTheme().richerred,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
                 Row(

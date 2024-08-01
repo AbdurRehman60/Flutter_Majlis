@@ -57,7 +57,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
 
   Future<void> _checkIfBookmarked() async {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    String userId = userProvider.user?.id ?? '';
+    String userId = userProvider.user?.userDetails.id ?? '';
 
     if (userId.isNotEmpty) {
       await fetchBookmarksByUserId(userId);
@@ -113,7 +113,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   void _toggleBookmark() async {
     final savedProvider = Provider.of<SavedProvider>(context, listen: false);
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    String userId = userProvider.user?.id ?? '';
+    String userId = userProvider.user?.userDetails.id ?? '';
 
     if (userId.isEmpty) {
       _showLoginDialog();
@@ -289,7 +289,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   Widget build(BuildContext context) {
     final formattedDate = _formatDate(widget.date);
     final userProvider = Provider.of<UserProvider>(context);
-    final String userId = userProvider.user?.id ?? '';
+    final String userId = userProvider.user?.userDetails.id ?? '';
 
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,

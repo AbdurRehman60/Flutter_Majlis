@@ -124,7 +124,7 @@ class _SettingScreenState extends State<SettingScreen> {
               SizedBoxes.verticalBig,
               InkWell(
                 onTap: () async {
-                  await userProvider.Signout(userProvider.user!.id);
+                  await userProvider.Signout(userProvider.user!.userDetails.id);
                   final prefs = await SharedPreferences.getInstance();
                   await prefs.clear();
 

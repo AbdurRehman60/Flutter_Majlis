@@ -49,7 +49,7 @@ class _AccountDeletionEmailVerScreenState
 
   Future<void> onVerifyPressed(UserProvider userProvider) async {
     String otp = _controllers.map((e) => e.text).join();
-    await userProvider.verifyOTP(otp, userProvider.user!.id);
+    await userProvider.verifyOTP(otp, userProvider.user!.userDetails.id);
     final message = userProvider.message;
     if (userProvider.status == 'verified') {
       ScaffoldMessenger.of(context).showSnackBar(

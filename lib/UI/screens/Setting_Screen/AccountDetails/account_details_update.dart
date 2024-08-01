@@ -72,7 +72,7 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final userProvider = Provider.of<UserProvider>(context);
-    final currentUser = userProvider.user?.id;
+    final currentUser = userProvider.user?.userDetails.id;
 
     return Scaffold(
       backgroundColor: MajlisColorTheme().tracesofember,
@@ -431,8 +431,8 @@ class _AccountDetailsUpdateState extends State<AccountDetailsUpdate> {
                   prefixIcon: const Icon(Icons.local_post_office),
                   labelText: 'Postal Code',
                   validator: (value) {
-                    if (value?.length != 6) {
-                      return 'Postal code must be 6 characters long';
+                    if (value?.length != 5) {
+                      return 'Postal code must be 5 characters long';
                     }
                     return null;
                   },

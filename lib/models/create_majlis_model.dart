@@ -1,4 +1,6 @@
 import 'package:majlisapp/models/save_majlis_model.dart';
+import 'dart:developer';
+
 
 class Event {
   final String majlisName;
@@ -12,15 +14,17 @@ class Event {
   final String address;
   final String mapCoordinates;
   final String flyerLink;
-  final String? userId;
+  final String userId;
+  final String name;
   final String country;
   final String city;
   final String state;
 
   Event({
+    required this.userId,
+    required this.name,
     required this.majlisName,
     this.id,
-    this.userId,
     required this.date,
     required this.time,
     required this.maulanaName,
@@ -35,8 +39,54 @@ class Event {
     required this.state,
   });
 
+  factory Event.fromJson(Map<String, dynamic> json) {
+    log('Parsing Event from JSON: $json');
+
+    if (json.isEmpty) {
+      throw ArgumentError('Invalid JSON data for Event');
+    }
+
+    final user = json['user'];
+    String userId = '';
+    String userName = '';
+
+    if (user is Map<String, dynamic>) {
+      if (user['id'] is Map<String, dynamic>) {
+        userId = user['id']['_id'] as String? ?? '';
+      } else if (user['id'] is String) {
+        userId = user['id'];
+      }
+      userName = user['name'] as String? ?? '';
+    } else if (user is String) {
+      userId = user;
+      userName = '';
+    } else {
+      log('Unexpected type for user: ${user.runtimeType}');
+    }
+
+    return Event(
+      majlisName: json['majlisName'] as String? ?? '',
+      userId: userId,
+      name: userName,
+      id: json['_id'] as String?,
+      date: json['date'] as String? ?? '',
+      time: json['time'] as String? ?? '',
+      maulanaName: json['maulanaName'] as String? ?? '',
+      status: json['status'] as String? ?? '',
+      language: json['language'] as String? ?? '',
+      gender: json['gender'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      mapCoordinates: json['mapCoordinates'] as String? ?? '',
+      flyerLink: json['flyerLink'] as String? ?? '',
+      country: json['country'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
+      'name': name,
       'majlisName': majlisName,
       'id': id,
       'date': date,
@@ -53,29 +103,6 @@ class Event {
       'city': city,
       'state': state,
     };
-  }
-
-  factory Event.fromJson(Map<String, dynamic> json) {
-    if (json.isEmpty) {
-      throw ArgumentError('Invalid JSON data for Event');
-    }
-    return Event(
-      majlisName: json['majlisName'] ?? '',
-      id: json['_id'],
-      userId: json['userId'],
-      date: json['date'] ?? '',
-      time: json['time'] ?? '',
-      maulanaName: json['maulanaName'] ?? '',
-      status: json['status'] ?? '',
-      language: json['language'] ?? '',
-      gender: json['gender'] ?? '',
-      address: json['address'] ?? '',
-      mapCoordinates: json['mapCoordinates'] ?? '',
-      flyerLink: json['flyerLink'] ?? '',
-      country: json['country'] ?? '',
-      city: json['city'] ?? '',
-      state: json['state'] ?? '',
-    );
   }
 }
 
@@ -100,11 +127,11 @@ class Bookmark {
     }
 
     return Bookmark(
-      id: json['_id'],
-      userId: json['user'],
-      event: Event.fromJson(json['event']),
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
+      id: json['_id'] as String? ?? '',
+      userId: json['user'] as String? ?? '',
+      event: Event.fromJson(json['event'] as Map<String, dynamic>),
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
     );
   }
 
@@ -127,8 +154,6 @@ class Bookmark {
   }
 }
 
-
-
 class UpcomingSavedBookmark {
   final String id;
   final String userId;
@@ -141,8 +166,6 @@ class UpcomingSavedBookmark {
   final String gender;
   final String flyerLink;
 
-
-
   UpcomingSavedBookmark({
     required this.id,
     required this.userId,
@@ -154,8 +177,6 @@ class UpcomingSavedBookmark {
     required this.language,
     required this.gender,
     required this.flyerLink,
-
-
   });
 
   factory UpcomingSavedBookmark.fromJson(Map<String, dynamic> json) {
@@ -164,19 +185,17 @@ class UpcomingSavedBookmark {
     }
 
     return UpcomingSavedBookmark(
-      id: json['_id'],
-      userId: json['user'],
-      date: json['date'] ?? '',
-      time: json['time'] ?? '',
-      language: json['language'] ?? '',
-      gender: json['gender'] ?? '',
-      address: json['address'] ?? '',
-      majlisName: json['majlisName'] ?? '',
-      maulanaName: json['maulanaName'] ?? '',
-      flyerLink: json['flyerLink'] ?? '',
+      id: json['_id'] as String? ?? '',
+      userId: json['user'] as String? ?? '',
+      date: json['date'] as String? ?? '',
+      time: json['time'] as String? ?? '',
+      language: json['language'] as String? ?? '',
+      gender: json['gender'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      majlisName: json['majlisName'] as String? ?? '',
+      maulanaName: json['maulanaName'] as String? ?? '',
+      flyerLink: json['flyerLink'] as String? ?? '',
     );
-
-
   }
 
   Map<String, dynamic> toJson() {
@@ -191,7 +210,6 @@ class UpcomingSavedBookmark {
       'address': address,
       'majslisName': majlisName,
       'flyerLink': flyerLink,
-
     };
   }
 }

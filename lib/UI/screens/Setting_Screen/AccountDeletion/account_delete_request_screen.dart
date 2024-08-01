@@ -17,7 +17,7 @@ class AccountDeleteRequestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Future<void> onSubmitPressed(UserProvider userProvider) async {
-      await userProvider.DeleteUser(userProvider.user!.id);
+      await userProvider.DeleteUser(userProvider.user!.userDetails.id);
 
       final message = userProvider.message;
       if (userProvider.status == 'Deleted') {

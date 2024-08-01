@@ -160,7 +160,7 @@ class _GetDrictionCurrentLoctionState extends State<GetDrictionCurrentLoction> {
             ),
           ),
         ),
-        title: Text('Get Driections',
+        title: Text('Get Directions',
             style: MajlisTextTheme().heading5.copyWith(
                   fontWeight: FontWeight.w600,
                   color: MajlisColorTheme().darkred,

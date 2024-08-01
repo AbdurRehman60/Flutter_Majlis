@@ -42,7 +42,7 @@ class _EmailVerificationState extends State<EmailVerification> {
 
   Future<void> onVerifyPressed(UserProvider userProvider) async {
     String otp = _controllers.map((e) => e.text).join();
-    await userProvider.verifyOTP(userProvider.id!.id, otp);
+    await userProvider.verifyOTP(userProvider.id!.userDetails.id, otp);
     final message = userProvider.message;
     if (userProvider.status == 'verified') {
       ScaffoldMessenger.of(context).showSnackBar(

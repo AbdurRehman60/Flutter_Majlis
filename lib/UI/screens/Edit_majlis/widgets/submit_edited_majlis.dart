@@ -679,6 +679,7 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     if (_formKey.currentState?.validate() ?? false) {
       final userProvider = Provider.of<UserProvider>(context, listen: false);
       final eventProvider = Provider.of<EventProvider>(context, listen: false);
+      final username = userProvider.user?.name ?? '';
 
       final event = UpdateEvent(
         majlisName: widget.majlisName,
@@ -689,17 +690,17 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
         gender: selectedGender!,
         language: selectedLanguage!,
         address: addressController.text,
-        userid: userProvider.user?.id ?? '',
+        userId: userProvider.user?.userDetails.id ?? '',
         status: 'In Review',
         mapCoordinates: '0,0',
         flyerLink: '', country: '', city: '', state: '',
-        // name: nameController.text,
+        name: username
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
       eventProvider
-          .updateEvent(event, flyerLink, userProvider.user?.id ?? '')
+          .updateEvent(event, flyerLink, userProvider.user?.userDetails.id ?? '')
           .then((_) {
         showDialog(
           // ignore: use_build_context_synchronously

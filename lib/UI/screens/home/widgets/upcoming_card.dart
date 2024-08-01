@@ -44,12 +44,14 @@ class UpcomingEventCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title,
-                      style: MajlisTextTheme().heading7.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: MajlisColorTheme().white,
-                          ),
+                    Flexible(
+                      child: Text(
+                        title,
+                        style: MajlisTextTheme().heading7.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: MajlisColorTheme().white,
+                            ),
+                      ),
                     ),
                     Row(
                       children: [

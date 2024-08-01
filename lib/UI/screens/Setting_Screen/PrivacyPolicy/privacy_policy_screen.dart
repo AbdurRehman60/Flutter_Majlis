@@ -32,12 +32,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
                 text: 'Thank you for using “Majlis Nearby & Majlis Near Me” '
                     '("Majlis Nearby & Majlis Near Me", "we", "us", "our")! '
-                    'This Privacy Policy ("Notice") describes how wecollect, use, disclose, '
+                    'This Privacy Policy ("Notice") describes how we collect, use, disclose, '
                     'and safeguard your information when You ("You," "Your,"or "User") use our '
                     'mobile application “Majlis Nearby & Majlis Near Me” (the"App") or our Website. '
-                    'Please read this policy carefully to understand ourpractices regarding your personal'
+                    'Please read this policy carefully to understand our practices regarding your personal'
                     ' data and how we will treat it.',
                 isSubtextbody: true,
               ),
@@ -48,6 +49,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text: 'a. Personal Information: We may collect personally '
                     'identifiable information that you provide to us, such as your name,'
                     ' email address, phone number, and any '
@@ -56,6 +59,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'b. Non-Personal Information: We may also collect non-personal information about you, '
                     'such as device information (e.g., make, model, operating system), usage information '
@@ -64,6 +69,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'c. 3rd Party Information: We may also ask you to give us access to'
                     ' contacts in your device, only if you chose to use our app or services to create an '
@@ -137,6 +144,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'a. We take reasonable measures to protect your information from unauthorized access, '
                     'alteration, disclosure, or destruction. However, no method of transmission over the internet '
@@ -150,6 +159,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'a. The App is not intended for use by children under the age of 13. We '
                     'do not knowingly collect personal information from children under 13 years old. '
@@ -164,9 +175,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
               SizedBoxes.vertical10Px,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text: 'a. We may update our Privacy Policy from time to time. '
-                    'We will notify you ofany changes by posting the new Privacy Policy on this page. '
-                    'You are advisedto review this Privacy Policy periodically for any changes.',
+                    'We will notify you of any changes by posting the new Privacy Policy on this page. '
+                    'You are advised to review this Privacy Policy periodically for any changes.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,

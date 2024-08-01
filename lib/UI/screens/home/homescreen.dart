@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _fetchSavedEvents() async {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final eventProvider = Provider.of<EventProvider>(context, listen: false);
-    final userId = userProvider.user?.id;
+    final userId = userProvider.user?.userDetails.id;
     if (userId != null) {
       await eventProvider.fetchBookmarksByUserId(userId);
     }
@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _fetchUpcomingSavedEvents() async {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final eventProvider = Provider.of<EventProvider>(context, listen: false);
-    final userId = userProvider.user?.id;
+    final userId = userProvider.user?.userDetails.id;
     if (userId != null) {
       await eventProvider.fetchTodayBookmarksByUserId(userId);
     }
@@ -82,6 +82,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final eventProvider = Provider.of<EventProvider>(context);
     final username = userProvider.user?.name ?? '';
+
+    // final hostname = eventProvider.event?.name ?? '';
+    // final hostid = eventProvider.event?.id ?? '';
+    // print("this is the hostname $hostname");
+    // print("this is the hostne $hostid");
+
     HijriDate hijriDate = HijriDate.now();
     String getIslamicMonthName(String urduMonthName) {
       const monthMapping = {
@@ -117,12 +123,14 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Hi, $username',
-                    style: MajlisTextTheme().heading3.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: MajlisColorTheme().darkred,
-                        ),
+                  Flexible(
+                    child: Text(
+                      'Hi, $username',
+                      style: MajlisTextTheme().heading3.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: MajlisColorTheme().darkred,
+                          ),
+                    ),
                   ),
                   InkWell(
                     onTap: () {
@@ -158,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             eventProvider.upcomingsavedEvents!.map((bookmark) {
                           return UpcomingEventCard(
                             title: bookmark.majlisName,
-                            host: username,
+                            host: 'hostname',
                             time: bookmark.time,
                             startsIn: bookmark.date,
                             ontap: () {
@@ -199,9 +207,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         eventProvider.savedEvents!.isNotEmpty
                     ? Column(
                         children: eventProvider.savedEvents!.map((bookmark) {
+                          // print();
                           return SavedEventCard(
                             title: bookmark.event.majlisName,
-                            host: username,
+                            host: bookmark.event.name,
+                            // host: 'hostname',
                             time: bookmark.event.time,
                             startsIn: bookmark.event.date,
                             tags: [

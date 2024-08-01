@@ -29,55 +29,57 @@ class TermsAndUseScreen extends StatelessWidget {
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
-              const CustomTextWidget(
-                text:
-                    'These Terms of Use (“Terms”) apply to all websites, services, software,applications, Content and Majlis Nearby & Majlis Near Me '
-                    '(as defined below)(collectively, the “Services”) provided by Majlis Nearby & Majlis Near Me '
-                    '("MajlisNearby & Majlis Near Me", "we", "us", "our") to you as a user of the Services("You," "Your," or "User").'
-                    ' Please read these Terms carefully. In addition tothese Terms, your access to and use of the Services are governed '
-                    'by the MajlisNearby Privacy Policy, which can be found at “Privacy Policy”, and which isincorporated into '
-                    'these Terms by reference. Please read these Terms and thePrivacy Policy carefully.'
-                    '\n\nThese Terms govern Your use of the Services and constitute a bindingagreement between '
-                    'You and Majlis Nearby and are deemed accepted by Youwhen you access or use the Services. If You do '
-                    'not agree with or accept theseTerms, please do not use the Services. Majlis Nearby reserves the right torevise '
-                    'these Terms at any time, at its sole discretion, by posting an updatedversion to the applicable website, application '
-                    'or other Majlis Nearby property.You should visit this page periodically to review the most current Terms,because they '
-                    'are binding on You. By continuing to access or use the Servicesafter updated Terms have been posted, you agree '
-                    'to be bound by the updatedTerms. The Majlis Nearby Products may have additional terms and conditionsthat apply.'
-                    '\n\nPLEASE READ THE DISPUTE SECTION BELOW CAREFULLY AS IT WILLIMPACT YOUR RIGHTS IN THE EVENT OF A DISPUTE'
-                    ' BETWEEN US, INWHICH CASE ANY SUCH DISPUTE WILL BE RESOLVED THROUGHINDIVIDUAL ARBITRATION ONLY AND NOT IN COURT.'
-                    '\n\nMajlis Nearby reserves the right, without notice and in its sole discretion, '
-                    'torestrict, refuse or terminate Your ability to use the Services, and to limit, '
-                    'blockor prevent access to and use of the Services without any liability to You. ',
-                isSubtextbody: true,
-              ),
-              SizedBoxes.verticalBig,
+          const CustomTextWidget(
+            textAlign: TextAlign.justify,
+            text: 'These Terms of Use (“Terms”) apply to all websites, services, software, applications, Content, and Majlis Nearby & Majlis Near Me '
+                '(as defined below) (collectively, the “Services”) provided by Majlis Nearby & Majlis Near Me '
+                '("MajlisNearby & Majlis Near Me", "we", "us", "our") to you as a user of the Services ("You," "Your," or "User"). '
+                'Please read these Terms carefully. In addition to these Terms, your access to and use of the Services are governed '
+                'by the MajlisNearby Privacy Policy, which can be found at “Privacy Policy”, and which is incorporated into '
+                'these Terms by reference. Please read these Terms and the Privacy Policy carefully.'
+                '\n\nThese Terms govern Your use of the Services and constitute a binding agreement between '
+                'You and Majlis Nearby and are deemed accepted by You when you access or use the Services. If You do '
+                'not agree with or accept these Terms, please do not use the Services. Majlis Nearby reserves the right to revise '
+                'these Terms at any time, at its sole discretion, by posting an updated version to the applicable website, application, '
+                'or other Majlis Nearby property. You should visit this page periodically to review the most current Terms, because they '
+                'are binding on You. By continuing to access or use the Services after updated Terms have been posted, you agree '
+                'to be bound by the updated Terms. The Majlis Nearby Products may have additional terms and conditions that apply.'
+                '\n\nPLEASE READ THE DISPUTE SECTION BELOW CAREFULLY AS IT WILL IMPACT YOUR RIGHTS IN THE EVENT OF A DISPUTE '
+                'BETWEEN US, IN WHICH CASE ANY SUCH DISPUTE WILL BE RESOLVED THROUGH INDIVIDUAL ARBITRATION ONLY AND NOT IN COURT.'
+                '\n\nMajlis Nearby reserves the right, without notice and in its sole discretion, '
+                'to restrict, refuse, or terminate Your ability to use the Services, and to limit, '
+                'block, or prevent access to and use of the Services without any liability to You.',
+            isSubtextbody: true,
+          ),
+          SizedBoxes.verticalBig,
               const CustomTextWidget(
                 text: 'Definitions',
                 isBiggerHeading: true,
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     '“Content” means all content contained on the Website or on our app, '
                     'including all text, images, audio content, videos, designs, graphics, '
                     'information, logos,downloadable content, software, and any other content contained '
-                    'therein andall related patents, copyrights, trademarks, service marks, intellectual '
-                    'propertyand/or other proprietary information of Majlis Nearby.'
+                    'therein and all related patents, copyrights, trademarks, service marks, intellectual '
+                    'property and/or other proprietary information of Majlis Nearby.'
                     '\n\n“Majlis Nearby Product(s)” means and refers to any products, '
-                    'including withoutlimitation any services, purchased from Majlis Nearby or '
-                    'third parties throughthe Website or any Majlis Nearby mobile application.'
+                    'including without limitation any services, purchased from Majlis Nearby or '
+                    'third parties through the Website or any Majlis Nearby mobile application.'
                     '\n\n“Post or Provide” (or any derivative thereof) means to upload, post,'
                     ' transmit,share, store, submit, link to or otherwise make available on the Website.'
                     '\n\n“We,” “Us,” and “Our” mean and refer to Majlis Nearby and its parents,'
                     'subsidiaries or affiliates if any.'
                     '\n\n"You," "Your," or "User" means anyone who downloads our '
                     'app or visits our website, be an individual who uses our services '
-                    'for his/her use or a businessthat downloads or visits our website for its collective use.'
+                    'for his/her use or a business that downloads or visits our website for its collective use.'
                     '\n\n“Website” or “Websites” means any websites, web pages, and any subpages'
                     '(including any mobile websites, web pages and subpages) under MajlisNearby’s control, '
-                    'whether partial or otherwise. This includes, but is not limitedto, Majlis Nearby.com, any '
-                    'subpages, and the website from which these Termswere accessed.',
+                    'whether partial or otherwise. This includes, but is not limited to, Majlis Nearby.com, any '
+                    'subpages, and the website from which these Terms were accessed.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
@@ -87,29 +89,31 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text: 'If You are accessing and accepting these '
                     'Terms on behalf of a company or other legal entity, You represent that '
                     'You have the authority to bind that company or legal entity to these Terms.'
                     ' You also certify that You are legally permitted to use and access the Services '
                     'and take full responsibility for the selection and use of and access to the Services. '
                     'You are responsible for ensuring that all persons who access the Website through Your '
-                    'internetconnection are aware of these Terms and that they comply with them. Thisincludes '
+                    'internet connection are aware of these Terms and that they comply with them. This includes '
                     'any person who is authorized to access Your account via Your login,and any additional logins'
-                    ' associated with Your account. These Terms are voidwhere prohibited by law, and the right to access'
-                    ' the Services is revoked in suchjurisdictions.\n\nYou must be 18 years of age or older and have a valid '
-                    'credit card to purchaseany Majlis Nearby Products on Our Website. If You are under the age of 18,You agree '
-                    'and warrant that You have Your parent or legal guardian’s consentto access Our Website.'
+                    ' associated with Your account. These Terms are void where prohibited by law, and the right to access'
+                    ' the Services is revoked in such jurisdictions.\n\nYou must be 18 years of age or older and have a valid '
+                    'credit card to purchase any Majlis Nearby Products on Our Website. If You are under the age of 18,You agree '
+                    'and warrant that You have Your parent or legal guardian’s consent to access Our Website.'
                     '\n\nSome Services require You to create an account to participate in such Service.'
                     'By creating an account, You represent that (i) You are over the age of 18, (ii)You '
-                    'are responsible for maintaining the confidentiality of Your account andpassword, and (iii) You accept '
+                    'are responsible for maintaining the confidentiality of Your account and password, and (iii) You accept '
                     'responsibility for all activities that occur underYour account, password and any logins associated with '
-                    'Your account. Youhereby represent that all registration information You submit is accurate, currentand '
-                    'complete and that You are solely responsible for the accuracy of suchinformation. You agree to update '
-                    'Your account information to keep it currentand accurate.'
+                    'Your account. You hereby represent that all registration information You submit is accurate, current and '
+                    'complete and that You are solely responsible for the accuracy of such information. You agree to update '
+                    'Your account information to keep it current and accurate.'
                     '\n\nYou agree not to impersonate or misrepresent Your affiliation with any person create aor'
-                    ' entity, including using another person’s username, password or other details, toaccount information, '
-                    'another person’s name or likeness or provide false authorizedunless and only in the circumstance that '
-                    'You have beenlogin associated with another User’s account.\n\n Majlis Nearby reserves the right to accept or refuse Your application for an '
+                    ' entity, including using another person’s username, password or other details, to account information, '
+                    'another person’s name or likeness or provide false authorized unless and only in the circumstance that '
+                    'You have been login associated with another User’s account.\n\n Majlis Nearby reserves the right to accept or refuse Your application for an '
                     'account (in Our absolute and sole discretion).\n\n'
                     'As part of the Services, if you provide us with a mobile telephone number, we '
                     'may send SMS messages to You using a short code text messaging service, for example, '
@@ -133,6 +137,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'You agree and warrant that You will not use the Services in a manner that is illegal '
                     'or otherwise inconsistent with these Terms. In addition, You will not use the Services '
@@ -186,6 +192,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'Customers who purchase Majlis Nearby Products through a Website must be over the age of 18 with '
                     'a valid credit card accepted by Majlis Nearby or other permitted payment method accepted by Majlis Nearby.\n\n'
@@ -231,6 +239,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'We are based in the United States and operate with US dollars as '
                     'Our primary currency. We issue payments in US dollars. If You are purchasing Majlis Nearby '
@@ -246,6 +256,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'You acknowledge that We make no claims or promises regarding any and all tax '
                     'obligations or consequences that may result from Your activities on the Website or use of the Services. '
@@ -272,12 +284,14 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
-                    'We may use Shopify, PayPal, Klarna, Afterpay, Apple Pay, and/or Google Pay to process payments '
+                    'We may use Shopify, PayPal, Klarna, After pay, Apple Pay, and/or Google Pay to process payments '
                     'for our Products or Services (collectively, "Payment Processors") at our discretion. Sending or '
                     'receiving payments for transactions made with or through the Website or Our Services is subject '
                     'to the applicable Payment Processor’s Terms of Service (e.g., "Shopify Terms of Service", "PayPal '
-                    'User Agreement”, “Klarna Terms of Use”, “Afterpay Terms of Use”, “Apple Pay Terms of Use”, and '
+                    'User Agreement”, “Klarna Terms of Use”, “After pay Terms of Use”, “Apple Pay Terms of Use”, and '
                     '“Google Pay Terms of Use”). By agreeing to these terms, continuing to use the Services or purchasing '
                     'Majlis Nearby Products, You agree to the additional terms set forth in the selected Payment Processor’s '
                     'Terms of Service, as the same may be modified from time to time. As a condition of Majlis Nearby enabling '
@@ -293,6 +307,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'You are solely responsible for your interactions with other Users. Majlis Nearby reserves the right, '
                     'but has no obligation, to monitor or mediate disputes between You and other Users.',
@@ -305,6 +321,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'You understand that the Website and software embodied within the Website may include security components '
                     'that permit digital materials to be protected, and that use of these materials is subject to usage rules set '
@@ -320,6 +338,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'If You are a copyright owner or a direct agent thereof and believe that any User submission or other '
                     'Content infringes upon Your copyrights, You may submit a notification pursuant to the Digital Millennium '
@@ -344,7 +364,7 @@ class TermsAndUseScreen extends StatelessWidget {
                     'authorized by the copyright owner, its agent, or the law; and\n'
                     '• a statement that the information in the notification is accurate, and under penalty of perjury, that You '
                     'are authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.\n\n'
-                    'It is Our policy to terminate the account of any User who is the subject of repeated takedown notices.',
+                    'It is Our policy to terminate the account of any User who is the subject of repeated take down notices.',
                 isSubtextbody: true,
               ),
               SizedBoxes.verticalBig,
@@ -354,6 +374,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'Majlis Nearby may offer community features, such as forums, as part of the Services. You must be over the age '
                     'of 18 to participate in any community features. In addition, Majlis Nearby may allow You to submit information '
@@ -389,7 +411,7 @@ class TermsAndUseScreen extends StatelessWidget {
                     'fully sublicensable right to use, reproduce, modify, adapt, publish, translate, create derivative works from, distribute '
                     'and display such User Content throughout the world in any media, including, without limitation, for troubleshooting, '
                     'marketing, product development and any other commercial or non-commercial purpose in Majlis Nearby’s sole discretion, '
-                    'without payment or compensation to You of any kind. You grant Majlis Nearby and Our sublicensees the right to use the '
+                    'without payment or compensation to You of any kind. You grant Majlis Nearby and Our sublicenses the right to use the '
                     'name that You submit in connection with such User Content, if We or they choose to use it.\n\n'
                     'You represent and warrant that (i) You own or otherwise control all of the rights to the User Content that You Post or '
                     'Provide; (ii) that the User Content is accurate; (iii) that use of the User Content You supply does not violate the '
@@ -415,6 +437,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text: 'The Services are protected under patent, copyright, '
                     'trademark, and/or other laws. Subject to Your compliance with the Terms,'
                     ' Majlis Nearby and/or its licensors provide You with a limited, non-exclusive,'
@@ -438,6 +462,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'To use a Majlis Nearby mobile application (the “Mobile Apps”)'
                     ' You must have a mobile device that is compatible with the Mobile Apps. Majlis Nearby does not warrant that the Mobile Apps will be compatible with Your mobile device. Majlis Nearby, hereby grants You a non-exclusive, non-transferable, revocable license to use a compiled code copy of the Mobile Apps for one Majlis Nearby account on one mobile device owned or leased solely by You, for Your personal use. You acknowledge that Majlis Nearby may from time to time issue upgraded versions of the Mobile Apps, and may automatically electronically upgrade the version of the Mobile Apps that You are using on your mobile device. You consent to such automatic upgrading on Your mobile device and agree that these Terms will '
@@ -456,6 +482,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'YOU ACKNOWLEDGE AND AGREE THAT, TO THE FULLEST EXTENT PERMITTED BY LAW, THE ENTIRE RISK OF USING THE SERVICES REMAINS WITH YOU AND IN NO EVENT SHALL Majlis Nearby BE LIABLE FOR ANY DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DIRECT, INDIRECT, SPECIAL, INCIDENTAL AND CONSEQUENTIAL DAMAGES, LOST PROFITS, OR DAMAGES RESULTING FROM LOST DATA, LOST PROFITS, LOST EMPLOYMENT OPPORTUNITY OR BUSINESS INTERRUPTION, OR FOR ANY DAMAGES TO PROPERTY OF ANY KIND OR FOR PERSONAL OR BODILY INJURY OR EMOTIONAL DISTRESS) RESULTING FROM THE USE OR INABILITY TO USE THE SERVICES OR THE Majlis Nearby PRODUCTS, WHETHER BASED ON CONTRACT, WARRANTY, TORT (INCLUDING NEGLIGENCE), OR ANY OTHER LEGAL THEORY, AND WHETHER OR NOT Majlis Nearby IS ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, EVEN IF A LIMITED REMEDY SET FORTH HEREIN IS FOUND TO HAVE FAILED ITS ESSENTIAL PURPOSE.\n\n'
                     'IN NO EVENT WILL Majlis Nearby’s AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THESE TERMS OR FROM THE USE OF OR INABILITY TO USE THE SERVICES OR Majlis Nearby PRODUCTS EXCEED THE AMOUNTS YOU HAVE PAID TO Majlis Nearby FOR USE OF THE SERVICES AND THE AMOUNTS YOU PAID FOR THE Majlis Nearby PRODUCTS. THE LIMITATIONS OF DAMAGES SET FORTH ABOVE ARE FUNDAMENTAL ELEMENTS OF THE BASIS OF THE BARGAIN BETWEEN Majlis Nearby AND YOU. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR LIMITATION OF LIABILITY FOR CONSEQUENTIAL OR INCIDENTAL DAMAGES, SO THE ABOVE LIMITATION MAY NOT APPLY TO YOU.\n\n'
@@ -469,6 +497,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'subsidiaries, affiliates, and their respective officers, directors, successors, subsidiaries, contractors, technology providers, advertisers, employees and agents, from and against any claims, actions, losses, costs, liability or demands, including without limitation reasonable legal and accounting fees, alleging or resulting from (i) Your use of the Services, (ii) Your breach of these Terms, including Your representations and warranties herein or (iii) Your violation of any applicable laws.\n\n'
                     'Majlis Nearby reserves the right, at Your expense, to assume the exclusive defense and control of any matter for which You are required to indemnify Us and You agree to cooperate with Our defense of these claims. You agree not to settle any matter without the prior written consent of Majlis Nearby. Majlis Nearby will use reasonable efforts to notify You of any such claim, action or proceeding upon becoming aware of it.',
@@ -481,6 +511,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'These Terms will remain in full force and effect while You are a User of the Services. Majlis Nearby reserves the right, at its sole discretion, to pursue all of its legal remedies, including but not limited to suspending, disabling or terminating Your account and/or Your access to and ability to use the Services and/or any other services provided to You by Majlis Nearby, at any time for any or no reason and without any notice. Even after You are no longer a User of the Services, the provisions of these Terms will remain in effect.\n\n'
                     'You may terminate this Agreement at any time by ceasing all use of the Services. All sections which by their nature should survive the expiration or termination of this Agreement shall continue in full force and effect subsequent to and notwithstanding the expiration or termination of this Agreement.',
@@ -493,6 +525,8 @@ class TermsAndUseScreen extends StatelessWidget {
               ),
               SizedBoxes.verticalBig,
               const CustomTextWidget(
+                textAlign: TextAlign.justify,
+
                 text:
                     'Privacy: See Our Privacy Policy for information and notices concerning Majlis Nearby’s collection and use of Your personal information.\n\n'
                     'Removal of Your Information: If You believe Your name and/or other personally identifiable information have been used on Our Website without Your permission and You would like to have such information removed, please send Us a request by email at support@MajlisNearby.com.\n\n'

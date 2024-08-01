@@ -26,7 +26,7 @@ class _AccountDetailsUserinfoScreenState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final userProvider = Provider.of<UserProvider>(context, listen: false);
-      userProvider.getUserData(userProvider.user!.id);
+      userProvider.getUserData(userProvider.user!.userDetails.id);
     });
   }
 

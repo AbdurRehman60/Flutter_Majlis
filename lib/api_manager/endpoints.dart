@@ -41,7 +41,7 @@ class Endpoints {
 
   static String myMajlis(String userId) => '/api/events/user/$userId';
 
-  static String updateEvent(String Id) => '/api/events/$Id';
+  static String updateEvent(String userid) => '/api/events/$userid';
   static String deleteEvent(String Id) => '/api/events/$Id';
 
 

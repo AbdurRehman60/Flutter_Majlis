@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 class UpdateEvent {
   final String majlisName;
   final String id;
@@ -10,7 +12,8 @@ class UpdateEvent {
   final String address;
   final String mapCoordinates;
   final String? flyerLink;
-  final String? userid;
+  final String userId;
+  final String name;
   final String country;
   final String city;
   final String state;
@@ -18,7 +21,8 @@ class UpdateEvent {
   UpdateEvent({
     required this.majlisName,
     required this.id,
-    this.userid,
+    required this.userId,
+    required this.name,
     required this.date,
     required this.time,
     required this.maulanaName,
@@ -46,7 +50,8 @@ class UpdateEvent {
       'address': address,
       'mapCoordinates': mapCoordinates,
       'flyerLink': flyerLink,
-      'userid': userid,
+      'name': name,
+      'userId': userId,
       'country': country,
       'city': city,
       'state': state,
@@ -54,10 +59,28 @@ class UpdateEvent {
   }
 
   factory UpdateEvent.fromJson(Map<String, dynamic> json) {
+    final user = json['user'];
+    String userId = '';
+    String userName = '';
+
+    if (user is Map<String, dynamic>) {
+      if (user['id'] is Map<String, dynamic>) {
+        userId = user['id']['_id'] as String? ?? '';
+      } else if (user['id'] is String) {
+        userId = user['id'];
+      }
+      userName = user['name'] as String? ?? '';
+    } else if (user is String) {
+      userId = user;
+      userName = '';
+    } else {
+      log('Unexpected type for user: ${user.runtimeType}');
+    }
     return UpdateEvent(
       majlisName: json['majlisName'] ?? "",
       id: json['_id'] ?? '',
-      userid: json['userid'] ?? '',
+      userId: userId,
+      name: userName,
       date: json['date'] ?? '',
       time: json['time'] ?? '',
       maulanaName: json['maulanaName'] ?? '',

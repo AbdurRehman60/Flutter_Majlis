@@ -645,7 +645,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
     if (_formKey.currentState?.validate() ?? false) {
       final userProvider = Provider.of<UserProvider>(context, listen: false);
       final eventProvider = Provider.of<EventProvider>(context, listen: false);
-
+      final username = userProvider.user?.name ?? '';
       final event = Event(
         majlisName: majlisNameController.text,
         date: dateController.text,
@@ -654,7 +654,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         gender: selectedGender!,
         language: selectedLanguage!,
         address: addressController.text,
-        userId: userProvider.user?.id ?? '',
+        userId: userProvider.user?.userDetails.id ?? '',
         status: 'In Review',
         mapCoordinates: selectedLocation != null
             ? '${selectedLocation!.latitude},${selectedLocation!.longitude}'
@@ -663,6 +663,8 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         country: 'CountryName',
         city: 'CityName',
         state: 'StateName',
+        name: username,
+        id: userProvider.user?.userDetails.id ?? '' ,
       );
 
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';

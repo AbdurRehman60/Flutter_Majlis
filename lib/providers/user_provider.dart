@@ -61,7 +61,7 @@ class UserProvider extends ChangeNotifier {
       }
       if (response.statusCode == 200) {
         await SharedPrefsHelper.clearLoginStatus();
-        _user = null; // Clear user data
+        _user = null;
         _status = 'verified';
         _message = 'Logout successfully';
         if (kDebugMode) {
@@ -99,8 +99,7 @@ class UserProvider extends ChangeNotifier {
         _status = 'otp_sent';
         _message = 'OTP sent to your email. Please verify.';
         _id = User(
-          id: response.data['userId'] as String,
-          email: email,
+          userDetails: UserDetails(response.data['userId'] as String),          email: email,
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
         );

@@ -223,7 +223,7 @@ class _OnboardingFormLastState extends State<OnboardingFormLast> {
                     };
 
                     await userProvider.updateUser(
-                        currentUser!.id, updatedUserData);
+                        currentUser!.userDetails.id, updatedUserData);
 
                     if (userProvider.status == 'success') {
                       Navigator.push(
