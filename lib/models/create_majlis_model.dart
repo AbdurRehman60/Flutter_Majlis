@@ -4,7 +4,7 @@ import 'dart:developer';
 
 class Event {
   final String majlisName;
-  final String? id;
+  final String id;
   final String date;
   final String time;
   final String maulanaName;
@@ -26,7 +26,7 @@ class Event {
     required this.userId,
     required this.name,
     required this.majlisName,
-    this.id,
+    required this.id,
     required this.date,
     required this.time,
     required this.maulanaName,
@@ -71,7 +71,7 @@ class Event {
       majlisName: json['majlisName'] as String? ?? '',
       userId: userId,
       name: userName,
-      id: json['_id'] as String?,
+      id: json['_id'] as String,
       date: json['date'] as String? ?? '',
       time: json['time'] as String? ?? '',
       maulanaName: json['maulanaName'] as String? ?? '',
@@ -157,9 +157,11 @@ class Bookmark {
   }
 }
 
+// File path: lib/models/create_majlis_model.dart
 class UpcomingSavedBookmark {
   final String id;
   final String userId;
+  final String name;
   final String maulanaName;
   final String majlisName;
   final String time;
@@ -172,6 +174,7 @@ class UpcomingSavedBookmark {
   UpcomingSavedBookmark({
     required this.id,
     required this.userId,
+    required this.name,
     required this.majlisName,
     required this.date,
     required this.time,
@@ -187,9 +190,23 @@ class UpcomingSavedBookmark {
       throw ArgumentError('Invalid JSON data for Bookmark');
     }
 
+    final user = json['user'];
+    String userId = '';
+    String userName = '';
+
+    if (user is Map<String, dynamic>) {
+      userId = user['_id'] as String? ?? '';
+      userName = user['name'] as String? ?? '';
+    } else if (user is String) {
+      userId = user;
+    } else {
+      throw ArgumentError('Unexpected type for user: ${user.runtimeType}');
+    }
+
     return UpcomingSavedBookmark(
       id: json['_id'] as String? ?? '',
-      userId: json['user'] as String? ?? '',
+      userId: userId,
+      name: userName,
       date: json['date'] as String? ?? '',
       time: json['time'] as String? ?? '',
       language: json['language'] as String? ?? '',
@@ -204,15 +221,22 @@ class UpcomingSavedBookmark {
   Map<String, dynamic> toJson() {
     return {
       '_id': id,
-      'user': userId,
+      'user': {
+        '_id': userId,
+        'name': name,
+      },
       'date': date,
       'time': time,
       'maulanaName': maulanaName,
       'language': language,
       'gender': gender,
       'address': address,
-      'majslisName': majlisName,
+      'majlisName': majlisName,
       'flyerLink': flyerLink,
     };
   }
 }
+
+
+
+

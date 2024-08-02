@@ -166,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             eventProvider.upcomingsavedEvents!.map((bookmark) {
                           return UpcomingEventCard(
                             title: bookmark.majlisName,
-                            host: 'hostname',
+                            host: bookmark.name,
                             time: bookmark.time,
                             startsIn: bookmark.date,
                             ontap: () {
@@ -231,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       maulanaName: bookmark.event.maulanaName,
                                       address: bookmark.event.address,
                                       flyerLink: bookmark.event.flyerLink,
-                                      eventid: bookmark.id,
+                                      eventid: bookmark.event.id,
                                     );
                                   },
                                 ),

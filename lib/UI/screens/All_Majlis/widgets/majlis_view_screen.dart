@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
@@ -52,6 +52,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
   @override
   void initState() {
     super.initState();
+    print("Navigated to MajlisViewScreen with eventid: ${widget.eventid}");
     _checkIfBookmarked();
   }
 
@@ -61,11 +62,18 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
 
     if (userId.isNotEmpty) {
       await fetchBookmarksByUserId(userId);
-      bool isEventBookmarked = _savedEvents.any((bookmark) => bookmark.event.id == widget.eventid);
+      print("_savedEvents: $_savedEvents");
+      bool isEventBookmarked = _savedEvents.any((bookmark) {
+        print("Checking eventid: ${bookmark.event.id} against ${widget.eventid}");
+        return bookmark.event.id == widget.eventid;
+      });
       setState(() {
         isBookmarked = isEventBookmarked;
         if (isEventBookmarked) {
           bookmarkId = _savedEvents.firstWhere((bookmark) => bookmark.event.id == widget.eventid).id;
+          print("Event is bookmarked with bookmarkId: $bookmarkId");
+        } else {
+          print("Event is not bookmarked.");
         }
       });
     }
@@ -83,6 +91,7 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
           setState(() {
             _savedEvents = _savedEvents;
           });
+          print("Fetched saved events successfully.");
         } else {
           throw Exception('Unexpected response format: data is not a list');
         }
@@ -90,20 +99,9 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
         throw Exception('Failed to fetch saved events: unexpected response format');
       }
     } catch (error) {
-      if (error is DioException) {
-        debugPrint('*** DioError ***');
-        debugPrint('uri: ${error.requestOptions.uri}');
-        debugPrint('statusCode: ${error.response?.statusCode}');
-        debugPrint('headers: ${error.response?.headers}');
-        debugPrint('data: ${error.response?.data}');
-      } else {
-        debugPrint('*** Unknown Error ***');
-        debugPrint(error.toString());
-      }
-      rethrow;
+      print('Error fetching saved events: $error');
     }
   }
-
   String _formatDate(String date) {
     final DateTime parsedDate = DateTime.parse(date);
     final DateFormat formatter = DateFormat('dd MMM yyyy');
@@ -287,38 +285,19 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print("Building MajlisViewScreen with isBookmarked: $isBookmarked");
     final formattedDate = _formatDate(widget.date);
     final userProvider = Provider.of<UserProvider>(context);
     final String userId = userProvider.user?.userDetails.id ?? '';
 
     return Scaffold(
-      backgroundColor: MajlisColorTheme().tracesofember,
       appBar: AppBar(
-        backgroundColor: MajlisColorTheme().tracesofember,
-        elevation: 0,
         actions: [
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: MajlisColorTheme().white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.5),
-                    spreadRadius: 2,
-                    blurRadius: 4,
-                    offset: const Offset(0, 2), // changes position of shadow
-                  ),
-                ],
-              ),
-              child: IconButton(
-                onPressed: _toggleBookmark,
-                icon: isBookmarked
-                    ? Icon(Icons.bookmark, color: MajlisColorTheme().darkred)
-                    : Icon(Icons.bookmark_border, color: MajlisColorTheme().darkred),
-              ),
-            ),
+          IconButton(
+            onPressed: _toggleBookmark,
+            icon: isBookmarked
+                ? Icon(Icons.bookmark, color: MajlisColorTheme().darkred)
+                : Icon(Icons.bookmark_border, color: MajlisColorTheme().darkred),
           ),
         ],
         title: Text(
@@ -427,25 +406,26 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                     ],
                   ),
                   SizedBoxes.horizontalExtrasbigGargangua,
-                  Column(
-                    children: [
-                      Text(
-                        "Time",
-                        style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: MajlisColorTheme().darkred,
+                  if (MediaQuery.of(context).size.width > 600)
+                    Column(
+                      children: [
+                        Text(
+                          "Time",
+                          style: MajlisTextTheme().heading6.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: MajlisColorTheme().darkred,
+                          ),
                         ),
-                      ),
-                      SizedBoxes.vertical10Px,
-                      Text(
-                        widget.time,
-                        style: MajlisTextTheme().heading6.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().black,
+                        SizedBoxes.vertical10Px,
+                        Text(
+                          widget.time,
+                          style: MajlisTextTheme().heading6.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: MajlisColorTheme().black,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
               SizedBoxes.verticalBig,

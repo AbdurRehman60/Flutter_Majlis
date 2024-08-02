@@ -374,9 +374,9 @@ Event? get  event => _event;
           _upcomingsavedEvents = dataList
               .where((json) => json != null && json is Map<String, dynamic>)
               .map((json) =>
-                  UpcomingSavedBookmark.fromJson(json as Map<String, dynamic>))
+              UpcomingSavedBookmark.fromJson(json as Map<String, dynamic>))
               .toList();
-          print("this is the $_upcomingsavedEvents");
+          print("these ARE THE UPCOMING SAVED $dataList");
           notifyListeners();
         } else {
           throw Exception('Unexpected response format: data is not a list');

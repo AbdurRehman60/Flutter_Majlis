@@ -631,7 +631,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
 
   Future<void> _pickImages() async {
     List<Media>? pickedImages = await ImagesPicker.pick(
-      count: 5,
+      count: 1,
       pickType: PickType.image,
     );
     if (pickedImages != null) {
@@ -667,6 +667,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
         id: userProvider.user?.userDetails.id ?? '' ,
       );
 
+      print(timeController.text);
       String flyerLink = images?.isNotEmpty == true ? images!.first!.path : '';
 
       eventProvider.createEvent(event, flyerLink).then((_) {
