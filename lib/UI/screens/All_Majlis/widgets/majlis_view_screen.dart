@@ -406,8 +406,8 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                     ],
                   ),
                   SizedBoxes.horizontalExtrasbigGargangua,
-                  if (MediaQuery.of(context).size.width > 600)
-                    Column(
+                  Expanded(
+                    child: Column(
                       children: [
                         Text(
                           "Time",
@@ -423,9 +423,11 @@ class _MajlisViewScreenState extends State<MajlisViewScreen> {
                             fontWeight: FontWeight.w500,
                             color: MajlisColorTheme().black,
                           ),
+                          textAlign: MediaQuery.of(context).size.width < 600 ? TextAlign.right : TextAlign.left, // Add this line
                         ),
                       ],
                     ),
+                  ),
                 ],
               ),
               SizedBoxes.verticalBig,
