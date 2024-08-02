@@ -1,9 +1,64 @@
-// ignore_for_file: unused_local_variable, library_private_types_in_public_api
-
+// filter_provider.dart
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:majlisapp/providers/creat_majlis_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:majlisapp/constants/constants_export.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../constants/color_theme.dart';
+import '../../../../constants/sized_box.dart';
+import '../../../../constants/text_theme.dart';
+import '../../../../providers/creat_majlis_provider.dart';
+
+class FilterProvider with ChangeNotifier {
+  List<String> selectedTimes = [];
+  List<String> selectedDates = [];
+  List<String> selectedLanguages = [];
+  List<String> selectedGenders = [];
+  String? selectedLocation;
+  String? selectedMaulana;
+
+  void setSelectedTimes(List<String> times) {
+    selectedTimes = times;
+    notifyListeners();
+  }
+
+  void setSelectedDates(List<String> dates) {
+    selectedDates = dates;
+    notifyListeners();
+  }
+
+  void setSelectedLanguages(List<String> languages) {
+    selectedLanguages = languages;
+    notifyListeners();
+  }
+
+  void setSelectedGenders(List<String> genders) {
+    selectedGenders = genders;
+    notifyListeners();
+  }
+
+  void setSelectedLocation(String? location) {
+    selectedLocation = location;
+    notifyListeners();
+  }
+
+  void setSelectedMaulana(String? maulana) {
+    selectedMaulana = maulana;
+    notifyListeners();
+  }
+
+  void clearFilters() {
+    selectedTimes.clear();
+    selectedDates.clear();
+    selectedLanguages.clear();
+    selectedGenders.clear();
+    selectedLocation = null;
+    selectedMaulana = null;
+    notifyListeners();
+  }
+}
+
+
 
 class FilterBottomSheet extends StatefulWidget {
   const FilterBottomSheet({super.key});
@@ -14,46 +69,45 @@ class FilterBottomSheet extends StatefulWidget {
 
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
   final TextEditingController _dateController = TextEditingController();
-  List<String> selectedTimes = [];
-  List<String> selectedDates = [];
-  List<String> selectedLanguages = [];
-  List<String> selectedGenders = [];
-  String? selectedLocation;
-  String? selectedMaulana;
+
+  @override
+  void initState() {
+    super.initState();
+    final filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    if (filterProvider.selectedDates.contains('Specific Date')) {
+      _dateController.text = filterProvider.selectedDates.last;
+    }
+  }
 
   void _applyFilters() {
+    final filterProvider = Provider.of<FilterProvider>(context, listen: false);
     if (_dateController.text.isNotEmpty &&
-        selectedDates.contains('Specific Date')) {
-      selectedDates.removeWhere((date) => date == 'Specific Date');
-      selectedDates.add(_dateController.text);
+        filterProvider.selectedDates.contains('Specific Date')) {
+      filterProvider.selectedDates
+          .removeWhere((date) => date == 'Specific Date');
+      filterProvider.selectedDates.add(_dateController.text);
     }
-    final filters = {
-      'time': selectedTimes.isEmpty ? '' : selectedTimes.join(','),
-      'date': selectedDates.isEmpty ? '' : selectedDates.join(','),
-      'language': selectedLanguages.isEmpty ? '' : selectedLanguages.join(','),
-      'gender': selectedGenders.isEmpty ? '' : selectedGenders.join(','),
-      'maulanaName': selectedMaulana ?? '',
-    };
-    Provider.of<EventProvider>(context, listen: false)
-        .applyfilterEvents(filters);
+
+    Provider.of<EventProvider>(context, listen: false).applyfilterEvents({
+      'time': filterProvider.selectedTimes.join(','),
+      'date': filterProvider.selectedDates.join(','),
+      'language': filterProvider.selectedLanguages.join(','),
+      'gender': filterProvider.selectedGenders.join(','),
+      'maulanaName': filterProvider.selectedMaulana ?? '',
+    });
+
     Navigator.pop(context);
   }
 
   void _clearFilters() {
-    setState(() {
-      selectedTimes.clear();
-      selectedDates.clear();
-      selectedLanguages = [];
-      selectedGenders = [];
-      _dateController.clear();
-      selectedMaulana = null;
-    });
+    Provider.of<FilterProvider>(context, listen: false).clearFilters();
+    _dateController.clear();
     Provider.of<EventProvider>(context, listen: false).clearFilters();
   }
 
   @override
   Widget build(BuildContext context) {
-    final eventProvider = Provider.of<EventProvider>(context, listen: false);
+    final filterProvider = Provider.of<FilterProvider>(context);
 
     return Container(
       padding: const EdgeInsets.all(25.0),
@@ -64,17 +118,17 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             Text(
               'Filters',
               style: MajlisTextTheme().heading2.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: MajlisColorTheme().darkred,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
             ),
             SizedBoxes.verticalTiny,
             Text(
               'Select one or two tags to filter Majalis.',
               style: MajlisTextTheme().heading6.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: MajlisColorTheme().darkred,
-                  ),
+                fontWeight: FontWeight.w500,
+                color: MajlisColorTheme().darkred,
+              ),
             ),
             SizedBoxes.vertical15Px,
             InkWell(
@@ -95,9 +149,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       child: Text(
                         'Remove Filters',
                         style: MajlisTextTheme().heading7.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: MajlisColorTheme().white,
-                            ),
+                          fontWeight: FontWeight.w500,
+                          color: MajlisColorTheme().white,
+                        ),
                       ),
                     ),
                   ),
@@ -114,10 +168,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               ),
             ),
             const SizedBox(height: 16),
-            _buildTimeFilter(),
-            _buildLanguageFilter(),
-            _buildGenderFilter(),
-            _buildDateFilter(),
+            _buildTimeFilter(filterProvider),
+            _buildLanguageFilter(filterProvider),
+            _buildGenderFilter(filterProvider),
+            _buildDateFilter(filterProvider),
             const SizedBox(height: 20),
             Center(
               child: ElevatedButton(
@@ -142,16 +196,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     );
   }
 
-  Widget _buildTimeFilter() {
+  Widget _buildTimeFilter(FilterProvider filterProvider) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Time',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Wrap(
           spacing: 8.0,
@@ -161,13 +215,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Checkbox(
-                  value: selectedTimes.contains(option),
+                  value: filterProvider.selectedTimes.contains(option),
                   onChanged: (isSelected) {
                     setState(() {
                       if (isSelected!) {
-                        selectedTimes.add(option);
+                        filterProvider.selectedTimes.add(option);
                       } else {
-                        selectedTimes.remove(option);
+                        filterProvider.selectedTimes.remove(option);
                       }
                     });
                   },
@@ -187,16 +241,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     );
   }
 
-  Widget _buildLanguageFilter() {
+  Widget _buildLanguageFilter(FilterProvider filterProvider) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Languages',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Wrap(
           spacing: 8.0,
@@ -206,13 +260,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Checkbox(
-                  value: selectedLanguages.contains(option),
+                  value: filterProvider.selectedLanguages.contains(option),
                   onChanged: (isSelected) {
                     setState(() {
                       if (isSelected!) {
-                        selectedLanguages.add(option);
+                        filterProvider.selectedLanguages.add(option);
                       } else {
-                        selectedLanguages.remove(option);
+                        filterProvider.selectedLanguages.remove(option);
                       }
                     });
                   },
@@ -232,16 +286,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     );
   }
 
-  Widget _buildGenderFilter() {
+  Widget _buildGenderFilter(FilterProvider filterProvider) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Gender',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Wrap(
           spacing: 8.0,
@@ -251,13 +305,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Checkbox(
-                  value: selectedGenders.contains(option),
+                  value: filterProvider.selectedGenders.contains(option),
                   onChanged: (isSelected) {
                     setState(() {
                       if (isSelected!) {
-                        selectedGenders.add(option);
+                        filterProvider.selectedGenders.add(option);
                       } else {
-                        selectedGenders.remove(option);
+                        filterProvider.selectedGenders.remove(option);
                       }
                     });
                   },
@@ -277,16 +331,16 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     );
   }
 
-  Widget _buildDateFilter() {
+  Widget _buildDateFilter(FilterProvider filterProvider) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Date',
           style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+            fontWeight: FontWeight.w700,
+            color: MajlisColorTheme().darkred,
+          ),
         ),
         Wrap(
           spacing: 8.0,
@@ -296,13 +350,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Checkbox(
-                  value: selectedDates.contains(option),
+                  value: filterProvider.selectedDates.contains(option),
                   onChanged: (isSelected) {
                     setState(() {
                       if (isSelected!) {
-                        selectedDates.add(option);
+                        filterProvider.selectedDates.add(option);
                       } else {
-                        selectedDates.remove(option);
+                        filterProvider.selectedDates.remove(option);
                       }
                     });
                   },
@@ -322,13 +376,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Checkbox(
-              value: selectedDates.contains('Tomorrow'),
+              value: filterProvider.selectedDates.contains('Tomorrow'),
               onChanged: (isSelected) {
                 setState(() {
                   if (isSelected!) {
-                    selectedDates.add('Tomorrow');
+                    filterProvider.selectedDates.add('Tomorrow');
                   } else {
-                    selectedDates.remove('Tomorrow');
+                    filterProvider.selectedDates.remove('Tomorrow');
                   }
                 });
               },
@@ -342,13 +396,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             ),
             SizedBoxes.horizontal15Px,
             Checkbox(
-              value: selectedDates.contains('Specific Date'),
+              value: filterProvider.selectedDates.contains('Specific Date'),
               onChanged: (isSelected) {
                 setState(() {
                   if (isSelected!) {
-                    selectedDates.add('Specific Date');
+                    filterProvider.selectedDates.add('Specific Date');
                   } else {
-                    selectedDates.remove('Specific Date');
+                    filterProvider.selectedDates.remove('Specific Date');
                     _dateController.clear();
                   }
                 });
@@ -383,9 +437,12 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                         setState(() {
                           _dateController.text =
                               DateFormat('yyyy-MM-dd').format(picked);
-                          if (selectedDates.contains('Specific Date')) {
-                            selectedDates.remove('Specific Date');
-                            selectedDates.add(_dateController.text);
+                          if (filterProvider.selectedDates
+                              .contains('Specific Date')) {
+                            filterProvider.selectedDates
+                                .remove('Specific Date');
+                            filterProvider.selectedDates
+                                .add(_dateController.text);
                           }
                         });
                       }

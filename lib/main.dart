@@ -7,6 +7,8 @@ import 'package:majlisapp/providers/save_majlis_provider.dart';
 import 'package:majlisapp/providers/user_provider.dart';
 import 'package:provider/provider.dart';
 
+import 'UI/screens/All_Majlis/widgets/bottom_model_sheet.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -21,6 +23,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => EventProvider()),
         ChangeNotifierProvider(create: (_) => SavedProvider()),
+        ChangeNotifierProvider(create: (_) => FilterProvider()),
       ],
       child: MaterialApp(
           routes: {
