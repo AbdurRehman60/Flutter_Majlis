@@ -668,7 +668,9 @@ class _SubmitEditedMajlisState extends State<SubmitEditedMajlis> {
     if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
         selectedTime = pickedTime;
-        timeController.text = pickedTime.format(context);
+        final int hour = pickedTime.hour;
+        final int minute = pickedTime.minute;
+        timeController.text = '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
       });
     }
   }

@@ -624,11 +624,12 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
     if (pickedTime != null && pickedTime != selectedTime) {
       setState(() {
         selectedTime = pickedTime;
-        timeController.text = pickedTime.format(context);
+        final int hour = pickedTime.hour;
+        final int minute = pickedTime.minute;
+        timeController.text = '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
       });
     }
   }
-
   Future<void> _pickImages() async {
     List<Media>? pickedImages = await ImagesPicker.pick(
       count: 1,
