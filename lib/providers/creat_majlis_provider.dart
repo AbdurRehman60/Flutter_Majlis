@@ -297,13 +297,16 @@ Event? get  event => _event;
     try {
       print('Applying filter events with query parameters: $queryParams');
       String queryString = Uri(queryParameters: queryParams).query;
+      String fullUrl =
+          'https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString';
       print('Query string: $queryString');
+      print('Full URL: $fullUrl');
 
-      final response = await Dio().get(
-          'https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString');
+      final response = await Dio().get(fullUrl);
       print('Response received: ${response.data}');
 
       if (response.statusCode == 200) {
+        print("this is the apply filter $response");
         final responseData = response.data as Map<String, dynamic>;
 
         print('Response status code: ${responseData['statusCode']}');

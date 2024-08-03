@@ -81,6 +81,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
   void _applyFilters() {
     final filterProvider = Provider.of<FilterProvider>(context, listen: false);
+
     if (_dateController.text.isNotEmpty &&
         filterProvider.selectedDates.contains('Specific Date')) {
       filterProvider.selectedDates
@@ -88,16 +89,38 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       filterProvider.selectedDates.add(_dateController.text);
     }
 
-    Provider.of<EventProvider>(context, listen: false).applyfilterEvents({
-      'time': filterProvider.selectedTimes.join(','),
-      'date': filterProvider.selectedDates.join(','),
-      'language': filterProvider.selectedLanguages.join(','),
-      'gender': filterProvider.selectedGenders.join(','),
-      'maulanaName': filterProvider.selectedMaulana ?? '',
+    final filters = <String, String>{};
+
+    // Add selected times
+    filterProvider.selectedTimes.asMap().forEach((index, time) {
+      filters['time[$index]'] = time;
     });
+
+    // Add selected dates
+    filterProvider.selectedDates.asMap().forEach((index, date) {
+      filters['date[$index]'] = date;
+    });
+
+    // Add selected languages
+    filterProvider.selectedLanguages.asMap().forEach((index, language) {
+      filters['language[$index]'] = language;
+    });
+
+    // Add selected genders
+    filterProvider.selectedGenders.asMap().forEach((index, gender) {
+      filters['gender[$index]'] = gender;
+    });
+
+    // Add Maulana name
+    if (filterProvider.selectedMaulana != null && filterProvider.selectedMaulana!.isNotEmpty) {
+      filters['maulanaName'] = filterProvider.selectedMaulana!;
+    }
+
+    Provider.of<EventProvider>(context, listen: false).applyfilterEvents(filters);
 
     Navigator.pop(context);
   }
+
 
   void _clearFilters() {
     Provider.of<FilterProvider>(context, listen: false).clearFilters();

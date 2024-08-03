@@ -690,7 +690,7 @@ class _CreatMajlisScreenState extends State<CreatMajlisScreen> {
                   SizedBoxes.verticalMedium,
                   const Center(
                     child: Text(
-                      'Successfully \n Event Creat',
+                      'Successfully \n Event Created',
                       style: TextStyle(
                         fontFamily: 'Satoshi',
                         fontWeight: FontWeight.w900,
