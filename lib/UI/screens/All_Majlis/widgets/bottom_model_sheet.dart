@@ -58,8 +58,6 @@ class FilterProvider with ChangeNotifier {
   }
 }
 
-
-
 class FilterBottomSheet extends StatefulWidget {
   const FilterBottomSheet({super.key});
 
@@ -92,24 +90,24 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     final filters = <String, String>{};
 
     // Add selected times
-    filterProvider.selectedTimes.asMap().forEach((index, time) {
-      filters['time[$index]'] = time;
-    });
+    if (filterProvider.selectedTimes.isNotEmpty) {
+      filters['time'] = filterProvider.selectedTimes.join(',');
+    }
 
     // Add selected dates
-    filterProvider.selectedDates.asMap().forEach((index, date) {
-      filters['date[$index]'] = date;
-    });
+    if (filterProvider.selectedDates.isNotEmpty) {
+      filters['date'] = filterProvider.selectedDates.join(',');
+    }
 
     // Add selected languages
-    filterProvider.selectedLanguages.asMap().forEach((index, language) {
-      filters['language[$index]'] = language;
-    });
+    if (filterProvider.selectedLanguages.isNotEmpty) {
+      filters['language'] = filterProvider.selectedLanguages.join(',');
+    }
 
     // Add selected genders
-    filterProvider.selectedGenders.asMap().forEach((index, gender) {
-      filters['gender[$index]'] = gender;
-    });
+    if (filterProvider.selectedGenders.isNotEmpty) {
+      filters['gender'] = filterProvider.selectedGenders.join(',');
+    }
 
     // Add Maulana name
     if (filterProvider.selectedMaulana != null && filterProvider.selectedMaulana!.isNotEmpty) {
@@ -120,7 +118,6 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
     Navigator.pop(context);
   }
-
 
   void _clearFilters() {
     Provider.of<FilterProvider>(context, listen: false).clearFilters();
