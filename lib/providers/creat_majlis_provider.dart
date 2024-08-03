@@ -293,12 +293,20 @@ Event? get  event => _event;
     }
   }
 
-  Future<void> applyfilterEvents(Map<String, String> queryParams) async {
+  Future<void> applyfilterEvents(Map<String, List<String>> queryParams) async {
     try {
       print('Applying filter events with query parameters: $queryParams');
-      String queryString = Uri(queryParameters: queryParams).query;
-      String fullUrl =
-          'https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString';
+
+      // Manually construct the query string
+      List<String> queryStringParts = [];
+      queryParams.forEach((key, values) {
+        for (var value in values) {
+          queryStringParts.add('$key=${Uri.encodeComponent(value)}');
+        }
+      });
+      String queryString = queryStringParts.join('&');
+      String fullUrl = 'https://buildd-majlis-nearby-backend.vercel.app/api/events/filter?$queryString';
+
       print('Query string: $queryString');
       print('Full URL: $fullUrl');
 
@@ -306,11 +314,7 @@ Event? get  event => _event;
       print('Response received: ${response.data}');
 
       if (response.statusCode == 200) {
-        print("this is the apply filter $response");
         final responseData = response.data as Map<String, dynamic>;
-
-        print('Response status code: ${responseData['statusCode']}');
-        print('Response data: ${responseData['data']}');
 
         if (responseData['statusCode'] == 200) {
           _filteredEvents = (responseData['data'] as List<dynamic>)
@@ -318,8 +322,7 @@ Event? get  event => _event;
               .toList();
           notifyListeners();
         } else {
-          print(
-              'Failed to load events, status code: ${responseData['statusCode']}');
+          print('Failed to load events, status code: ${responseData['statusCode']}');
           throw Exception('Failed to load events');
         }
       } else {
