@@ -1,4 +1,6 @@
 // filter_provider.dart
+// ignore_for_file: library_private_types_in_public_api
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -103,11 +105,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     }
 
     // Add Maulana name
-    if (filterProvider.selectedMaulana != null && filterProvider.selectedMaulana!.isNotEmpty) {
+    if (filterProvider.selectedMaulana != null &&
+        filterProvider.selectedMaulana!.isNotEmpty) {
       filters['maulanaName'] = [filterProvider.selectedMaulana!];
     }
 
-    Provider.of<EventProvider>(context, listen: false).applyfilterEvents(filters);
+    Provider.of<EventProvider>(context, listen: false)
+        .applyfilterEvents(filters);
     Navigator.pop(context);
   }
 
@@ -130,17 +134,17 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
             Text(
               'Filters',
               style: MajlisTextTheme().heading2.copyWith(
-                fontWeight: FontWeight.w700,
-                color: MajlisColorTheme().darkred,
-              ),
+                    fontWeight: FontWeight.w700,
+                    color: MajlisColorTheme().darkred,
+                  ),
             ),
             SizedBoxes.verticalTiny,
             Text(
               'Select one or two tags to filter Majalis.',
               style: MajlisTextTheme().heading6.copyWith(
-                fontWeight: FontWeight.w500,
-                color: MajlisColorTheme().darkred,
-              ),
+                    fontWeight: FontWeight.w500,
+                    color: MajlisColorTheme().darkred,
+                  ),
             ),
             SizedBoxes.vertical15Px,
             InkWell(
@@ -161,9 +165,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       child: Text(
                         'Remove Filters',
                         style: MajlisTextTheme().heading7.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: MajlisColorTheme().white,
-                        ),
+                              fontWeight: FontWeight.w500,
+                              color: MajlisColorTheme().white,
+                            ),
                       ),
                     ),
                   ),
@@ -215,9 +219,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Time',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -260,9 +264,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Languages',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -305,9 +309,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Gender',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,
@@ -350,9 +354,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         Text(
           'Date',
           style: MajlisTextTheme().heading6.copyWith(
-            fontWeight: FontWeight.w700,
-            color: MajlisColorTheme().darkred,
-          ),
+                fontWeight: FontWeight.w700,
+                color: MajlisColorTheme().darkred,
+              ),
         ),
         Wrap(
           spacing: 8.0,

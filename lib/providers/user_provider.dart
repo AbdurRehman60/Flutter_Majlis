@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names, deprecated_member_use
+// ignore_for_file: non_constant_identifier_names, deprecated_member_use, unused_element
 
 import 'dart:io';
 
@@ -99,7 +99,8 @@ class UserProvider extends ChangeNotifier {
         _status = 'otp_sent';
         _message = 'OTP sent to your email. Please verify.';
         _id = User(
-          userDetails: UserDetails(response.data['userId'] as String),          email: email,
+          userDetails: UserDetails(response.data['userId'] as String),
+          email: email,
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
         );

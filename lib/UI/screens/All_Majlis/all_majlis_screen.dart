@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:intl/intl.dart';
 import 'package:majlisapp/UI/screens/All_Majlis/widgets/my_majlis_eventcard.dart';
 import 'package:majlisapp/UI/screens/Authentication/onboarding/onboarding.dart';
@@ -33,7 +35,7 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
   void initState() {
     super.initState();
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    String userId = userProvider.user?.userDetails.id?? '';
+    String userId = userProvider.user?.userDetails.id ?? '';
 
     Future.microtask(() {
       Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
@@ -302,8 +304,12 @@ class _AllMajlisScreenState extends State<AllMajlisScreen> {
               ),
               SizedBoxes.vertical22Px,
               Text(
-               formattedDate,
-                style: MajlisTextTheme().heading1.copyWith(fontWeight: FontWeight.w900, fontSize: 16, color: MajlisColorTheme().darkred, fontFamily: 'Satoshi'),
+                formattedDate,
+                style: MajlisTextTheme().heading1.copyWith(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    color: MajlisColorTheme().darkred,
+                    fontFamily: 'Satoshi'),
               ),
               Expanded(
                 child: TabBarView(
